@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day one, safety and keeping it flying · Zero to FPV</title>
+<meta name="description" content="From box to first hover, the checklists that prevent accidents, and fixing what breaks.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/first-flights-and-safety.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="first-flights-and-safety">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part E · Learning to fly</span><span aria-hidden="true">·</span><span>Chapter 13</span></p>
+        <h1>Day one, safety and keeping it flying</h1>
+        <p class="lede">From box to first hover, the checklists that prevent accidents, and fixing what breaks.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 30 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Run a safe day one: check versions, test failsafe with the propellers off, then make two careful hovers.</li>
+            <li>Use a short routine before and after every flight, including the hazards that are special to India.</li>
+            <li>Charge your packs safely, and work out charge current and time for them.</li>
+            <li>Find out why a quad will not arm, fix common crash damage, find a lost drone, and know when to walk away.</li>
+          </ul>
+          <p class="learn__answers">Answers your question: “Everything else a newcomer needs but didn’t know to ask.”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture the day you have been working towards. You are standing on a ridge above a Himalayan valley, goggles on, and the quad lifts off as if you were sitting inside it. Between today and that moment there is a very ordinary stretch: a simulator, a workbench, a charger and a lot of small checks.</p>
+      <p>This chapter is about that stretch. It will not teach you to fly (that is <a href="../chapters/learning-to-fly.html">Learning to fly</a>). It teaches you to <em>start</em> without hurting anyone, and to keep the drone flying when something breaks. Most injuries and lost quads have dull causes: a quad armed on the desk with its propellers on, or a skipped two-minute check.</p>
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Short answer <span>What nobody tells beginners</span></p>
+        <p>Day one is a bench day, and a Betaflight quad needs a computer or an Android phone. Propellers stay off for every test. A quad that will not arm is almost always a safety block, not a fault. When the radio link drops, a Betaflight quad is designed to stop its motors and fall. Most battery danger is at home, at the charger.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a> India adds its own hazards: kite string, heat, smog, lightning, dogs and monkeys. And today no hobby drone can be flown outdoors lawfully in India: read the <a href="#flying-today">legal box</a> before your first hover.</p>
+      </div>
+
+      <h2 id="day-one">Day one is a bench day</h2>
+      <p>On day one you prove, on a table, that drone, radio and goggles agree with each other, and that the drone shuts down safely when something goes wrong. Here is the whole day for a quad that runs <a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a> (most bind-and-fly whoops, and your own build later).</p>
+      <div class="checklist" data-component="checklist" id="check-day-one">
+        <p class="checklist__title">Day one with a Betaflight quad</p>
+        <ul>
+          <li><label><input type="checkbox"> A computer with Chrome or Edge, or an Android phone with the Betaflight app, plus a USB <em>data</em> cable. An iPhone alone cannot connect by USB.<a class="cite" href="#src-3">[3]</a></label></li>
+          <li><label><input type="checkbox"> Charge the radio, the goggles and the packs.</label></li>
+          <li><label><input type="checkbox"> Props off (whoop props press on; use the prop tool).</label></li>
+          <li><label><input type="checkbox"> Write down three versions: Betaflight on the quad, ELRS on its receiver, ELRS on the radio.</label></li>
+          <li><label><input type="checkbox"> Save a backup in Betaflight.</label></li>
+          <li><label><input type="checkbox"> If the first ELRS numbers differ, usually change the radio to match the quad, not the quad.</label></li>
+          <li><label><input type="checkbox"> Bind, then check the sticks move the right bars in the Receiver tab.</label></li>
+          <li><label><input type="checkbox"> Set India-legal radio and video settings (box below).</label></li>
+          <li><label><input type="checkbox"> Clear arming blocks and test failsafe, props off (below).</label></li>
+          <li><label><input type="checkbox"> Goggles find the quad’s channel; the OSD shows battery voltage; an SD card is in.</label></li>
+          <li><label><input type="checkbox"> Back up again: this is your “known good” state.</label></li>
+          <li><label><input type="checkbox"> Props on, then hover one.</label></li>
+        </ul>
+      </div>
+      <p>Budget half a day the first time (our estimate). If it feels like a lot, stopping after the bind and the stick check already counts as a good day.</p>
+      <div class="callout callout--note" role="note" id="aquila20-day-one">
+        <p class="callout__title">Note <span>If your whoop is the Aquila20 kit</span></p>
+        <p>The BetaFPV Aquila20 FPV Kit, this guide’s first whoop, runs BetaFPV’s own firmware, not Betaflight, so the checklist above and the arming flags do not apply; you need only its manual.<a class="cite" href="#src-4">[4]</a> Its day one:</p>
+        <ul>
+          <li>Learn the switch map: SA arms and is the emergency motor stop; SB picks N, S or M mode.<a class="cite" href="#src-4">[4]</a></li>
+          <li>Write down the ELRS version (3.x) and keep it there. Bind its ELRS 3 receiver to your RadioMaster Pocket.</li>
+          <li>At the first power-up, props off, set the video transmitter to 25 mW on B2–B7. It ships on Band B, and B1 and B8 are edge channels.</li>
+          <li>First hovers in <strong>N</strong> mode (altitude hold), then S, then M (no assists).</li>
+          <li>Its failsafe is not documented: do the props-off <a href="#failsafe">failsafe test</a> and do not fly if the motors keep running.</li>
+          <li>Its packs are its own 2S LiHV, 1,100 mAh: charge them in LiHV mode, at 0–40 °C. The maker says about 10 minutes a pack; plan on about two-thirds of that.<a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-4">[4]</a></li>
+        </ul>
+      </div>
+
+      <h3 id="match-versions">Make both ends speak the same version</h3>
+      <p>Most open FPV radios talk to the drone using <a class="term" data-term="elrs" href="../reference/glossary.html#term-elrs">ExpressLRS</a> (ELRS). The first number of its version must match on the radio and on the receiver: a version 4 radio will not connect to a version 3 receiver at all.<a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-7">[7]</a> Most current whoops and kit radios ship on ELRS 3 (the Aquila20 uses ELRS 3), so keep <strong>every</strong> device, your Pocket included, on 3.x until all of them can move to 4 together.</p>
+      <p>Indian shop listings rarely say which version is inside, so write the versions down, then <a class="term" data-term="binding" href="../reference/glossary.html#term-binding">bind</a>.</p>
+
+      <h3 id="dont-update">Do not “update everything”</h3>
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“The first thing to do with a new quad is flash the latest firmware.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Betaflight’s own advice for ready-made quads is to resist the urge to flash: inspect first, because flashing wipes the maker’s settings.<a class="cite" href="#src-8">[8]</a> One whoop maker even says not to flash standard Betaflight on its current model, because some units use substitute sensor chips.<a class="cite" href="#src-9">[9]</a></p></div>
+        </div>
+      </div>
+      <p>Our rule of thumb: update only to make two ends match, or to fix a known bug, and save a backup of your settings before any change.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Binding and updating safely</summary>
+        <div class="deeper__body">
+          <p>Betaflight changed its numbering in 2025: after 4.5 came 2025.12, then 2026.6 (see <a href="../chapters/brains-and-flight-modes.html#firmware">Brains and flight modes</a>). Many whoops still ship with the older release: one reviewed 2026 whoop, the Air65 II (not this guide’s whoop), came with Betaflight 4.5.3 and ELRS 3.5.6.<a class="cite" href="#src-10">[10]</a></p>
+          <p>In ELRS 3.4 and newer you can bind by a shared binding phrase (a text both ends know), by switching the receiver on and off three times quickly, from Betaflight’s “Bind Receiver” button, or by holding the receiver button for about 1.5 seconds.<a class="cite" href="#src-6">[6]</a> The phrase only stops two nearby pilots clashing; it is not a password.</p>
+          <p>Known bugs are a real reason to update: ELRS 4.0.0 had a failsafe bug on some receivers that was fixed in 4.0.1.<a class="cite" href="#src-11">[11]</a> Never paste a settings dump from one Betaflight version into another; names and ranges change.<a class="cite" href="#src-12">[12]</a> The 2026.6 app can back up before a flash and restore afterwards.<a class="cite" href="#src-3">[3]</a></p>
+        </div>
+      </details>
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Radio settings come first</span></p>
+        <p>Before the first powered-up flight, set your radio and video transmitter to settings that are lawful in India. In short: control on 2.4 GHz only (never 900 MHz ELRS or Crossfire); video at 25 mW on 5725–5875 MHz; analog channels A2–A7, B2–B7, F1–F7 or R4–R6 (never R1, R2, R7, R8, F8 or band E). DJI: CE mode. <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></p>
+        <p>“<a class="term" data-term="fcc" href="../reference/glossary.html#term-fcc">FCC</a> unlock” files (US power limits) and video-transmitter unlocking are legal questions, not set-up tips. Details: <a href="../chapters/indian-drone-law.html#radio">Indian drone law</a> and <a href="../chapters/radio-video-goggles.html">Radio, video and goggles</a>.</p>
+      </div>
+
+      <h2 id="props-off">Props off: the first safety rule</h2>
+      <p>Betaflight’s first rule is simple: never arm a quad with propellers fitted unless you intend to fly. Remove them for first setup, for firmware flashing, and “if in any doubt”.<a class="cite" href="#src-13">[13]</a> Never hold an armed quad with props on. Sudden spin-ups come from props fitted wrongly, motors in the wrong order or direction, or a flight controller mounted the wrong way round. Betaflight’s runaway-takeoff safeguard “cannot be guaranteed” to catch every case.<a class="cite" href="#src-14">[14]</a></p>
+      <h3 id="energy">Why even small props deserve respect</h3>
+      <p>Spinning propellers act like blades. In FAA-funded tests, cuts were the main danger from smaller rotors, and stiffer carbon-fibre blades cut slightly deeper; their tips can also chip into a wound. A standard blade guard stopped cuts only until the guard itself failed, at about 1.1 m/s (3.5 ft/s) of impact speed.<a class="cite" href="#src-15">[15]</a></p>
+      <p>Energy matters too. The energy of a moving thing, its <a class="term" data-term="kinetic-energy" href="../reference/glossary.html#term-kinetic-energy">kinetic energy</a>, grows with the <em>square</em> of speed. A fast 5-inch quad carries about 940 times the energy of a tiny whoop, roughly a 1 kg weight dropped from 30 m. That is why whoops are the gentlest trainers, and why a 5-inch should never fly near people.</p>
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> How much energy five drones carry</summary>
+        <div class="deeper__body">
+          <p>Energy is measured in <a class="term" data-term="joule" href="../reference/glossary.html#term-joule">joules</a> (J). The table is our arithmetic from published weights and speeds.</p>
+      <div class="table-wrap"><table class="table">
+        <caption>Movement energy of five aircraft. Figures are rounded; the 5-inch quad is an illustration.</caption>
+        <thead><tr><th scope="col">Aircraft</th><th scope="col" class="num">Mass</th><th scope="col" class="num">Speed</th><th scope="col" class="num">Energy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Tiny 65 mm whoop</th><td class="num">25 g</td><td class="num">5 m/s</td><td class="num">0.3 J</td></tr>
+          <tr><th scope="row">Aquila20 kit (your first drone)<a class="cite" href="#src-5">[5]</a></th><td class="num">120 g</td><td class="num">5 m/s</td><td class="num">1.5 J</td></tr>
+          <tr><th scope="row">DJI Neo 2, Sport speed<a class="cite" href="#src-16">[16]</a></th><td class="num">151 g</td><td class="num">12 m/s</td><td class="num">11 J</td></tr>
+          <tr><th scope="row">DJI Avata 2, Manual-mode top speed<a class="cite" href="#src-17">[17]</a></th><td class="num">377 g</td><td class="num">27 m/s</td><td class="num">137 J</td></tr>
+          <tr><th scope="row">5-inch (the alternative build) at 108 km/h</th><td class="num">650 g</td><td class="num">30 m/s</td><td class="num">290 J</td></tr>
+        </tbody></table></div>
+          <p>Kinetic energy is <strong>KE = ½ × m × v²</strong>, with mass m in kilograms and speed v in metres per second. Tiny whoop: ½ × 0.025 × 5² = 0.31 J. Aquila20: ½ × 0.120 × 5² = 1.5 J. 5-inch: ½ × 0.650 × 30² = 292.5 J, which is about 940 times 0.31 J.</p>
+          <p>Separately, the spinning energy of a rotor rises roughly with the cube of its diameter.<a class="cite" href="#src-15">[15]</a> A 5-inch (127 mm) prop therefore holds about (127 ÷ 31)³ ≈ 69 times the energy of a 31 mm whoop prop.</p>
+        </div>
+      </details>
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“A tiny whoop cannot hurt anyone.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>It carries far less energy, but any spinning blade can cut, and eyes are the weak spot. Ducts around the props help only until they fail.<a class="cite" href="#src-15">[15]</a> Wear clear safety glasses while you tinker and while you hover near your face.</p></div>
+        </div>
+      </div>
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Bench habits</span></p>
+        <p>Props off for all bench work. Arm only with a switch. Fit the video antenna before power-up. Unplug the battery when you finish: Betaflight’s failsafe design assumes people sometimes switch the radio off but “forget to remove the lipo”.<a class="cite" href="#src-18">[18]</a> Ventilate when soldering; flux fumes can cause asthma.</p>
+      </div>
+
+      <h2 id="arming-failsafe">Arming blocks and failsafe</h2>
+      <h3 id="arming-flags">Arming blocks are seatbelt chimes</h3>
+      <p>This section is for Betaflight quads (not the Aquila20). If your quad will not arm, it is almost never broken: it is a safety block. Betaflight keeps a list of <a class="term" data-term="arming-flag" href="../reference/glossary.html#term-arming-flag">arming flags</a>, and the on-screen display (<a class="term" data-term="osd" href="../reference/glossary.html#term-osd">OSD</a>) names the one that applies, like the car chime that tells you which seatbelt is unclipped. Common ones: throttle not at the bottom, the quad tilted more than 25 degrees, the first 5 seconds after power-up, no receiver signal (<a class="term" data-term="rxloss" href="../reference/glossary.html#term-rxloss">RXLOSS</a>), or the app still connected.<a class="cite" href="#src-19">[19]</a> While the Betaflight app is connected, arming stays blocked: press Disconnect.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Decode the beeps, and a good “won’t arm” guide</summary>
+        <div class="deeper__body">
+          <p>Props off, you will sometimes see motors rev when you raise throttle. That is not a fault: the controller keeps pushing because the craft cannot move. Disarm.<a class="cite" href="#src-20">[20]</a></p>
+          <p>The throttle limit for arming is a stick value of 1050 by default, and the app’s <code>status</code> command also names the active flag.<a class="cite" href="#src-19">[19]</a> The flight controller beeps the flag too: after five short “attention” beeps, the number equals <strong>5 × long beeps + short beeps</strong>, and only the lowest-numbered active flag is beeped. Numbers have shifted between versions: the arm-switch flag is 26 in Betaflight 4.5 but 30 in 2026.6, and the official table still shows the older numbering, so trust the name on the OSD over a number from an old tutorial. Pressing Disconnect or rebooting clears the app block; pulling the USB cable with a battery plugged in does not.<a class="cite" href="#src-19">[19]</a></p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/quad-arming-issue-fix/" target="_blank" rel="noopener noreferrer">Why Your Betaflight Drone Won’t Arm</a></p>
+        <p class="link-card__meta">Oscar Liang · July 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The clearest walk-through of real-world “won’t arm” causes, step by step.</dd></div>
+          <div><dt>Look for</dt><dd>How to read the flag in the OSD, and the throttle end-point check.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Its flag table stops at the older numbering, and it says unplugging USB clears the app block, which Betaflight says it does not. Contains affiliate links.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h3 id="failsafe">Failsafe: watch it work, props off</h3>
+      <p><a class="term" data-term="failsafe" href="../reference/glossary.html#term-failsafe">Failsafe</a> is what the quad does when it loses your radio signal. By default in Betaflight 2026.6 it holds your last commands for about 0.3 s; then <strong>Stage 1</strong> centres the sticks and cuts throttle to minimum, so the quad may start to fall at once; <strong>1.5 s after the last good signal, Stage 2 (Drop)</strong> begins: the motors stop and the quad falls. GPS Rescue does nothing unless you set it up.<a class="cite" href="#src-18">[18]</a> That sounds harsh, but a quad that keeps flying away is worse.</p>
+      <figure class="figure" id="fig-failsafe">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 170" role="img" aria-labelledby="fig-failsafe-t fig-failsafe-d">
+            <title id="fig-failsafe-t">Default failsafe timeline after the radio link is lost</title>
+            <desc id="fig-failsafe-d">A time line from 0 to 1.5 seconds. The link is lost at 0; the quad notices at about 0.1 seconds and holds the last commands until about 0.4 seconds; then Stage 1 centres the sticks and cuts throttle to minimum until 1.5 seconds; then Stage 2, drop: the motors stop.</desc>
+            <line x1="20" y1="70" x2="380" y2="70" class="s-muted w-2"/>
+            <rect x="20" y="52" width="14" height="36" rx="3" class="f-bad s-bad"/>
+            <rect x="34" y="52" width="40" height="36" class="f-warn s-warn"/>
+            <rect x="74" y="52" width="226" height="36" class="f-sky s-air"/>
+            <rect x="300" y="52" width="80" height="36" class="f-bad s-bad"/>
+            <text x="20" y="108" class="t-small" text-anchor="start">0 s</text>
+            <text x="34" y="128" class="t-small" text-anchor="start">0.1–0.4 s: hold</text>
+            <text x="300" y="108" class="t-small" text-anchor="middle">1.5 s</text>
+            <text x="20" y="38" class="t-small t-muted" text-anchor="start">Link lost</text>
+            <text x="187" y="67" class="t-small" text-anchor="middle">Stage 1:</text>
+            <text x="187" y="82" class="t-small" text-anchor="middle">sticks centred, throttle min</text>
+            <text x="340" y="67" class="t-small t-bold" text-anchor="middle">Stage 2:</text>
+            <text x="340" y="82" class="t-small t-bold" text-anchor="middle">drop</text>
+            <text x="200" y="156" class="t-small t-muted" text-anchor="middle">Not to scale. Defaults; check your own settings.</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Betaflight’s default failsafe. A fraction of a second of hold, then Stage 1 (sticks centred, throttle cut), then the motors stop at 1.5 seconds after the last good signal. Betaflight’s docs describe the first fractions of a second a little differently in two places, so treat 0.1 and 0.4 s as approximate.<a class="cite" href="#src-18">[18]</a></figcaption>
+      </figure>
+      <p>Betaflight’s page opens with a warning to always confirm failsafe works before flying.<a class="cite" href="#src-18">[18]</a> Reasons it may not: a receiver set to “hold” hides the link loss from the flight controller; a firmware bug (ELRS 4.0.0 had one on some receivers<a class="cite" href="#src-11">[11]</a>); or a maker or preset chose a different Stage 2, such as landing.</p>
+      <ol class="steps">
+        <li><p class="steps__title">Take the propellers off. Fit a charged battery.</p><p>Arm the quad with the radio on.</p></li>
+        <li><p class="steps__title">Raise the throttle a little.</p><p>If throttle was low for 10 seconds before the link drops, Betaflight just disarms at once, and you learn nothing about Stage 2.<a class="cite" href="#src-18">[18]</a></p></li>
+        <li><p class="steps__title">Switch off the radio’s transmitter module.</p><p>Betaflight recommends this to simulate link loss. Stage 2 cannot start until 5 seconds after boot, so wait.<a class="cite" href="#src-18">[18]</a></p></li>
+        <li><p class="steps__title">Watch the OSD and motors.</p><p>You should see RXLOSS, then FAILSAFE. During Stage 1 the motors drop to idle; that is normal. They should stop at about 1.5 seconds. Power-cycle the quad before it ever flies again.</p></li>
+      </ol>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 15 min</span></p>
+        <p class="link-card__title"><a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe (Betaflight documentation)</a></p>
+        <p class="link-card__meta">Betaflight project · current in November 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The authoritative description of the stages, with exact bench-test recipes.</dd></div>
+          <div><dt>Look for</dt><dd>The stage timeline and the “Just Disarm” explanation.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Long and dense, and its timing text contradicts itself in places. Read the bench-test part first.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="first-hover">The first hover, in two steps</h2>
+      <div class="callout callout--legal" role="note" id="flying-today">
+        <p class="callout__title">Legal <span>Read this first</span></p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+      <p>Do not go straight from the bench into goggles: split the first flight into two hovers (our synthesis of expert and maker advice).<a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-4">[4]</a></p>
+      <h3 id="shakedown">Hover one: look at the drone, not through it</h3>
+      <p>Its job is to <em>verify the aircraft</em>, not to learn FPV. Use <a class="term" data-term="angle-mode" href="../reference/glossary.html#term-angle-mode">ANGLE mode</a> (the quad levels itself; on the Aquila20, N mode), and only after every props-off check has passed.</p>
+      <ul>
+        <li><strong>The whoop:</strong> indoors is legally unsettled (no indoor exemption; DGCA silent). If you choose to fly before registration reopens, keep to a large clear room on premises you control, with nobody in the flight area, fans off, pets out. That is your judgement on an unsettled point, not something this guide calls lawful. If you will not fly on that footing, stay in the simulator until registration reopens.</li>
+        <li><strong>Outdoors</strong>, whoop or bigger quad: only once it holds a UIN (none can today: see the box above). Then: a green-zone spot checked on the map that day, the landowner’s permission, a spotter, in sight, low and slow.</li>
+        <li>Stand behind the quad with its nose pointing away from you.</li>
+        <li>Arm, lift smoothly to about 1 m (out of <a class="term" data-term="ground-effect" href="../reference/glossary.html#term-ground-effect">ground effect</a>), hold for 20 to 30 seconds with small corrections, ease down without chopping the throttle, then disarm.<a class="cite" href="#src-21">[21]</a></li>
+        <li>Your arm switch is your emergency stop. Know where it is without looking.</li>
+        <li>After landing, touch the motors and check the props. A motor much hotter than the others is a clue.</li>
+        <li>If it flips on take-off, stop. Usual causes: a prop on the wrong motor or upside down, a motor spinning the wrong way, wrong motor order, or board alignment.<a class="cite" href="#src-20">[20]</a></li>
+      </ul>
+      <h3 id="goggles-hover">Hover two: goggles, seated, with a spotter</h3>
+      <p>Same mode, same place. Sit down, put the goggles on, and have a <a class="term" data-term="spotter" href="../reference/glossary.html#term-spotter">spotter</a> beside you who can see the drone and the surroundings; you cannot see them in goggles. Even DJI’s manuals for goggle drones say so (DJI drones are not sold to private buyers in India).<a class="cite" href="#src-22">[22]</a> Hover, land, then try gentle forward and back.</p>
+      <p>Land when the on-screen battery warning appears: Betaflight’s default is 3.5 V per cell.<a class="cite" href="#src-23">[23]</a> A small whoop’s pack sags more under throttle, so its warning can flash early; land by a timer and by the voltage once you ease off (see <a href="../chapters/learning-to-fly.html#when-wrong">Learning to fly</a>).</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Let the radio call out the voltage</summary>
+        <div class="deeper__body">
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/edgetx-voltage-callout/" target="_blank" rel="noopener noreferrer">Battery Voltage Callouts / Low Voltage Voice Alerts on Any EdgeTX Radio – Setup Guide</a></p>
+        <p class="link-card__meta">Oscar Liang · 23 January 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Your radio can speak the pack voltage, so you never have to read it in the goggles.</dd></div>
+          <div><dt>Look for</dt><dd>The low-voltage alert and a flight timer on your Pocket.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Affiliate links.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h2 id="every-flight">The routine for every flight</h2>
+      <p>No single check catches everything, so good pilots use layers. Each layer has holes, and accidents happen when the holes line up.</p>
+      <figure class="figure" id="fig-layers">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 200" role="img" aria-labelledby="fig-layers-t fig-layers-d">
+            <title id="fig-layers-t">Six layers of checks, like slices of Swiss cheese</title>
+            <desc id="fig-layers-d">Six upright slices, labelled bench, pack, site, pre-arm, in the air and after. An arrow passes through a hole in every slice, showing that a mistake gets through only when the holes line up.</desc>
+            <g class="f-soft s-muted" stroke-width="2">
+              <rect x="12" y="20" width="48" height="110" rx="8"/><rect x="76" y="20" width="48" height="110" rx="8"/>
+              <rect x="140" y="20" width="48" height="110" rx="8"/><rect x="204" y="20" width="48" height="110" rx="8"/>
+              <rect x="268" y="20" width="48" height="110" rx="8"/><rect x="332" y="20" width="48" height="110" rx="8"/>
+            </g>
+            <g class="f-paper s-muted">
+              <circle cx="36" cy="75" r="9"/><circle cx="100" cy="75" r="9"/><circle cx="164" cy="75" r="9"/><circle cx="228" cy="75" r="9"/><circle cx="292" cy="75" r="9"/><circle cx="356" cy="75" r="9"/>
+              <circle cx="36" cy="40" r="6"/><circle cx="100" cy="108" r="6"/><circle cx="164" cy="105" r="6"/><circle cx="228" cy="38" r="6"/><circle cx="292" cy="110" r="6"/><circle cx="356" cy="108" r="6"/>
+            </g>
+            <line x1="4" y1="75" x2="396" y2="75" class="s-bad w-2 dashed"/>
+            <text x="36" y="152" class="t-small" text-anchor="middle">Bench</text>
+            <text x="100" y="152" class="t-small" text-anchor="middle">Pack</text>
+            <text x="164" y="152" class="t-small" text-anchor="middle">Site</text>
+            <text x="228" y="152" class="t-small" text-anchor="middle">Pre-arm</text>
+            <text x="292" y="152" class="t-small" text-anchor="middle">Air</text>
+            <text x="356" y="152" class="t-small" text-anchor="middle">After</text>
+            <text x="200" y="184" class="t-small t-muted" text-anchor="middle">A mistake gets through only if every hole lines up.</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> The six layers. Bench: props off, screws, versions. Pack: charged, undamaged. Site: weather, people, hazards, the law. Pre-arm: radio, failsafe, recording. Air: land-now triggers. After: heat, damage, storage.</figcaption>
+      </figure>
+      <div class="checklist" data-component="checklist" id="check-preflight">
+        <p class="checklist__title">Before every flight (tick as you go)</p>
+        <ul>
+          <li><label><input type="checkbox"> Weather is calm and dry: no rain, no thunder, wind within your drone’s limit.</label></li>
+          <li><label><input type="checkbox"> The drone holds a UIN (none can today: see <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>). Outdoors, the spot is green on the airspace map checked today, and the landowner agrees; nobody is likely to walk into it. Indoors: see the <a href="#shakedown">note on indoor flying</a>.</label></li>
+          <li><label><input type="checkbox"> Battery is charged, not puffed or dented, and strapped firmly.</label></li>
+          <li><label><input type="checkbox"> Props are undamaged, on the right motors, with nuts tight. All frame and motor screws present.</label></li>
+          <li><label><input type="checkbox"> Video antenna is fitted. Goggles are on the right channel and recording to the SD card.</label></li>
+          <li><label><input type="checkbox"> Radio is on, arm switch is in the disarmed position, and the sticks move the right way.</label></li>
+          <li><label><input type="checkbox"> You are rested and well: no alcohol, no drowsy medicine, no dizziness.</label></li>
+          <li><label><input type="checkbox"> You know where you will land if the link drops or the battery warning sounds.</label></li>
+        </ul>
+      </div>
+      <p>Two habits to add. <strong>Radio on first, radio off last</strong>: with some settings, switching the radio off near a powered quad can make the props spin without warning.<a class="cite" href="#src-18">[18]</a> <strong>Land with charge to spare</strong>: start landing at 3.5 to 3.6 V per cell; 3.0 V is a limit, not a target.<a class="cite" href="#src-2">[2]</a> After landing, feel the motors, inspect the battery, and let it cool before charging. Print these lists from the <a href="../reference/field-cards.html">field cards</a>.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Where this list comes from</summary>
+        <div class="deeper__body">
+          <p>The list follows Oscar Liang’s pre-session checklist, DJI’s manual and the UK drone code (a good general model, not Indian law).<a class="cite" href="#src-24">[24]</a><a class="cite" href="#src-25">[25]</a> Betaflight warns at 3.5 V per cell and sounds the critical alarm at 3.3 V.<a class="cite" href="#src-23">[23]</a></p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 8 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/fpv-drone-pre-flight-checklist/" target="_blank" rel="noopener noreferrer">Preparing for FPV Drone Session: Checklist Before Flying Your Quad</a></p>
+        <p class="link-card__meta">Oscar Liang · April 2024</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>A compact, real-world list, plus a spares list and checks for new builds.</dd></div>
+          <div><dt>Look for</dt><dd>The new-build checks: continuity test, antenna before power, threadlocker.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>No failsafe test, no site hazards and nothing about India. Affiliate links.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h2 id="india-field">Hazards that are special to India</h2>
+      <p>Western safety guides rarely mention what an Indian field can throw at you. This section is about physical safety; the legal map is in <a href="../chapters/where-you-can-fly.html">Where you can fly in India</a>, and places worth the trip are in the <a href="../chapters/scenic-india.html">scenic India atlas</a>.</p>
+      <div class="table-wrap"><table class="table">
+        <caption>Field hazards in India and what to do. As of Nov 2026; dates change each year.</caption>
+        <thead><tr><th scope="col">Hazard · when</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Kite string (<a class="term" data-term="manja" href="../reference/glossary.html#term-manja">manja</a>) · Sankranti and Basant Panchami (Jan–Feb), 15 Aug</th><td>Do not fly: the string is almost invisible and causes injuries.<a class="cite" href="#src-26">[26]</a> Delhi Police reportedly banned all drones from 2 to 16 Aug 2026.<a class="cite" href="#src-27">[27]</a></td></tr>
+          <tr><th scope="row">Black kites (the bird) · cities, near nests</th><td>In Delhi they dive at people near nests, sometimes with talons.<a class="cite" href="#src-28">[28]</a> Leave when one starts circling you.</td></tr>
+          <tr><th scope="row">Dogs and monkeys · anywhere</th><td>In goggles you cannot see them: bring a spotter. Bite: wash with soap and running water for about 15 minutes, then get rabies treatment.<a class="cite" href="#src-29">[29]</a></td></tr>
+          <tr><th scope="row">Heat · March–June, peak in May</th><td>On heat-wave days avoid the sun from 12:00 to 15:00. Call 112 for confusion, collapse, or no sweating with a high temperature.<a class="cite" href="#src-30">[30]</a></td></tr>
+          <tr><th scope="row">Smog · North India winters</th><td>Do not fly when the air quality index (<a class="term" data-term="aqi" href="../reference/glossary.html#term-aqi">AQI</a>) is above 300 (“Very Poor”); health advice then is to avoid outdoor exercise.<a class="cite" href="#src-31">[31]</a><a class="cite" href="#src-32">[32]</a></td></tr>
+          <tr><th scope="row">Lightning · pre-monsoon afternoons, monsoon</th><td>It killed about 2,560 people in India in 2023, the largest share of deaths from forces of nature,<a class="cite" href="#src-33">[33]</a> mostly people in open fields: a ridge-top launch is exactly that.<a class="cite" href="#src-34">[34]</a> If thunder follows lightning within 30 seconds, go indoors; wait 30 minutes after the last thunder.<a class="cite" href="#src-34">[34]</a></td></tr>
+          <tr><th scope="row">Forest-fire season · Uttarakhand, 15 Feb–15 Jun (2025 Fire Plan; no 2026 notice found)</th><td>No smoking or fires in forests in that window.<a class="cite" href="#src-35">[35]</a> A crashed battery on dry grass is a fire risk.</td></tr>
+        </tbody></table></div>
+      <p><strong>Tip:</strong> count the seconds from flash to thunder and multiply by 0.34 to get kilometres. Thirty seconds is about 10 km.</p>
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>One number</span></p>
+        <p>Dial <strong>112</strong> for police, fire or medical help in India. It works in all states and union territories.<a class="cite" href="#src-36">[36]</a> Save it before you go to the field. Also bring water, a small first-aid kit, and a metal box or bare patch of ground for a damaged battery.</p>
+      </div>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Fact sheet · 5 min</span></p>
+        <p class="link-card__title"><a href="https://www.who.int/news-room/fact-sheets/detail/burns" target="_blank" rel="noopener noreferrer">Burns</a></p>
+        <p class="link-card__meta">World Health Organization · 21 October 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Current burn first aid: cool running water for about 20 minutes, then a clean dressing.<a class="cite" href="#src-37">[37]</a></dd></div>
+          <div><dt>Look for</dt><dd>The “What not to do” list: no ice, butter, toothpaste or traditional pastes.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>General first aid, not specific to LiPo fires.</dd></div>
+        </dl>
+      </article>
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“I will see kite string, wires or birds in my goggles in time.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>By our estimate, a 1 mm string fills a single pixel of goggle video only inside roughly 0.8 m. Avoid the airspace; do not rely on seeing the obstacle. And breeding birds do sometimes attack drones.</p></div>
+        </div>
+      </div>
+
+      <h2 id="charging">Charging and living with LiPo batteries</h2>
+      <p>A <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> is a small, very energetic fuel tank. Looked after, it is safe; damaged, overcharged or overheated, it can burst into a fierce fire. Most of what keeps you safe is how you charge it: never leave a charging pack unattended.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a></p>
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">The charger rules in one line</p>
+        <p>Charge at 1C with the balance lead in, in a metal box on a hard surface, awake and in the room, cool packs only; store at 3.80–3.85 V per cell if you will not fly for a week.<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-38">[38]</a> The reasons, and where to charge at home, are in <a href="../chapters/power-and-batteries.html#charging">Power and batteries</a>.</p>
+      </div>
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Cheap 1S chargers</span></p>
+        <p>Some whoop chargers charge only to 4.35 V per cell (the <a class="term" data-term="lihv" href="../reference/glossary.html#term-lihv">LiHV</a> level). That overcharges a normal 4.20 V LiPo. Check what your charger and your packs both say.<a class="cite" href="#src-39">[39]</a></p>
+      </div>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Why storage charge matters, and when to retire a pack</summary>
+        <div class="deeper__body">
+          <p>Store packs half-full, at 3.80 to 3.85 V per cell, if you will not fly for more than about a week; charger “storage” modes do this for you. A full pack ages fastest, and heat makes it worse. In lab estimates for lithium-cobalt cells (a stand-in for LiPo), a year at 40 °C leaves about 65 per cent of capacity if stored full, against about 85 per cent at a storage charge.<a class="cite" href="#src-40">[40]</a> Keep packs in the coolest dry spot at home, never in a parked car or on a sunny balcony. Charge between about 0 and 45 °C, best at 10 to 30 °C.<a class="cite" href="#src-41">[41]</a></p>
+          <p>Retire any pack that is swollen, hot while resting, or damaged. A pack typically lasts around 200 to 300 cycles or two to three years if it is not damaged sooner: one expert’s rule of thumb, not a guarantee.<a class="cite" href="#src-42">[42]</a></p>
+        </div>
+      </details>
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“A puffed pack is fine if it still flies.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Swelling means the cell is failing; it cannot be repaired. Retire the pack. Packs that were in a hard crash, dented, punctured or leaking should not be flown or charged either.<a class="cite" href="#src-42">[42]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="charge-planner-h">Charge planner: watts are a ceiling, not a speed</h3>
+      <p>A stronger charger does not charge faster: the rate you set (C) decides the current, and the charger’s watts only set the ceiling. Start from your own pack below, then try four 6S packs on a 50 W supply.</p>
+      <figure class="widget" id="charge-planner" aria-labelledby="charge-planner-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="charge-planner-title">How much current, power and time does my charge need?</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: current = rate (C) × capacity in amp-hours. Your first build’s 4S 850 mAh pack at 1C is 0.85 A, needs about 14 W (0.85 A × 16.8 V) and takes about 70 minutes from empty. The Aquila20’s 2S 1,100 mAh LiHV pack at 1C is 1.1 A and about 10 W. A 6S 1,300 mAh pack needs about 33 W; four of them together need about 131 W.</p>
+        <figcaption>Try: pick “Advanced: four 6S packs”, then switch the supply between 50 W and 200 W, and set the rate to 3C to see why more current is not always possible. Estimates only: time includes a tail of about 10 minutes while the charger finishes the last few per cent, and the tail gets longer at higher rates.</figcaption>
+      </figure>
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> The charge-time arithmetic</summary>
+        <div class="deeper__body">
+          <p>Current I = C × capacity (Ah) × packs. Power P = I × V<sub>full</sub> × cells, where V<sub>full</sub> is 4.20 V per cell for LiPo and 4.35 V for LiHV. The charger can use only about 90 per cent of its supply’s rated watts in this model, so I<sub>real</sub> = min(I, 0.9 × W ÷ (V<sub>full</sub> × cells), charger limit). A multi-port whoop charger’s limit is per port, so it multiplies by the number of packs. Time ≈ 60 min × share to refill ÷ real C, plus a tail in the <a class="term" data-term="constant-voltage" href="../reference/glossary.html#term-constant-voltage">constant-voltage</a> stage: about 10 minutes at 1C, plus 5 minutes for every C above 1, because a higher current lengthens that stage, so the total shortens “not by much”.</p>
+          <p>Worked example: six 6S 1,500 mAh packs at 1C ask for 9 A, or about 227 W. Oscar Liang notes that a 200 W charger can then give at most 200 ÷ 25.2 = 7.9 A, which is 0.88C.<a class="cite" href="#src-43">[43]</a> This tool also assumes only 90 per cent of a supply’s watts are usable, so it shows about 0.8C. Built-in mains supplies are often far weaker than the charger’s headline rating, typically one half to one third.<a class="cite" href="#src-44">[44]</a> The ISDT 608AC, for example, gives 50 W on mains but 200 W from a DC supply.<a class="cite" href="#src-38">[38]</a></p>
+        </div>
+      </details>
+
+      <h3 id="fire">If a battery gets hot, smokes or burns</h3>
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Hot, swelling, hissing or smelly</span></p>
+        <p>If a pack gets hot, swells, hisses or smells while charging, switch the charger off at the wall if it is safe, do not touch the pack, and move people away. Unplugging may not stop a reaction that has already started.<a class="cite" href="#src-45">[45]</a></p>
+      </div>
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Smoke or flames</span></p>
+        <p>Do not fight it. Get everyone out, raise the alarm and call <strong>112</strong>. The smoke contains a toxic gas, hydrogen fluoride.<a class="cite" href="#src-46">[46]</a><a class="cite" href="#src-1">[1]</a></p>
+        <p>A crashed pack that has not burned yet can still fail seconds or hours later: isolate it on bare ground or in a metal box and watch it.</p>
+      </div>
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> How much toxic gas?</summary>
+        <div class="deeper__body">
+          <p>In lab tests on lithium-ion cells, a burning cell released roughly 20 to 200 mg of hydrogen fluoride per watt-hour of capacity. A 4S 1,500 mAh pack holds about 22 Wh, so it could release up to about 4.4 g.<a class="cite" href="#src-46">[46]</a> Fire services give the same get-out advice for e-bike batteries.<a class="cite" href="#src-1">[1]</a></p>
+        </div>
+      </details>
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Disposal is a legal duty</span></p>
+        <p>Under India’s Battery Waste Management Rules 2022, waste batteries must go to a collection or recycling channel, not household waste.<a class="cite" href="#src-47">[47]</a> Tape the terminals. Put damaged packs in a metal container with a non-conductive lining, not airtight, away from heat.<a class="cite" href="#src-48">[48]</a> Where to hand in a damaged LiPo in your city is not clearly documented: ask a recycler or a local FPV group early.</p>
+      </div>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> What a BIS mark does and does not tell you</summary>
+        <div class="deeper__body">
+          <p>A Bureau of Indian Standards (BIS) registration mark on a power adapter or power bank is a useful sign, not a guarantee. You can check its R-number in the BIS Care app.<a class="cite" href="#src-49">[49]</a> Whether hobby LiPo packs and balance chargers fall under the scheme is unresolved.</p>
+        </div>
+      </details>
+
+      <h2 id="troubleshooting">When it will not fly</h2>
+      <p>Most “my drone is broken” problems are a switch, a propeller, a wire or a setting in the wrong place. One UK repair shop says roughly 70 per cent of its “won’t fly” jobs came from <a class="term" data-term="cold-joint" href="../reference/glossary.html#term-cold-joint">cold solder joints</a>, reversed motor wires, wrong prop direction and loose battery straps (self-reported).<a class="cite" href="#src-50">[50]</a> So fix in this order and change one thing at a time:</p>
+      <ol class="steps">
+        <li><p class="steps__title">Settings.</p><p>Read the arming flag, check ports and modes, check the Receiver tab.</p></li>
+        <li><p class="steps__title">Link and power.</p><p>Radio, battery, connectors, bind, versions.</p></li>
+        <li><p class="steps__title">Hardware.</p><p>Motor, <a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESC</a>, gyro. Swap-test: move a suspect motor to another corner and see whether the fault follows it before you order a part.</p></li>
+      </ol>
+      <div class="table-wrap"><table class="table">
+        <caption>Common day-one symptoms and the cheapest first check.</caption>
+        <thead><tr><th scope="col">Symptom</th><th scope="col">Check first</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Will not arm</th><td>The arming flag name in the OSD. Throttle low, quad level, app disconnected, arm switch off then on.<a class="cite" href="#src-19">[19]</a></td></tr>
+          <tr><th scope="row">Sticks do nothing, or RXLOSS</th><td>Binding and version match (ELRS 3 against 4), then the receiver port in Betaflight.<a class="cite" href="#src-6">[6]</a></td></tr>
+          <tr><th scope="row">Flips over at take-off</th><td>Prop direction, motor direction and order, board alignment.<a class="cite" href="#src-20">[20]</a></td></tr>
+          <tr><th scope="row">Hot motors after a flight</th><td>Bent prop, loose screw, worn motor. Defaults usually fly well; tuning is rarely the cause.<a class="cite" href="#src-51">[51]</a></td></tr>
+          <tr><th scope="row">Video cuts out on the bench</th><td>Overheating. DJI’s O4 and O4 Wide last only about 2.5 to 3 minutes on the ground at 25 °C (DJI says the O4 Pro stays in thermal balance at 25 °C; Indian summers are hotter): use a fan and keep bench sessions short.<a class="cite" href="#src-52">[52]</a></td></tr>
+        </tbody></table></div>
+      <h3 id="tuning">Do I need to tune?</h3>
+      <p>Probably not in your first year. Ready-to-fly quads ship with a working tune, and Betaflight’s defaults fly well on most quads of 5 inches and smaller.<a class="cite" href="#src-51">[51]</a> When you are stuck, ask for help with your Betaflight and ELRS versions, the output of the <code>diff all</code> command, photos and a short video clip. Spares are slow to reach India (iFlight quotes 25 to 35 working days for standard air post), so a correct diagnosis saves money and flying days.<a class="cite" href="#src-53">[53]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> If you do change the tune, and the link’s own pre-flight page</summary>
+        <div class="deeper__body">
+          <p>Shaking and hot motors almost always come from a bent prop, a loose screw or a worn motor, which no setting fixes. If you do change the tune, save a backup first, then use a preset for your firmware version; presets have no undo.<a class="cite" href="#src-54">[54]</a> Skip Betaflight 2026.6’s experimental “Autotune” for now.</p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 10 min</span></p>
+        <p class="link-card__title"><a href="https://www.expresslrs.org/quick-start/pre-1stflight/" target="_blank" rel="noopener noreferrer">Before First Flight (ExpressLRS documentation)</a></p>
+        <p class="link-card__meta">ExpressLRS project · April 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The official pre-flight page for the radio link: the arm-switch rule, on-screen alarms and a bench signal test.</dd></div>
+          <div><dt>Look for</dt><dd>The arm switch on AUX1 (the radio’s fifth channel) and the signal check at lowest power, one metre away.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Some notes are about older DJI set-ups, and it says little about ELRS 4.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h2 id="crashes">Crashes, repairs and when to walk away</h2>
+      <p>You will crash, and most crashes are cheap if you are ready. Propellers break most, then motors, arms, antennas and exposed wires.<a class="cite" href="#src-55">[55]</a> A snapped motor wire is one of the most common reasons a session ends early.<a class="cite" href="#src-56">[56]</a> A small kit turns most crashes into ten-minute fixes: spare props, screws, hex drivers, a prop tool, zip ties, tape and a multimeter in your field bag; spare motors, an arm or frame, an antenna and battery leads at home.</p>
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Money <span>Budget for crashes</span></p>
+        <p>As an illustration for the 5-inch alternative (a sub-250 3-inch’s props and motors cost less), a learner flying 40 sessions a year might spend about ₹14,000 to ₹25,000 on props, motors, frame parts and an antenna, not counting batteries (our estimate from listed prices and assumed breakage; it varies a lot).<a class="cite" href="#src-57">[57]</a><a class="cite" href="#src-58">[58]</a><a class="cite" href="#src-59">[59]</a></p>
+        <p>On 15 Nov 2026, six of seven common spares sampled at one Indian store were out of stock, so keep a deeper home kit.</p>
+      </div>
+      <h3 id="three-mistakes">Three quick ways to destroy something</h3>
+      <ul>
+        <li><strong>Powering an analog video transmitter without its antenna.</strong> Reflected power can overheat and ruin it within moments. If the antenna must come off, use a 50-ohm <a class="term" data-term="dummy-load" href="../reference/glossary.html#term-dummy-load">dummy load</a>.<a class="cite" href="#src-60">[60]</a><a class="cite" href="#src-61">[61]</a></li>
+        <li><strong>Wiring a battery lead backwards.</strong> Keyed plugs prevent it, so reversals come from a wrongly soldered lead; treat even a split-second reversal as potentially fatal to the electronics.<a class="cite" href="#src-62">[62]</a> Check polarity with a <a class="term" data-term="multimeter" href="../reference/glossary.html#term-multimeter">multimeter</a>, then power a repair first through a <a class="term" data-term="smoke-stopper" href="../reference/glossary.html#term-smoke-stopper">smoke stopper</a>, a bulb or fuse-type device that limits current so a short circuit becomes a glowing bulb instead of magic smoke.<a class="cite" href="#src-63">[63]</a> A VIFLY ShortSaver 2 was ₹1,399 at one Indian shop on 15 Nov 2026.<a class="cite" href="#src-64">[64]</a></li>
+        <li><strong>Flying on with a dented or puffed pack.</strong> See the battery section above.</li>
+      </ul>
+      <details class="deeper" id="turtle">
+        <summary><span class="deeper__kind">Go deeper</span> Upside-down in the grass, or in water</summary>
+        <div class="deeper__body">
+      <p><strong>Upside-down.</strong> <a class="term" data-term="turtle-mode" href="../reference/glossary.html#term-turtle-mode">Turtle mode</a> spins the motors so that an upside-down quad can flip itself over. It needs <a class="term" data-term="dshot" href="../reference/glossary.html#term-dshot">DShot</a> motor signals and works only when the props are free to move. Forcing stuck motors (in grass or a bush) can burn the motor or ESC, so use short bursts. In Betaflight 2025.12 and later the improved crash flip is off by default until you set its rate; check Oscar Liang’s guide, <a href="https://oscarliang.com/setup-turtle-mode-flip-over-after-crash/" target="_blank" rel="noopener noreferrer">How to Setup Betaflight Turtle Mode</a> (March 2026; affiliate links), the only beginner guide updated for this change.<a class="cite" href="#src-65">[65]</a></p>
+      <p id="water"><strong>After a water landing,</strong> unplug the battery at once. Then rinse off salt or minerals with distilled water or 99 per cent isopropyl alcohol and dry it for at least a day with a fan (not in rice). Salt water keeps corroding after a “fix”, so test before you trust it.<a class="cite" href="#src-66">[66]</a> A silicone conformal coating makes electronics water-resistant, not waterproof, and must stay off plugs, buttons and the camera lens.<a class="cite" href="#src-67">[67]</a></p>
+        </div>
+      </details>
+      <h3 id="lost">If you cannot find it</h3>
+      <p>Record every flight with your goggles’ <a class="term" data-term="dvr" href="../reference/glossary.html#term-dvr">DVR</a> (video recorder): it keeps recording after the quad loses power, so replay the last seconds to see where it went down.<a class="cite" href="#src-68">[68]</a> A buzzer on the quad is heard within about 50 m; the motor beacon (a beep from the motors) only within a few metres.<a class="cite" href="#src-68">[68]</a> A self-powered buzzer keeps beeping for hours after a crash throws the battery out: the VIFLY Finder Mini weighs 3 g<a class="cite" href="#src-69">[69]</a> and was ₹1,199 at one Indian shop on 15 Nov 2026.<a class="cite" href="#src-70">[70]</a> A drone you cannot find counts as an accident you must report (next section).</p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/find-lost-quadcopter/" target="_blank" rel="noopener noreferrer">How to Find a Lost FPV Drone: Complete Recovery Guide</a></p>
+        <p class="link-card__meta">Oscar Liang · 11 September 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>A layered plan, from beeper to DVR to the last GPS fix.</dd></div>
+          <div><dt>Look for</dt><dd>The DShot beacon, which suits whoops.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Affiliate links; the GPS parts are for bigger quads.</dd></div>
+        </dl>
+      </article>
+      <h3 id="walk-away">When to walk away</h3>
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>A drone is not worth your life</span></p>
+        <p>If your quad is on or near a power line, a transformer, a railway overhead wire (25,000 volts on electrified Indian railways<a class="cite" href="#src-71">[71]</a>), a rooftop edge, a well, deep water or someone else’s land, <strong>leave it</strong>. Electricity companies tell kite-flyers the same every Sankranti: never climb poles or throw rope-tied stones.<a class="cite" href="#src-72">[72]</a></p>
+        <p>Report it to your electricity company’s helpline (for example 1912 in Telangana) or to railway staff (139). Check the numbers for your own area.</p>
+      </div>
+      <p>A drone that is badly damaged, missing or out of reach counts as an accident under the Drone Rules; it must be reported to DGCA within 48 hours (Rule 30), and nano drones are not exempt.<a class="cite" href="#src-73">[73]</a> How to report is unclear since DGCA moved to eGCA: see <a href="../chapters/indian-drone-law.html#everyone">Indian drone law</a>. Newer accident rules (2025) add a 24-hour notice for drones with a State design or operational approval; whether that reaches hobby drones is uncertain, so report early.<a class="cite" href="#src-74">[74]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> What about DJI drones?</summary>
+        <div class="deeper__body">
+          <p>DJI’s own drones are not a route for you: Indian dealers sell them only to authorised entities, private import is banned, and DJI has no service centre in India. Elsewhere, DJI’s warranty excludes unauthorised disassembly and pilot-error crashes,<a class="cite" href="#src-75">[75]</a> and Care Refresh (DJI’s paid accident-replacement plan) is not offered in India.</p>
+        </div>
+      </details>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-first-flights">
+        <p class="quiz__kicker kicker">Quick check</p>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">A ready-made whoop has just arrived and is charged. What is the best first step?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-1"> Record the firmware and ELRS versions, bind, and check the sticks with props off.</label><p class="quiz__why">Right. Both ends of the link must match, and flashing can wipe the maker’s settings, so inspect before changing anything.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-1"> Flash the newest Betaflight and ELRS to be safe.</label><p class="quiz__why">Tempting, but flashing can wipe the maker’s settings, and a version 4 radio will not talk to a version 3 receiver. Update only to make ends match or fix a known bug.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-1"> Put on the goggles and fly in the garden.</label><p class="quiz__why">You have not yet verified that the quad arms, binds or fails safely, and you cannot see your surroundings in goggles. And today no hobby drone can be registered, so flying it in the garden is not lawful (see Indian drone law).</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-1"> Install an “FCC unlock” file to get the full range.</label><p class="quiz__why">This is a legal question in India, not a set-up tip. Use settings that are lawful here.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Props off, throttle raised, radio module switched off. The OSD shows RXLOSS, then FAILSAFE, but the motors are still spinning 3 seconds later. What now?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-2"> Failsafe is not working as set. Check Stage 2 in the Failsafe tab and do not fly until the test passes.</label><p class="quiz__why">Right. By default the motors stop about 1.5 s after the last good signal. Still spinning at 3 s means a Stage 2 other than Drop, or a bug.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-2"> That is normal: the motors coast down slowly.</label><p class="quiz__why">No. With props off, the motors should stop at about 1.5 s. Motors still driven at 3 s mean failsafe is not doing its job.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-2"> The battery is low, so the test does not count.</label><p class="quiz__why">A low battery does not keep motors spinning after the link is lost. The result stands, and the quad must not fly.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-2"> Lower the throttle next time, then go flying.</label><p class="quiz__why">Throttle low for 10 seconds only triggers Betaflight’s “just disarm”, which hides the problem instead of fixing it.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You charge your first build’s 4S 850 mAh pack at 1C. What current is that, and about how long does a full charge from empty take?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-3"> 0.85 A, about an hour or a little more.</label><p class="quiz__why">1C equals the capacity in amp-hours, so 0.85 A. A full charge takes about 60 to 70 minutes.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-3"> 8.5 A, about 6 minutes.</label><p class="quiz__why">That is 10C, far above the default and unsafe unless the pack’s maker rates it.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-3"> 0.85 A, so it is fine to leave it overnight.</label><p class="quiz__why">The current is right but the habit is not: charger makers and fire services say never charge unattended or while asleep.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your quad is tangled in a tree next to a railway overhead wire. What do you do?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-4"> Leave it, keep away, and inform railway staff or the electricity company.</label><p class="quiz__why">Right. The overhead wire carries 25,000 volts. The drone is not worth your life, and a lost drone is also an accident to report.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-4"> Throw a rope with a stone to pull it down.</label><p class="quiz__why">Electricity companies specifically warn against throwing rope-tied stones near lines.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-4"> Climb the tree carefully.</label><p class="quiz__why">Climbing near a live overhead wire can kill you, even without touching it.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">A pack is slightly puffed but still flies well. What is the right call?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-5"> Retire it and hand it to a battery-collection channel.</label><p class="quiz__why">Swelling cannot be fixed, and Indian rules require waste batteries to go to a collection channel, not the bin.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-5"> Keep flying it but charge it more slowly.</label><p class="quiz__why">A slower charge does not undo the damage; puffed packs heat up more.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-5"> Store it fully charged so it recovers.</label><p class="quiz__why">A full charge is the worst storage state, and a damaged pack should be isolated, not stored.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">On a ridge you see lightning and hear the thunder 12 seconds later. What do you do?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-6"> Pack up and go indoors: the strike was about 4 km away.</label><p class="quiz__why">Right. 12 × 0.34 ≈ 4 km, well inside the 30-second (about 10 km) rule. Wait 30 minutes after the last thunder.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-6"> Finish the pack: the storm is about 12 km away.</label><p class="quiz__why">Multiply the seconds by 0.34, not 1: 12 seconds is about 4 km, and anything inside 30 seconds means go indoors now.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-6"> Keep the drone low so it is not the highest point.</label><p class="quiz__why">The danger is to you, standing in the open on a ridge, not to the drone. Go indoors.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your Betaflight quad will not arm while the Betaflight app is open on your laptop. What is the fix?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-ff-7"> Press Disconnect in the app (or reboot the quad), then arm.</label><p class="quiz__why">Right. While the app is connected, arming stays blocked.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-7"> Unplug the USB cable with the battery still in.</label><p class="quiz__why">Betaflight says pulling the cable does not clear this block; press Disconnect or reboot.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-7"> A motor is broken: order a new one.</label><p class="quiz__why">A quad that will not arm is almost always a safety block, not a fault. The OSD names the block.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-ff-7"> Flash newer firmware.</label><p class="quiz__why">Flashing wipes the maker’s settings and does nothing about this block.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+      <div class="flashcards" data-component="flashcards" id="cards-first-flights">
+        <p class="flashcards__title kicker">Flashcards: day one and safety</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>Won’t arm?</dt><dd>A safety block. Read the flag name on the OSD.</dd></div>
+          <div class="flashcard"><dt>Default failsafe</dt><dd>Short hold, Stage 1 (sticks centred, throttle minimum), then the motors stop at 1.5 s.</dd></div>
+          <div class="flashcard"><dt>Why raise throttle before the failsafe test?</dt><dd>Throttle low for 10 s makes it just disarm, hiding Stage 2.</dd></div>
+          <div class="flashcard"><dt>1C for the Aquila20’s 1,100 mAh pack</dt><dd>1.1 A, about an hour.</dd></div>
+          <div class="flashcard"><dt>Not flying for a week?</dt><dd>Storage charge: 3.80–3.85 V per cell.</dd></div>
+          <div class="flashcard"><dt>12 s from flash to thunder</dt><dd>About 4 km. Go indoors; wait 30 minutes after the last thunder.</dd></div>
+          <div class="flashcard"><dt>Analog VTX, antenna off</dt><dd>It can burn out in moments. Fit the antenna or a 50-ohm dummy load first.</dd></div>
+          <div class="flashcard"><dt>Drone on a railway wire</dt><dd>Leave it. Tell railway staff (139), and report it as an accident.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</li>
+          <li>Day one is a bench day: follow the checklist (or the Aquila20 box), record versions, bind, and test failsafe with the props off. Do not “update everything”.</li>
+          <li>A quad that will not arm is almost never broken. Betaflight’s failsafe cuts throttle, then stops the motors at 1.5 s; trust it only after watching it work.</li>
+          <li>Two hovers: first looking at the drone, then seated in goggles with a spotter. Land by timer and voltage.</li>
+          <li>Charge at 1C, awake, on a hard surface in a metal box; retire puffed or crashed packs through a collection channel. Add the Indian hazards and 112 to your routine.</li>
+          <li>Never recover a drone from a power line, railway wire, well or deep water. A lost or wrecked drone is an accident to report within 48 hours.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <ol class="timeline">
+          <li><p class="timeline__when">Now: the simulator</p><p>Make two reflexes automatic: the arm switch is your emergency stop, and you disarm the moment a crash is certain. Buy nothing for safety yet.</p></li>
+          <li><p class="timeline__when">The Aquila20 whoop</p><p>Before it arrives, make sure you can charge its 2S LiHV packs as the manual describes, and get safety glasses and spare props. Do the Aquila20 day one, the props-off failsafe test, then two hovers: indoors only if you accept that indoor flying is legally unsettled (see the <a href="#flying-today">legal box</a>), otherwise stay in the simulator until registration reopens. Land by timer and voltage.</p></li>
+          <li><p class="timeline__when">Your own build</p><p>Add a multimeter, a smoke stopper, a metal box and a home spares kit. Never power the analog VTX without its antenna. After any repair or firmware change, test failsafe again with props off. It flies only once it holds a UIN.</p></li>
+          <li><p class="timeline__when">The scenic dream</p><p>Plan around lightning, heat and fire season; bring a spotter, water and 112; and leave a drone that lands on a wire or in deep water. See <a href="../chapters/scenic-flying.html">Scenic flying</a>, the <a href="../chapters/scenic-india.html">scenic India atlas</a> and the printable <a href="../reference/field-cards.html">field cards</a>.</p></li>
+        </ol>
+        <p>Next, <a href="../chapters/should-you-build.html">Should you build?</a> shows what a self-build adds to this routine, and <a href="../chapters/learning-to-fly.html">Learning to fly</a> gives the practice plan for the hours after day one.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">London Fire Brigade, “<a href="https://www.london-fire.gov.uk/safety/e-bikes-and-e-scooters/how-to-charge-e-bikes-and-e-scooters-safely/" target="_blank" rel="noopener noreferrer">How to charge e-bikes and e-scooters safely</a>” and its page on what to do in a battery fire, current in November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-2">Oscar Liang, “<a href="https://oscarliang.com/lipo-battery-guide/" target="_blank" rel="noopener noreferrer">How to Use LiPo Batteries for FPV Drones: Beginner’s Guide and Recommendations</a>”, oscarliang.com, 3 November 2026. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-3">Betaflight project, “<a href="https://betaflight.com/docs/wiki/release/Betaflight-2026-6-Release-Notes" target="_blank" rel="noopener noreferrer">2026.6 Release Notes</a>”, Betaflight documentation, 2026. Covers the app’s Android USB support and the iOS app’s lack of USB serial. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-4">BetaFPV, “<a href="https://support.betafpv.com/hc/en-us/articles/52545717783449-Manual-for-Aquila20-FPV-Kit" target="_blank" rel="noopener noreferrer">Manual for Aquila20 FPV Kit</a>”, BetaFPV support, March 2026: switch map, N/S/M modes, factory Band B, battery use at 0–40 °C, observer when flying in goggles; failsafe behaviour not documented. Accessed 15 Nov 2026; page live 27 Nov 2026.</li>
+          <li id="src-5">BetaFPV, “<a href="https://betafpv.com/products/aquila20-fpv-kit" target="_blank" rel="noopener noreferrer">Aquila20 FPV Kit</a>”, product page, read November 2026: take-off weight 122 g, about 10 minutes of flight, BT3.0 2S HV 1,100 mAh battery, ExpressLRS 2.4G V3 receiver. Accessed 15 Nov 2026.</li>
+          <li id="src-6">ExpressLRS project, “<a href="https://www.expresslrs.org/quick-start/binding/" target="_blank" rel="noopener noreferrer">Binding ExpressLRS</a>”, ExpressLRS documentation, last updated October 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-7">ExpressLRS project, “<a href="https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0" target="_blank" rel="noopener noreferrer">ExpressLRS 4.0.0 release notes</a>”, GitHub, 6 February 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-8">Betaflight project, “<a href="https://betaflight.com/docs/wiki/getting-started/firmware-installation" target="_blank" rel="noopener noreferrer">Firmware Installation</a>”, Betaflight documentation, current in November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-9">BetaFPV, “<a href="https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter" target="_blank" rel="noopener noreferrer">Air65 II Brushless Whoop Quadcopter</a>”, product page, read 14 November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-10">Oscar Liang, “<a href="https://oscarliang.com/betafpv-air65-ii/" target="_blank" rel="noopener noreferrer">BetaFPV Air65 II review</a>”, oscarliang.com, early 2026 (one reviewer). Accessed 15 Nov 2026.</li>
+          <li id="src-11">ExpressLRS project, “<a href="https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.1" target="_blank" rel="noopener noreferrer">ExpressLRS 4.0.1 release notes</a>”, GitHub, 12 May 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-12">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Cli" target="_blank" rel="noopener noreferrer">Command Line Interface (CLI), 2025.12 reference</a>”, Betaflight documentation. Accessed 15 Nov 2026.</li>
+          <li id="src-13">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Safety" target="_blank" rel="noopener noreferrer">Safety</a>”, Betaflight documentation, current in November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-14">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Runaway-Takeoff-Prevention" target="_blank" rel="noopener noreferrer">Runaway Takeoff Prevention</a>”, Betaflight documentation, current in November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-15">ASSURE (FAA Center of Excellence for UAS), “<a href="https://www.assureuas.org/wp-content/uploads/2021/06/A4-Final-Report.pdf" target="_blank" rel="noopener noreferrer">UAS Ground Collision Severity Evaluation (A4) Final Report</a>”, June 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-16">DJI, “<a href="https://www.dji.com/global/neo-2/specs" target="_blank" rel="noopener noreferrer">DJI Neo 2 specs</a>”, dji.com, read November 2026. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-17">DJI, “<a href="https://www.dji.com/global/avata-2/specs" target="_blank" rel="noopener noreferrer">DJI Avata 2 specs</a>”, dji.com, read November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-18">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe</a>”, Betaflight documentation, current in November 2026 (“Stage 1 Failsafe” and “Drop Mode” sections). Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-19">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Arming-Sequence-And-Safety" target="_blank" rel="noopener noreferrer">Arming Sequence &amp; Safety</a>”, Betaflight documentation, page edited October 2026. Its flag table lags the 2026.6 source code; numbering here is checked against the source. Accessed 15 Nov 2026.</li>
+          <li id="src-20">Betaflight project, “<a href="https://betaflight.com/docs/wiki/getting-started/troubleshooting" target="_blank" rel="noopener noreferrer">Troubleshooting</a>”, Betaflight documentation, January 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-21">Oscar Liang, “<a href="https://oscarliang.com/learn-flying-fpv-multirotors/" target="_blank" rel="noopener noreferrer">Learn How to Fly FPV Drones – Tips and Practice</a>”, oscarliang.com, May 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-22">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20251210/DJI_Neo_2_User_Manual_v1.2_en.pdf" target="_blank" rel="noopener noreferrer">DJI Neo 2 User Manual v1.2</a>”, December 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-23">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Battery" target="_blank" rel="noopener noreferrer">Battery</a>”, Betaflight documentation, with source at tag 2026.6.2. Accessed 15 Nov 2026.</li>
+          <li id="src-24">Oscar Liang, “<a href="https://oscarliang.com/fpv-drone-pre-flight-checklist/" target="_blank" rel="noopener noreferrer">Preparing for FPV Drone Session: Checklist Before Flying Your Quad</a>”, oscarliang.com, 12 April 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-25">UK Civil Aviation Authority, “<a href="https://www.caa.co.uk/drones/open-category/drone-code/making-every-flight-safe-points-10-to-20/" target="_blank" rel="noopener noreferrer">The Drone and Model Aircraft Code: making every flight safe</a>”, caa.co.uk, current in November 2026. UK law, used here only as a general model. Accessed 15 Nov 2026.</li>
+          <li id="src-26">Muvalia G, Jamshed N, Sinha TP, Bhoi S (AIIMS), “<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6792401/" target="_blank" rel="noopener noreferrer">Kite-string injuries: A case series</a>”, Int J Crit Illn Inj Sci 9(3):147–150, 2019. Accessed 15 Nov 2026.</li>
+          <li id="src-27">ETV Bharat, “<a href="https://www.etvbharat.com/en/bharat/delhi-bans-drones-uavs-ahead-of-independence-day-restrictions-from-august-2-16-enn26080102233" target="_blank" rel="noopener noreferrer">Delhi Bans Drones, UAVs Ahead Of Independence Day; Restrictions From August 2 to 16</a>”, 1 August 2026 (a single news source). Accessed 15 Nov 2026.</li>
+          <li id="src-28">Kumar N, Qureshi Q, Jhala YV, Gosler AG, Sergio F, “<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0204549" target="_blank" rel="noopener noreferrer">Offspring defense by an urban raptor responds to human subsidies and ritual animal-feeding practices</a>”, PLOS ONE 13(10): e0204549, 2018. Accessed 15 Nov 2026.</li>
+          <li id="src-29">National Rabies Control Programme, “<a href="https://rabiesfreeindia.mohfw.gov.in/faq" target="_blank" rel="noopener noreferrer">FAQ</a>”, Ministry of Health and Family Welfare, updated November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-30">NCDC, Ministry of Health and Family Welfare, “<a href="https://ncdc.mohfw.gov.in/uploads/pdf/5.%20Public%20Health%20Advisory_Extreme%20HeatHeatwave.pdf" target="_blank" rel="noopener noreferrer">Public Health Advisory: Extreme Heat/Heatwave 2026</a>”, 19 May 2026. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-31">Central Pollution Control Board, “<a href="https://app.cpcbccr.com/ccr_docs/About_AQI.pdf" target="_blank" rel="noopener noreferrer">About National Air Quality Index (AQI)</a>”, cpcb.nic.in, current in November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-32">Ministry of Health and Family Welfare / NPCCHH, “<a href="https://ncdc.mohfw.gov.in/uploads/pdf/Enclosure%201.%20DO%20letter%20from%20Secretary,%20DoHFW%20to%20CS_AP%20Advisory_2025.pdf" target="_blank" rel="noopener noreferrer">Advisory on Air Pollution and Health</a>”, 1 November 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-33">National Crime Records Bureau, “<a href="https://www.ncrb.gov.in/uploads/files/1ADSIPublication-2023.pdf" target="_blank" rel="noopener noreferrer">Accidental Deaths &amp; Suicides in India 2023</a>”, published 29 September 2025: 6,444 deaths from forces of nature, 39.7% of them from lightning (about 2,560, our arithmetic). Accessed 27 Nov 2026.</li>
+          <li id="src-34">National Disaster Management Authority, “<a href="https://ndma.gov.in/sites/default/files/PDF/Guidelines/Guidelines-on-TSL-HSW.pdf" target="_blank" rel="noopener noreferrer">Guidelines for Preparation of Action Plan: Thunderstorm &amp; Lightning/Squall/Dust/Hailstorm and Strong Winds</a>”, 2018: open-field risk and the 30-second / 30-minute rule. Accessed 15 Nov 2026.</li>
+          <li id="src-35">Uttarakhand Forest Department, “<a href="https://forest.uk.gov.in/uploads/documents/doc-5269_fireplan2025.pdf" target="_blank" rel="noopener noreferrer">Fire Plan 2025</a>”, October 2025. No 2026 plan found. Accessed 15 Nov 2026.</li>
+          <li id="src-36">Ministry of Home Affairs, “<a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer">Emergency Response Support System (112)</a>”, 112.gov.in, read November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-37">World Health Organization, “<a href="https://www.who.int/news-room/fact-sheets/detail/burns" target="_blank" rel="noopener noreferrer">Burns</a>”, fact sheet, 21 October 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-38">ISDT, “<a href="https://www.isdt.co/down/pdf/608AC.pdf" target="_blank" rel="noopener noreferrer">608AC Smart Charger user manual</a>”, maker’s manual, undated. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-39">Oscar Liang, “<a href="https://oscarliang.com/best-tiny-whoop/" target="_blank" rel="noopener noreferrer">Best Tiny Whoop</a>” (chargers section), oscarliang.com, read November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-40">Battery University, “<a href="https://batteryuniversity.com/article/bu-702-how-to-store-batteries" target="_blank" rel="noopener noreferrer">BU-702: How to Store Batteries</a>”, Isidor Buchmann. Lab estimates for lithium-cobalt cells, not hobby LiPo packs. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-41">Battery University, “<a href="https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures" target="_blank" rel="noopener noreferrer">BU-410: Charging at High and Low Temperatures</a>”, March 2022 (lithium-ion in general). Accessed 15 Nov 2026.</li>
+          <li id="src-42">Oscar Liang, “<a href="https://oscarliang.com/when-retire-lipo-battery/" target="_blank" rel="noopener noreferrer">When to Retire/Dispose LiPo Battery?</a>”, oscarliang.com, 2020 (revised February 2023). One expert’s rule of thumb. Accessed 15 Nov 2026.</li>
+          <li id="src-43">Oscar Liang, “<a href="https://oscarliang.com/parallel-charging-multiple-lipo/" target="_blank" rel="noopener noreferrer">Mastering LiPo Parallel Charging</a>”, oscarliang.com, April 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-44">Oscar Liang, “<a href="https://oscarliang.com/choose-lipo-battery-charger-power-supply/" target="_blank" rel="noopener noreferrer">Choosing the Best LiPo Battery Charger and Power Supply for FPV Drones</a>”, oscarliang.com, July 2025 (modified October 2026). Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-45">Battery University, “<a href="https://batteryuniversity.com/article/bu-304a-safety-concerns-with-li-ion" target="_blank" rel="noopener noreferrer">BU-304a: Safety Concerns with Li-ion</a>”, 22 February 2022: what to do with an overheating, hissing or bulging pack; disconnecting may not stop a runaway. Accessed 15 Nov 2026.</li>
+          <li id="src-46">Larsson F, Andersson P, Blomqvist P, Mellander B-E, “<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5577247/" target="_blank" rel="noopener noreferrer">Toxic fluoride gas emissions from lithium-ion battery fires</a>”, Scientific Reports 7:10018, August 2017. Cell-level lab tests. Accessed 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-47">Ministry of Environment, Forest and Climate Change, “<a href="https://eprbattery.cpcb.gov.in/upload/adminDoc/Battery-WasteManagementRules-2022.pdf" target="_blank" rel="noopener noreferrer">Battery Waste Management Rules, 2022</a>” (S.O. 3984(E)), 24 August 2022; amended to February 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-48">Central Pollution Control Board, “<a href="https://eprbattery.cpcb.gov.in/upload/adminDoc/Guidelines%20for%20Collectio,%20Handling,%20Storage%20and%20Transportation%20of%20Waste%20Batteries.pdf" target="_blank" rel="noopener noreferrer">Guidelines for Collection, Handling, Storage and Transportation of Waste Batteries</a>”, July 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-49">Bureau of Indian Standards, “<a href="https://www.bis.gov.in/bis-apps/?lang=en" target="_blank" rel="noopener noreferrer">BIS Care app</a>”, bis.gov.in, read November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-50">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-drone-build-mistakes-common-errors-after-200-repairs" target="_blank" rel="noopener noreferrer">After 200 Repairs, These Are the FPV Build Mistakes We See Every Week</a>”, 8 May 2026 (a UK shop; self-reported figures, no method published). Accessed 15 Nov 2026.</li>
+          <li id="src-51">Oscar Liang, “<a href="https://oscarliang.com/fpv-drone-motors-get-hot/" target="_blank" rel="noopener noreferrer">Why FPV Drone Motors Get Hot: Causes and How to Fix/Prevent It</a>”, oscarliang.com, May 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-52">DJI, “<a href="https://www.dji.com/global/o4-air-unit/faq" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series FAQ</a>”, dji.com, current in November 2026 (the O4 Pro footnote gives “thermal balance” at 25 °C). Accessed 15 Nov 2026.</li>
+          <li id="src-53">iFlight, “<a href="https://shop.iflight.com/help-center-shipping.html" target="_blank" rel="noopener noreferrer">Shipping Tips</a>”, shop.iflight.com, store policy read November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-54">Betaflight project, “<a href="https://github.com/betaflight/firmware-presets" target="_blank" rel="noopener noreferrer">Firmware Presets repository (README)</a>”, GitHub, November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-55">MEPS King, “<a href="https://mepsking.com/blog/which-fpv-drone-parts-are-most-likely-to-break.html" target="_blank" rel="noopener noreferrer">Which Parts of FPV Drone are Most Likely to Break and How to Protect Them?</a>”, mepsking.com, 2026 (a motor maker’s blog). Accessed 15 Nov 2026.</li>
+          <li id="src-56">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-drone-field-repair-kit-what-to-bring-flying-field" target="_blank" rel="noopener noreferrer">The Field Kit That Saved Our Flying Sessions</a>”, May 2026 (a UK repair workshop). Accessed 15 Nov 2026.</li>
+          <li id="src-57">RC Mumbai, “<a href="https://rcmumbai.com/products/gemfan-hurricane-51466-v2-3-blade-propeller-mck-edition-set-of-4-tiger-orange" target="_blank" rel="noopener noreferrer">product pages (propellers, connectors, whoop props)</a>”, Indian retailer, listed prices read 15 November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-58">GEPRC, “<a href="https://geprc.com/product/geprc-speedx2-2207-1960kv-2050kv-motor/" target="_blank" rel="noopener noreferrer">official store product pages (motors, frame parts)</a>”, listed US dollar prices converted at ₹94.20 per US$ (13 Nov 2026), about 1.4% above the 27 Nov rate of ₹92.91, before shipping, duty and GST. Accessed 15 Nov 2026.</li>
+          <li id="src-59">iFlight, “<a href="https://shop.iflight.com/sitemap.xml" target="_blank" rel="noopener noreferrer">official store product pages and sitemap (motors, replacement part sets)</a>”, listed prices read November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-60">Oscar Liang (guest author Dronebirth), “<a href="https://oscarliang.com/fix-overheat-issue-video-transmitter/" target="_blank" rel="noopener noreferrer">Fix Overheat Issue on Video Transmitter – TS5828</a>”, oscarliang.com, 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-61">Oscar Liang, “<a href="https://oscarliang.com/rf-dummy-load/" target="_blank" rel="noopener noreferrer">Why Use RF Dummy Load on VTX, Radio, and Antenna</a>”, oscarliang.com, 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-62">IntoFPV community forum, “<a href="https://intofpv.com/printthread.php?tid=19827" target="_blank" rel="noopener noreferrer">thread on reversed-polarity damage</a>”, 2022 (community opinion, not tested evidence; views differ on how badly a brief reversal hurts). Accessed 15 Nov 2026.</li>
+          <li id="src-63">Oscar Liang, “<a href="https://oscarliang.com/smoke-stopper/" target="_blank" rel="noopener noreferrer">Build a Smoke Stopper for Mini Quad and Drones</a>”, oscarliang.com, 2018. Accessed 15 Nov 2026.</li>
+          <li id="src-64">TujoRC, “<a href="https://tujorc.com/product/vifly-shortsaver-2-smart-smoke-stopper-xt60-xt30/" target="_blank" rel="noopener noreferrer">VIFLY ShortSaver 2: Smart Smoke Stopper XT60 + XT30</a>”, Indian shop listing, ₹1,399 including GST on 15 November 2026 (unchanged on 27 November). Accessed 15 Nov 2026.</li>
+          <li id="src-65">Oscar Liang, “<a href="https://oscarliang.com/setup-turtle-mode-flip-over-after-crash/" target="_blank" rel="noopener noreferrer">How to Setup Betaflight Turtle Mode (Flip Over After Crash)</a>”, oscarliang.com, March 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-66">Oscar Liang, “<a href="https://oscarliang.com/quadcopter-crash-into-water/" target="_blank" rel="noopener noreferrer">Mini Quad Crashed into Sea: Salt Water = Drone Killer</a>”, oscarliang.com, September 2018. Accessed 15 Nov 2026.</li>
+          <li id="src-67">Oscar Liang, “<a href="https://oscarliang.com/waterproofing-drone-electronics/" target="_blank" rel="noopener noreferrer">Waterproofing FPV Drone Electronics: Silicone Conformal Coating Tutorial</a>”, oscarliang.com, May 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-68">Oscar Liang, “<a href="https://oscarliang.com/find-lost-quadcopter/" target="_blank" rel="noopener noreferrer">How to Find a Lost FPV Drone: Complete Recovery Guide</a>”, oscarliang.com, 11 September 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-69">Oscar Liang, “<a href="https://oscarliang.com/beeper-fpv-drone/" target="_blank" rel="noopener noreferrer">Beepers for FPV Drones: Everything You Need to Know</a>”, oscarliang.com, 29 October 2024: self-powered VIFLY Finder Mini, 3 g, beeps up to about 7 hours. Accessed 15 Nov 2026.</li>
+          <li id="src-70">TujoRC, “<a href="https://tujorc.com/product/vifly-finder-mini-micro-fpv-drone-buzzer/" target="_blank" rel="noopener noreferrer">VIFLY Finder Mini: Micro FPV Drone Buzzer</a>”, Indian shop listing, ₹1,199 including GST, in stock on 15 November 2026 (not re-checked). Accessed 15 Nov 2026.</li>
+          <li id="src-71">Telangana Today, “<a href="https://telanganatoday.com/south-central-railway-warns-against-kite-flying-near-tracks-after-electrocutions" target="_blank" rel="noopener noreferrer">South Central Railway warns against kite flying near tracks after electrocutions</a>”, news report. Accessed 15 Nov 2026.</li>
+          <li id="src-72">Siasat.com, “<a href="https://www.siasat.com/be-safe-while-flying-kites-tgspdcl-cautions-for-safe-sankranti-in-telangana-3163562/" target="_blank" rel="noopener noreferrer">‘Be safe while flying kites,’ TGSPDCL cautions for safe Sankranti in Telangana</a>”, January 2025. About kites, applied here to drones by analogy. Accessed 15 Nov 2026.</li>
+          <li id="src-73">Ministry of Civil Aviation, “<a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">Drone Rules, 2021</a>” (G.S.R. 589(E)), Gazette of India, 25 August 2021. Rule 3(1)(b) (an accident includes a drone that “sustains significant damage or goes missing or is completely inaccessible”) and Rule 30 (report within 48 hours); not changed by the 2022 and 2023 amendments. Accessed 15 Nov 2026.</li>
+          <li id="src-74">Ministry of Civil Aviation, “<a href="https://thc.nic.in/Central%20Governmental%20Rules/Aircraft%20Investigation%20of%20Accidents%20and%20Incidents%20Rules,2025.pdf" target="_blank" rel="noopener noreferrer">Draft Aircraft (Investigation of Accidents and Incidents) Rules, 2025</a>” (G.S.R. 310(E), 14 May 2025), copy on thc.nic.in: a 24-hour notice, and “only unmanned aircraft which have design or operational approval given by a State” count. Draft text; whether the final rules reach hobby drones is uncertain. Accessed 27 Nov 2026.</li>
+          <li id="src-75">DJI, “<a href="https://www.dji.com/global/service/policy" target="_blank" rel="noopener noreferrer">After-Sales Service Policies</a>”, dji.com, current in November 2026; the Care Refresh store page shows “Not available in your country/region” when opened from India (27 Nov 2026). Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="first-flights-and-safety/first-flights-and-safety.model.js"></script>
+<script src="first-flights-and-safety/first-flights-and-safety.js"></script>
+</body>
+</html>

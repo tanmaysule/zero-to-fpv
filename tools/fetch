@@ -1,0 +1,135 @@
+#!/bin/bash
+# fetch — download a URL from THIS machine (it is in India, so Indian government and news sites that
+# refuse WebFetch usually work) and print readable text. HTML → text, PDF → text (with OCR fallback).
+#
+#   tools/fetch <url>                    first 400 lines
+#   tools/fetch <url> 200 401            200 lines starting at line 401
+#   tools/fetch <url> --grep "pattern"   matching lines with 2 lines of context (case-insensitive)
+#
+# The header shows the final URL, HTTP status, content type and Last-Modified (useful for "as of").
+# A dead or unreachable site fails within about 35 s, with advice on what to do next.
+# Automatic fallbacks: macOS networking (nscurl) for incomplete certificate chains and for bot walls
+# that block curl (HTTP 403); then, for expired or self-signed certificates, an unverified fetch that
+# is clearly labelled "TLS: NOT VERIFIED". Pages that need JavaScript: node tools/render.js <url>.
+# Be polite: at most one request every 2–3 seconds to the same site; on HTTP 429 stop for minutes.
+set -u
+url="${1:?usage: tools/fetch <url> [max_lines [start_line]] | [--grep pattern]}"
+here="$(cd "$(dirname "$0")" && pwd)"
+ua="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+lang="Accept-Language: en-IN,en;q=0.9"
+tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
+via="curl"; tls=""
+
+fetch_curl() {  # extra curl flags as arguments; sets rc, meta, took
+  local t0=$SECONDS
+  # --speed-time: a server that accepts the connection but then sends nothing for 30 s (a bot
+  # "tarpit") is abandoned early, so the nscurl fallback still fits in the Bash tool's 2 minutes
+  meta=$(curl -sSL "$@" -A "$ua" -H "$lang" --compressed --connect-timeout 15 --max-time 75 \
+    --speed-limit 1 --speed-time 30 \
+    -D "$tmp/h" -o "$tmp/b" -w "%{http_code}|%{content_type}|%{url_effective}" "$url" 2>"$tmp/e")
+  rc=$?; took=$((SECONDS - t0))
+}
+fetch_ns() {    # macOS networking stack; nscurl exits 0 even when it fails, so check its output
+  sleep 2; : > "$tmp/nb"; : > "$tmp/nh"   # (pause: stay polite to the site)
+  nscurl -m 30 -A "$ua" -H "$lang" -D "$tmp/nh" -o "$tmp/nb" "$url" >/dev/null 2>"$tmp/ne"
+  if grep -q "Load failed" "$tmp/ne" || [ ! -s "$tmp/nb" ]; then return 1; fi
+  local code; code=$(head -1 "$tmp/nh" | awk '{print $2}')
+  case "$code" in 2*) ;; *) return 1 ;; esac
+  local ct; ct=$(grep -i '^content-type:' "$tmp/nh" | tail -1 | cut -d' ' -f2- | tr -d '\r')
+  mv "$tmp/nb" "$tmp/b"; mv "$tmp/nh" "$tmp/h"
+  meta="$code|$ct|$url"; rc=0; via="nscurl (macOS networking)"
+}
+fail() { echo "FETCH FAILED: $1"; echo "Next: $2"; exit 1; }
+
+noconn() { grep -q "Failed to connect\|Could not connect\|Connection refused" "$tmp/e"; }
+
+fetch_curl
+# one quick retry when the connection itself failed
+if { [ $rc -eq 7 ] || { [ $rc -eq 28 ] && noconn; }; } && [ "$took" -lt 20 ]; then sleep 3; fetch_curl; fi
+cert_err="$(tr '\n' ' ' < "$tmp/e" | cut -c1-160)"
+case $rc in
+  35|51|60|83)  # TLS or certificate problem: macOS networking fetches missing intermediate certificates
+    if ! fetch_ns && [ "$rc" != 35 ]; then
+      sleep 2; fetch_curl -k
+      [ $rc -eq 0 ] && tls="NOT VERIFIED (${cert_err}) — the text is shown for reading; cross-check before citing"
+    fi ;;
+  16|52|56|92) fetch_ns || true ;;  # connection or HTTP/2 stream cut: a bot wall that fingerprints curl
+  28) if ! noconn && [ "$took" -lt 60 ]; then fetch_ns || true; fi ;;  # tarpit: connected, then silence
+esac
+if [ $rc -eq 0 ] && [ "${meta%%|*}" = "403" ]; then fetch_ns || true; fi  # bot wall: try macOS networking
+
+if [ $rc -ne 0 ]; then
+  err="$(tr '\n' ' ' < "$tmp/e" | cut -c1-200)"
+  case $rc in
+    6) fail "host not found (DNS) — this domain no longer exists. $err" \
+         "find the current URL with WebSearch. Known moves: egazette.nic.in → egazette.gov.in; future.indiankanoon.org → indiankanoon.org (same /doc/<id>/)." ;;
+    7|28) if [ "$took" -ge 70 ]; then
+            fail "the download did not finish within 75 s. $err" \
+              "for a very large file, download it with curl -sL --max-time 300 -o <file> <url> (run_in_background), then tools/bin/pdftext <file>."
+          fi
+          noconn || fail "the site accepted the connection but sent nothing (a bot wall, or overloaded). $err" \
+            "try node tools/render.js \"$url\" once, or WebFetch once; otherwise use another source."
+          fail "the site did not answer (it is down, or refuses connections from this network). $err" \
+            "do not retry it in a loop. Try WebFetch once (different network), or a mirror with the same text (egazette.gov.in, indiankanoon.org, prsindia.org, pib.gov.in), and cite the primary document." ;;
+    16|52|56|92) fail "the site cut the connection (a bot wall that blocks scripts). $err" \
+            "try node tools/render.js \"$url\" once; otherwise use another source." ;;
+    35|51|60|83) fail "TLS/certificate error that no fallback could get past. $err" "try WebFetch once, or another source for the same document." ;;
+    *) fail "curl exit $rc. $err" "try WebFetch once, or another source." ;;
+  esac
+fi
+[ -s "$tmp/b" ] || fail "empty response (HTTP ${meta%%|*})." "try WebFetch once, or another source."
+
+code="${meta%%|*}"; rest="${meta#*|}"; ctype="${rest%%|*}"; final="${rest#*|}"
+lastmod="$(grep -i '^last-modified:' "$tmp/h" 2>/dev/null | tail -1 | cut -d' ' -f2- | tr -d '\r')"
+
+# Some portals (CBIC's CONTENTREPO links and taxinformation API) send a PDF as base64 inside JSON,
+# {"data":"JVBERi0..."}: decode it so it is read like any other PDF.
+b64=""
+if [ "$(head -c 1 "$tmp/b")" = "{" ] && head -c 4096 "$tmp/b" | grep -q '"JVBERi0'; then
+  python3 -I -c 'import base64, json, sys
+def find(x):
+    if isinstance(x, str):
+        return x if x.startswith("JVBERi0") else None
+    for v in (x.values() if isinstance(x, dict) else x if isinstance(x, list) else []):
+        r = find(v)
+        if r:
+            return r
+s = find(json.load(open(sys.argv[1])))
+if not s:
+    sys.exit(1)
+open(sys.argv[2], "wb").write(base64.b64decode(s))' "$tmp/b" "$tmp/b64.pdf" 2>/dev/null && mv "$tmp/b64.pdf" "$tmp/b" && b64=1
+fi
+
+if [ "$(head -c 5 "$tmp/b")" = "%PDF-" ]; then
+  kind=pdf; "$here/bin/pdftext" "$tmp/b" > "$tmp/t" 2>"$tmp/pe"
+  grep -q '[^[:space:]]' "$tmp/t" || cat "$tmp/pe" >> "$tmp/t"  # show pdftext's errors only if no text
+elif echo "$ctype" | grep -qi "html" || head -c 600 "$tmp/b" | grep -qi "<html\|<!doctype"; then
+  kind=html; textutil -convert txt -format html -inputencoding UTF-8 -stdin -stdout < "$tmp/b" > "$tmp/t" 2>/dev/null \
+    || sed -e 's/<[^>]*>//g' "$tmp/b" > "$tmp/t"
+else
+  kind=text; cp "$tmp/b" "$tmp/t"
+fi
+# squeeze runs of blank lines
+awk 'NF{print; blank=0; next} !blank{print ""; blank=1}' "$tmp/t" > "$tmp/t2"
+total=$(wc -l < "$tmp/t2" | tr -d ' ')
+echo "URL: $final"
+echo "HTTP: $code · Type: ${ctype:-unknown} ($kind) · Last-Modified: ${lastmod:-n/a} · Lines: $total"
+[ "$via" != "curl" ] && echo "Via: $via"
+[ -n "$b64" ] && echo "Decoded: the server sent this PDF as base64 inside JSON; its text is below."
+[ -n "$tls" ] && echo "TLS: $tls"
+if [ "$code" = "429" ]; then
+  echo "RATE-LIMITED (HTTP 429): this site is throttling this machine. Do NOT request it again for at least"
+  echo "10 minutes; use another source. (web.archive.org does this to scripts — use it sparingly.)"
+  exit 2
+fi
+[ "$code" -ge 400 ] 2>/dev/null && echo "WARNING: HTTP $code — this is probably an error page, not the document."
+[ "$kind" = "html" ] && [ "$total" -lt 8 ] && echo "NOTE: almost no text — the page is probably rendered by JavaScript. Try: node tools/render.js \"$url\""
+echo "----"
+if [ "${2:-}" = "--grep" ]; then
+  grep -n -i -C 2 -- "${3:?--grep needs a pattern}" "$tmp/t2" | head -200
+  exit 0
+fi
+max="${2:-400}"; start="${3:-1}"
+sed -n "${start},$((start + max - 1))p" "$tmp/t2"
+end=$((start + max - 1)); [ $end -gt $total ] && end=$total
+echo "---- [lines $start–$end of $total]"

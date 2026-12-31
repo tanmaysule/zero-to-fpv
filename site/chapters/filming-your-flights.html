@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filming your flights · Zero to FPV</title>
+<meta name="description" content="Cinematic shots, cameras and stabilisation, and turning footage into a film in India.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/filming-your-flights.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="filming-your-flights">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part G · The scenic dream</span><span aria-hidden="true">·</span><span>Chapter 18</span></p>
+        <h1>Filming your flights</h1>
+        <p class="lede">Cinematic shots, cameras and stabilisation, and turning footage into a film in India.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 27 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Know what each step of your path can film: simulator replays now, an analog DVR for practice, 4K once you build the O4 Pro quad.</li>
+            <li>Pick a first cinematic shot to rehearse in the simulator, and say why it looks smooth.</li>
+            <li>Set your camera angle for your speed, using a calculator you can play with.</li>
+            <li>Choose a shutter speed and an ND filter, and keep the camera from pushing you over India’s 250 g line.</li>
+            <li>Turn clips into a film with a legal editor, a simple colour grade, safe music and two backups.</li>
+          </ul>
+          <p class="learn__answers">Answers your question: “Everything else a newcomer needs but didn’t know to ask” (here: how to film, and what happens after you land).</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture the dream one more time. Goggles on, you are gliding along a ridge in the early light, the valley falling away beneath you. Now picture the part you have not thought about yet: the video. Two weeks later, will you have a film you are proud to show your family, or forty minutes of shaky, washed-out clips that you are not allowed to post?</p>
+      <p>The difference is rarely talent. It is a handful of habits and facts nobody mentions: how to fly for the camera, how to record well, and how to turn clips into a film.</p>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Seven things nobody warns you about</p>
+        <ol>
+          <li>“Cinematic” does not mean slow. It means smooth.</li>
+          <li>A camera is payload: it counts towards India’s 250 g line.</li>
+          <li>In India, golden light lasts roughly half an hour, not an hour.</li>
+          <li>Stabilising software and a slow shutter fight each other.</li>
+          <li>One hour of 4K video can fill about 58 GB.</li>
+          <li>Popular editing apps and film songs can be unavailable or claimed in India.</li>
+          <li>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</li>
+        </ol>
+      </div>
+
+      <div class="callout callout--note" role="note" id="your-path">
+        <p class="callout__title">Your filming path <span>What each step can record</span></p>
+        <ul>
+          <li><strong>Simulator (now):</strong> nothing to keep, but this is where you rehearse lines. Uncrashed and The Zone can record a replay as video, so you can practise editing at no cost.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a></li>
+          <li><strong>Aquila20 whoop:</strong> records no HD video. Its VR04 goggles can record the live view (a <a class="term" data-term="dvr" href="../reference/glossary.html#term-dvr">DVR</a>) at 480p, fine for reviewing a line but not for posting.<a class="cite" href="#src-3">[3]</a> It flies indoors only, if at all (see below).</li>
+          <li><strong>First build (analog, sub-250 g):</strong> also no HD video. It is for learning to build and fly, not for film.</li>
+          <li><strong>Scenic camera (second build):</strong> a DJI <a class="term" data-term="o4-pro" href="../reference/glossary.html#term-o4-pro">O4 Pro</a> (about 32 g) records 4K on board, on the same sub-250 g 3-inch frame.<a class="cite" href="#src-4">[4]</a></li>
+        </ul>
+        <p>So most of this chapter is for later, but its habits are cheapest to learn now, in the simulator. Whether you may fly today: see the box at the top of the shot ladder.</p>
+      </div>
+
+      <h2 id="cinematic">What “cinematic” really means</h2>
+      <p>Think of a good tour guide walking you through a palace. They never rush, never stop suddenly, and always know where the next beautiful thing is. <a class="term" data-term="cinematic" href="../reference/glossary.html#term-cinematic">Cinematic</a> FPV footage is that: steady speed, small gentle stick movements, a camera angle that suits how fast you are going, and a planned line that passes something worth seeing, ideally in good light.<a class="cite" href="#src-5">[5]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Cinematic means flying slowly.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Cinematic means smooth and flowing. Speed is fine if your inputs are smooth and the camera angle matches the speed.<a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-6">[6]</a></p></div>
+        </div>
+      </div>
+
+      <p>Most impressive “<a class="term" data-term="one-take" href="../reference/glossary.html#term-one-take">one-take</a>” videos are not improvised. They are scouted, rehearsed and test-flown, like a stage play with no edits. Even DJI’s own manual tells you to make test flights to set routes and preview scenes.<a class="cite" href="#src-7">[7]</a> The rest of this chapter is, in a way, how to prepare.</p>
+
+      <h2 id="shot-ladder">A ladder of shots, safest first</h2>
+      <div class="callout callout--legal" role="note" id="flying-today">
+        <p class="callout__title">Legal</p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India’s Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has “temporarily suspended” registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA’s drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+      <p>The classic <a class="term" data-term="shot-ladder" href="../reference/glossary.html#term-shot-ladder">shot ladder</a> runs: push-in, reveal, orbit, dive, ridge surf, chase, fly-through, top-down and one-take tour. The first rungs are gentle. Dives, ridge surfing, fast chases and tight gaps need manual <a class="term" data-term="acro-mode" href="../reference/glossary.html#term-acro-mode">Acro</a> flying and many hours of practice, so they are not for you yet. (In <a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a>, self-levelling <a class="term" data-term="angle-mode" href="../reference/glossary.html#term-angle-mode">Angle mode</a> caps the tilt at 60° by default, per the 2025.12 reference; the current release is 2026.6.2. So a true dive is impossible in it.)<a class="cite" href="#src-8">[8]</a></p>
+      <p>Here is the ladder we suggest. Practise every step in a <a class="term" data-term="simulator" href="../reference/glossary.html#term-simulator">simulator</a> first. Outdoors, fly the steps only once your drone holds a UIN (see the box above): first on your analog build in Angle mode, then on the O4 Pro build. The Aquila20 whoop, if you choose to fly it indoors, is for stick skills (N mode, then S, then M), not for these shots.</p>
+
+      <ol class="steps" id="ladder">
+        <li><p class="steps__title">Slow push-in towards a tree or rock across open ground, 2–10 m high</p><p>Simulator, then your first build. Nothing moves; plan to stop well short.</p></li>
+        <li><p class="steps__title">Rising <a class="term" data-term="reveal-shot" href="../reference/glossary.html#term-reveal-shot">reveal</a> from behind a low wall or rock</p><p>Simulator, then your first build. A vertical move into open sky.</p></li>
+        <li><p class="steps__title">Pull-back reveal (fly slowly backwards from a subject)</p><p>Simulator, then your first build. Slow and short; check the space behind you first.</p></li>
+        <li><p class="steps__title">Wide <a class="term" data-term="orbit-shot" href="../reference/glossary.html#term-orbit-shot">orbit</a> of a still object, never a person or monument</p><p>Simulator, then your first build, by hand. A big radius clears everything outside it.</p></li>
+        <li><p class="steps__title">Top-down over empty ground</p><p>Simulator for now: a fixed, up-tilted FPV camera cannot look straight down (DJI’s goggle drones use a tilting gimbal). Nobody below.</p></li>
+        <li><p class="steps__title">Slow side-on tracking of a friend who agreed, walking</p><p>Simulator, then your build in Angle mode. Slow subject, empty path, never overhead.</p></li>
+        <li><p class="steps__title">Low cruise over grass at 3–5 m</p><p>Your first build, then the O4 Pro build, in Acro, after the simulator drills. Soft ground, small drone.</p></li>
+      </ol>
+      <p>The ladder is our recommendation, drawn from our shot-craft research. Leave plenty of room to stop: DJI tells Avata 2 pilots to allow at least 10 m to stop a climb or descent, and at least 30 m to stop in Sport mode, even in still air.<a class="cite" href="#src-7">[7]</a> A home-built quad in Acro has no automatic brake at all.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> DJI’s goggle drones fly some rungs for you</summary>
+        <div class="deeper__body">
+          <p>On DJI’s ready-made “<a class="term" data-term="goggle-drone" href="../reference/glossary.html#term-goggle-drone">goggle drones</a>”, automatic modes fly some of these shots: the Neo 2’s Dronie, Circle and ActiveTrack cover steps 3, 4 and 6.<a class="cite" href="#src-9">[9]</a> For scale, the Avata 2 weighs about 377 g and the Neo 2 about 151 g.<a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-11">[11]</a> They are not an option for you: Indian dealers sell them only to authorised entities such as defence, research and education buyers, and private import of any complete drone is banned. See <a href="choosing-your-path.html">Choosing your path</a>.</p>
+        </div>
+      </details>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Conditions for every step, once you may fly</span></p>
+        <ul>
+          <li>Your drone holds a UIN (none can today: see the box above).</li>
+          <li>The spot is green on the <a href="https://digitalsky.aai.aero/digital-sky-map" target="_blank" rel="noopener noreferrer">airspace map</a>, checked that day (Rule 21); stay below 400 ft (120 m), or 200 ft (60 m) within 8–12 km of an operational airport.<a class="cite" href="#src-12">[12]</a></li>
+          <li>No standing police order or protected place at the spot (see <a href="#places">Where the camera meets the law</a>).</li>
+          <li>No people under any part of the path; daylight and light wind; a <a class="term" data-term="spotter" href="../reference/glossary.html#term-spotter">spotter</a> beside you; line of sight for drones over 250 g.</li>
+        </ul>
+        <p>Never “beginner-safe”: dives off cliffs or buildings, ridge surfing, chases on roads, tight gaps, low passes over water, anything over crowds, weddings or festivals, and monuments or temples without written permission.</p>
+      </div>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Prop guards make it fine to fly over people.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Prop guards on a <a class="term" data-term="cinewhoop" href="../reference/glossary.html#term-cinewhoop">cinewhoop</a> are only “relatively safer”. DJI says to avoid crowds and densely populated areas, and Indian law forbids flying that endangers people.<a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-12">[12]</a></p></div>
+        </div>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/cinematic-fpv-drone-video/" target="_blank" rel="noopener noreferrer">How to Make Your FPV Drone Videos Look Cinematic</a></p>
+        <p class="link-card__meta">Oscar Liang · Updated October 2024</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The best single overview of what makes footage look cinematic: smoothness, scouting your line, flying close to a subject, good light.</dd></div>
+          <div><dt>Look for</dt><dd>The advice to scout for hazards and signal blind spots, and to practise with a dummy weight where the camera will sit.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>No step-by-step shot technique and nothing on Indian law. It has affiliate links; we do not.</dd></div>
+        </dl>
+      </article>
+
+      <p>How fast you learn these shots depends on your flying; see <a href="learning-to-fly.html">Learning to fly</a>. For the places themselves, see <a href="scenic-flying.html">Scenic flying</a> and the <a href="scenic-india.html">Scenic India atlas</a>.</p>
+
+      <h2 id="camera-angle">Camera angle: why you lean into speed</h2>
+      <p>When you run, you lean forward, and the faster you run, the more you lean. A drone does the same: to move forward it tips its nose down, and the faster it flies the more it tips, because the air pushes back harder. A camera bolted to the body tips with it, so at speed it would stare at the ground. That is why FPV cameras are tilted <em>up</em> a few degrees (the <a class="term" data-term="uptilt" href="../reference/glossary.html#term-uptilt">uptilt</a>): the lean and the uptilt cancel, and the horizon stays level.</p>
+
+      <figure class="figure" id="fig-lean">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 190" role="img" aria-labelledby="fig-lean-t fig-lean-d">
+            <title id="fig-lean-t">A drone hovering and the same drone cruising, side view</title>
+            <desc id="fig-lean-d">Left: a hovering drone with level body and a camera looking upwards, above a dashed horizon. Right: the drone cruising fast with its nose tipped down. The camera, tilted up by the same angle relative to the body, now looks level with the horizon.</desc>
+            <defs><marker id="fig-lean-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-accent"/></marker></defs>
+            <text x="100" y="22" text-anchor="middle" class="t-bold">Hovering</text>
+            <text x="300" y="22" text-anchor="middle" class="t-bold">Cruising</text>
+            <line x1="10" y1="100" x2="190" y2="100" class="s-grid dashed w-1"/>
+            <line x1="210" y1="100" x2="390" y2="100" class="s-grid dashed w-1"/>
+            <text x="12" y="94" class="t-small t-muted">horizon</text>
+            <rect x="60" y="105" width="80" height="12" rx="5" class="f-soft s-muted" stroke-width="2"/>
+            <path d="M140 108 L183 88" class="s-accent w-3" marker-end="url(#fig-lean-arrow)"/>
+            <text x="100" y="150" text-anchor="middle" class="t-small t-muted">camera looks up</text>
+            <g transform="rotate(25 300 111)">
+              <rect x="260" y="105" width="80" height="12" rx="5" class="f-soft s-muted" stroke-width="2"/>
+              <path d="M340 108 L383 88" class="s-accent w-3" marker-end="url(#fig-lean-arrow)"/>
+            </g>
+            <text x="300" y="170" text-anchor="middle" class="t-small t-muted">nose down, camera level</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Nose-down lean and camera uptilt cancel out. Match the uptilt to your usual speed and the horizon stays level.</figcaption>
+      </figure>
+
+      <p>Rules of thumb from a respected FPV site: beginners 10–15°, freestyle pilots 20–35°, cinewhoops about 10–20°.<a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-13">[13]</a> The cinematic idea is to match the angle to the speed you plan to fly. Try it yourself below.</p>
+
+      <figure class="widget" id="uptilt-calc" aria-labelledby="uptilt-calc-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="uptilt-calc-title">Match your camera uptilt to your speed</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: the forward lean needed in steady level flight is tan θ = drag ÷ weight. For your O4 Pro build (about 0.22 kg, with an assumed drag area of 0.006 m²) that is about 10° at 10 m/s and 21° at 15 m/s. For a 0.65 kg 5-inch quad (the alternative build) with a drag area of 0.010 m² at sea level, it is about 1° at 5 m/s, 5° at 10 m/s, 12° at 15 m/s, 21° at 20 m/s and 41° at 30 m/s.</p>
+        <figcaption>Try: each example starts with the uptilt matched, so the horizon is level. Raise the speed and watch the picture fill with ground, then drag “Your camera uptilt” to match again. Drag area and height are for the curious; start with speed. The drag area is assumed, so read the numbers as a trend. The little picture assumes a camera that sees 90° top to bottom, and counts within 5° as level.</figcaption>
+      </figure>
+
+      <h3 id="angle-numbers">The rule in one line</h3>
+      <p>Drag grows with the square of speed, so doubling your speed roughly quadruples the lean. A freestyle uptilt of 25–30° suits about 55–90 km/h; a slow cruise needs far less, so 10–15° suits a beginner.<a class="cite" href="#src-6">[6]</a></p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> The lean numbers and where they come from</summary>
+        <div class="deeper__body">
+          <p>This is our teaching model, built on standard drag physics.<a class="cite" href="#src-14">[14]</a> We assumed a 0.65 kg 5-inch quad (the alternative to this guide’s sub-250 g build) and two drag areas, because we found no measured value for real quads.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Forward lean needed in steady level flight (illustrative model, not measured data)</caption>
+              <thead><tr><th scope="col">Speed</th><th scope="col" class="num">0.010 m², sea level</th><th scope="col" class="num">0.020 m², sea level</th><th scope="col" class="num">0.010 m², about 3,500 m</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">5 m/s (18 km/h)</th><td class="num">1°</td><td class="num">3°</td><td class="num">1°</td></tr>
+                <tr><th scope="row">10 m/s (36 km/h)</th><td class="num">5°</td><td class="num">11°</td><td class="num">4°</td></tr>
+                <tr><th scope="row">15 m/s (54 km/h)</th><td class="num">12°</td><td class="num">23°</td><td class="num">9°</td></tr>
+                <tr><th scope="row">20 m/s (72 km/h)</th><td class="num">21°</td><td class="num">38°</td><td class="num">15°</td></tr>
+                <tr><th scope="row">30 m/s (108 km/h)</th><td class="num">41°</td><td class="num">60°</td><td class="num">31°</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Read across: a common freestyle uptilt of 25–30° keeps the horizon level at roughly 55–90 km/h, depending on drag. A light quad leans more than a heavy one at the same speed and drag: your sub-250 g build needs about 21° at 15 m/s in the calculator, against 12° for the 0.65 kg quad.</p>
+          <p>One more real-world effect: on a powerful quad a very low camera angle makes the throttle feel twitchy, and a somewhat higher angle smooths altitude control.<a class="cite" href="#src-6">[6]</a></p>
+          <p>Where the formula comes from: in steady level flight three things balance. Weight pulls down, the rotors push along the body’s “up” direction, and drag pulls backwards. Tipping the rotors by an angle θ turns part of the thrust forwards, so tan θ = D ÷ W.<a class="cite" href="#src-15">[15]</a></p>
+          <p>Drag is D = ½ × ρ × v² × Cd·A, where ρ is air density (1.225 kg/m³ at sea level, about 0.86 at 3,500 m, about 0.74 at 5,000 m), v is speed, and Cd·A (the “drag area”) describes how draggy the shape is.<a class="cite" href="#src-14">[14]</a> Weight is W = m × g.</p>
+          <p>Example, a 0.65 kg quad at 15 m/s with Cd·A = 0.010 m²: D = 0.5 × 1.225 × 225 × 0.010 = 1.38 N, W = 0.65 × 9.81 = 6.38 N, so tan θ = 0.216 and θ ≈ 12°.</p>
+        </div>
+      </details>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 7 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/camera-angle/" target="_blank" rel="noopener noreferrer">What’s the Best Camera Angle for an FPV Drone?</a></p>
+        <p class="link-card__meta">Oscar Liang · Updated January 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Clear angle ranges by flying style, and why a higher angle can fly smoother.</dd></div>
+          <div><dt>Look for</dt><dd>The advice to match angle to speed and skill, not to copy a favourite pilot’s 35–40°.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>It has no diagram or numbers linking angle to speed; that is what our calculator above is for.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="smooth-hands">Smooth hands: habits first, settings later</h2>
+      <p>Smooth footage comes from your habits before your settings. Make turns by rolling and yawing together, keep a little forward motion when you change direction, and never stop abruptly. Dropping straight down into your own <a class="term" data-term="propwash" href="../reference/glossary.html#term-propwash">propwash</a>, or snapping a sharp 180° turn, shakes the picture.<a class="cite" href="#src-16">[16]</a> Practise all of these in the simulator now; they transfer.</p>
+      <p>On the settings side, cinematic pilots usually want a softer stick centre: Betaflight’s <a class="term" data-term="rates" href="../reference/glossary.html#term-rates">rates</a> guidance says cinematic flying is smoother with a “flatter centre” region.<a class="cite" href="#src-17">[17]</a> Your Aquila20 whoop runs BetaFPV’s own firmware, not Betaflight; these settings apply from your first build.</p>
+
+      <div class="callout callout--unsure" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>In your first weeks, do not touch rates at all. Keep one set of base rates so your thumbs learn them; a leading expert’s advice is not to keep changing your rates.<a class="cite" href="#src-18">[18]</a> Once flying feels natural, change only centre sensitivity and expo, one thing at a time.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Rates and throttle settings to try later</summary>
+        <div class="deeper__body">
+          <p>One expert’s starting ranges are below; treat them as a starting point, not a rule.<a class="cite" href="#src-18">[18]</a></p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Starting ranges for Betaflight “Actual” rates (expert guidance, July 2026)</caption>
+              <thead><tr><th scope="col">Setting</th><th scope="col">Cinematic</th><th scope="col">Freestyle</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Max rate</th><td>600–800 °/s</td><td>800–1,000 °/s</td></tr>
+                <tr><th scope="row">Centre sensitivity</th><td>50–150</td><td>100–200</td></tr>
+                <tr><th scope="row"><a class="term" data-term="expo" href="../reference/glossary.html#term-expo">Expo</a></th><td>0.6–0.8</td><td>0.5–0.7</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Throttle matters too. Betaflight 2025.12 added a “Hover Point” to the throttle curve, and one expert’s starting point for relaxed cinematic flying is Hover Point set to your measured hover throttle, Mid about 0.35 and Expo 0.65.<a class="cite" href="#src-19">[19]</a> That same author recommended a different approach (throttle scale) in June 2025, before Hover Point existed, so advice here is still settling.<a class="cite" href="#src-19">[19]</a></p>
+          <div class="myth" role="note">
+            <p class="myth__head">Myth vs reality</p>
+            <div class="myth__pair">
+              <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“The lowest rates give the smoothest footage.”</p></div>
+              <div class="myth__side--real"><p class="myth__label">Reality</p><p>Smoothness comes from a flatter centre (lower centre sensitivity, more expo). Very slow rates can make a quad harder to control, and “Angle mode is smoother” is not true either: self-levelling fights your inputs.<a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-13">[13]</a></p></div>
+            </div>
+          </div>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/rates/" target="_blank" rel="noopener noreferrer">FPV Drone Rates and Expo Explained</a></p>
+            <p class="link-card__meta">Oscar Liang · Updated July 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Plain explanation of what rates and expo do, with ranges for cinematic, freestyle and racing.</dd></div>
+              <div><dt>Look for</dt><dd>“Slow rates are not always beginner friendly”, and the advice to set expo in the flight controller, not the radio.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Betaflight only. Read it after you have flown a little in a simulator.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+      <p>Modes and the flight controller are explained in <a href="brains-and-flight-modes.html">Brains and flight modes</a>.</p>
+
+      <h2 id="light-india">Light, fog and heat in India</h2>
+      <p>The warm, low sun that makes landscapes glow is called <a class="term" data-term="golden-hour" href="../reference/glossary.html#term-golden-hour">golden hour</a>. We count golden light as the time the sun takes to climb from the horizon to 6° above it, and again, in reverse, before sunset. Despite the name, it is short in India. By our calculation it takes only about 24–34 minutes anywhere between 8° N and 34° N, against 39–55 minutes in London. Near noon the light is flat and harsh.</p>
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> The golden-window numbers</summary>
+        <div class="deeper__body">
+          <p>Our calculation uses standard solar geometry and has not yet been cross-checked against a published sun table. Counting the glow from 4° below the horizon, the usable window is about 40–56 minutes (London: 64–87). In June the noon sun stands 80–86° high in Mumbai, Chennai and Delhi.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>How long the low-sun window lasts (derived; ignores refraction and terrain)</caption>
+              <thead><tr><th scope="col">Place</th><th scope="col" class="num">Sun 0° to 6° (min)</th><th scope="col" class="num">Noon sun in June</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Kanyakumari</th><td class="num">24–27</td><td class="num">75°</td></tr>
+                <tr><th scope="row">Mumbai</th><td class="num">25–28</td><td class="num">86°</td></tr>
+                <tr><th scope="row">Delhi</th><td class="num">27–31</td><td class="num">85°</td></tr>
+                <tr><th scope="row">Leh</th><td class="num">29–34</td><td class="num">79°</td></tr>
+                <tr><th scope="row">London (comparison)</th><td class="num">39–55</td><td class="num">62°</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <p>In Himalayan valleys the ridges cut the window shorter still (our practical inference). So plan to the minute, arrive early and have the pack charged before the light arrives.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go use this <span class="badge">Free tool</span></p>
+        <p class="link-card__title"><a href="https://www.suncalc.org/" target="_blank" rel="noopener noreferrer">SunCalc</a></p>
+        <p class="link-card__meta">suncalc.org · confirmed live 27 Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>It maps the sun’s altitude and direction for any spot and date, so you can plan a shoot to the minute.<a class="cite" href="#src-20">[20]</a></dd></div>
+          <div><dt>Look for</dt><dd>The times when “Sun altitude” reads 0° and 6°.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>It ignores ridges and hills, which hide the low sun in valleys.</dd></div>
+        </dl>
+      </article>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Golden hour lasts an hour, and sunrise is always best.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>In India it is roughly 25–35 minutes by our calculation. In the north Indian winter, fog and smog often blanket the morning, and an early hour does not make a landmark legal.<a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-22">[22]</a></p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Fog and heat</span></p>
+        <p>The north Indian plains are among the most fog-prone areas in the world, with spells of 10–30 days (IMD procedures, 2021), so in December and January prefer a sunset shoot there.<a class="cite" href="#src-21">[21]</a> Heat is the other limit: DJI rates the O4 air units only up to 40 °C, and daily maxima above 40 °C are common across much of India in May, so film early and late (more in Scenic flying: <a href="scenic-flying.html#weather">weather</a> and <a href="scenic-flying.html#heat">heat</a>).<a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-21">[21]</a></p>
+      </div>
+
+      <h2 id="places">Where the camera meets the law</h2>
+      <p>Everything here applies once your drone holds a UIN; today no hobby drone can get one (see <a href="#flying-today">Flying lawfully today</a>). Even then, the best-looking spots are often the most restricted. The full picture is in <a href="indian-drone-law.html">Indian drone law</a> and <a href="where-you-can-fly.html#orders">Where you can fly</a>. These real cases show how filming goes wrong:</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Filming and the law: real examples <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></caption>
+          <thead><tr><th scope="col">Situation</th><th scope="col">What the sources say</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Whole-city order</th><td>Mumbai police issue month-long orders back to back; the current one bans drone flying anywhere in the Brihanmumbai police area from 14 Nov to 13 Dec 2026 without the DCP’s written permission. Check for the next one. Such orders appear in the press and on notice boards, not on DigitalSky.<a class="cite" href="#src-23">[23]</a></td></tr>
+            <tr><th scope="row">Landmark at dawn</th><td>India Gate, 2 Oct 2026, about 7:40 am: drone seized and an <a class="term" data-term="fir" href="../reference/glossary.html#term-fir">FIR</a> filed under BNS s.223(a) for breaching a police order. The tourist said he did not know.<a class="cite" href="#src-22">[22]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Privacy counts as well: do not film people in private moments at ghats, beaches or terraces; the IT Act has a provision on capturing private images (s.66E).<a class="cite" href="#src-24">[24]</a> Before any shoot, check the airspace map <em>and</em> local police notices: neither alone is enough.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> More cases: monuments, weddings, paid shoots, danger to people</summary>
+        <div class="deeper__body">
+          <p><strong>Monuments and forests.</strong> The <a class="term" data-term="asi" href="../reference/glossary.html#term-asi">Archaeological Survey of India</a>’s draft Do’s and Don’ts for protected monuments say flying drones without prior written permission is “strictly prohibited”.<a class="cite" href="#src-25">[25]</a> Forest filming terms bar aircraft and any filming between sunset and sunrise.<a class="cite" href="#src-26">[26]</a></p>
+          <p><strong>Weddings and private events.</strong> Bareilly’s police chief said 250 drones used at weddings and private events had been seized in August 2025, and that flying drones even at private events in the district now needs prior written permission.<a class="cite" href="#src-27">[27]</a></p>
+          <p><strong>Paid shoots.</strong> India Cine Hub tells productions to apply for airport or aerial-filming permission at least two months before the shoot; drone filming is applied for through DigitalSky.<a class="cite" href="#src-28">[28]</a> Earning anything (paid work, monetised clips) with a micro drone needs a pilot certificate and a type-certified drone: impossible with a self-build (our reading). A pilot certificate does not allow flight beyond line of sight.</p>
+          <p><strong>Danger to people.</strong> Wilfully flying so as to cause danger can mean up to 2 years in prison, a fine of up to ₹1 crore, or both.<a class="cite" href="#src-29">[29]</a></p>
+        </div>
+      </details>
+
+      <h2 id="cameras">What camera to put on the drone</h2>
+      <p>Camera specs read like “4K at 60 fps, 100 Mbps”: 4K is the picture size, fps (<a class="term" data-term="frame-rate" href="../reference/glossary.html#term-frame-rate">frames per second</a>) is how many pictures are taken each second, and Mbps is the <a class="term" data-term="bitrate" href="../reference/glossary.html#term-bitrate">bitrate</a>. With DJI’s O4 <a class="term" data-term="air-unit" href="../reference/glossary.html#term-air-unit">air units</a> (the camera and transmitter that send video to your goggles), the camera you fly with also records 4K onboard, which is the lightest way to film. The alternatives are a separate action camera, a tiny “thumb” camera, or a <a class="term" data-term="video-360" href="../reference/glossary.html#term-video-360">360° camera</a>.<a class="cite" href="#src-4">[4]</a></p>
+      <p>On this guide’s path, your first build (analog) records no HD video. Your scenic camera is the second build: an O4 Air Unit Pro on the same sub-250 g 3-inch frame, about 217 g with its 4S 680 mAh pack. On 27 Nov 2026 Indian shops sold the O4 Pro for ₹24,750–31,578; DJI goggles add about ₹33,000–48,000.<a class="cite" href="#src-30">[30]</a> Details in <a href="what-it-costs.html">What it costs</a> and <a href="your-first-build.html">Your first build</a>. If you add a thumb camera to the analog build, weigh it: every gram counts towards 250 g.</p>
+      <p>That is the key fact for India: weight. Under the Drone Rules 2021 the “nano” class is 250 g or less of <a class="term" data-term="all-up-weight" href="../reference/glossary.html#term-all-up-weight">all-up weight</a> <em>including payload</em>, so the camera, any filter and the battery all count.<a class="cite" href="#src-12">[12]</a> (More in <a href="sizes-weights-flight-times.html">Sizes, weights and flight times</a>; heavier drones also fly shorter: see <a href="power-and-batteries.html">Power and batteries</a>.)</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Recording options (manufacturer figures, Nov 2026)</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col" class="num">Weight</th><th scope="col">Video</th><th scope="col">Note</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">DJI O4 Air Unit Lite</th><td class="num">8.2 g</td><td>4K60, 100 Mbps</td><td>No D-Log M</td></tr>
+            <tr><th scope="row">DJI O4 Air Unit Pro</th><td class="num">≈32 g</td><td>4K up to 120 fps, 130 Mbps</td><td>Your scenic camera</td></tr>
+            <tr><th scope="row">DJI Osmo Action 6</th><td class="num">149 g</td><td>4K up to 120 fps</td><td>Separate camera</td></tr>
+            <tr><th scope="row">GoPro HERO13 Black</th><td class="num">159 g</td><td>5.3K60</td><td>Separate camera</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The arithmetic is blunt. A 1.6-inch quad with the lightest O4 unit comes to about 84 g all-up, comfortably nano. But any quad plus a 146–159 g action camera lands above 250 g in practice.<a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-31">[31]</a><a class="cite" href="#src-32">[32]</a> Over 250 g the drone is “micro” (over 250 g to 2 kg). For fun flying that means a line-of-sight condition: goggles alone fail it on our reading, and goggles with a spotter are legally uncertain. The Rules also require third-party insurance for micro drones (Rule 44); we found no enforcement against hobbyists.<a class="cite" href="#src-12">[12]</a> Heat matters as well: O4 units are rated for −10 to 40 °C, and if one overheats mid-flight, recording stops.<a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-33">[33]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> 360° cameras: a later experiment</summary>
+        <div class="deeper__body">
+          <p>The DJI Osmo 360 weighs 183 g and records 8K 360° video at 50 fps; you choose the view later. A 5–7-inch quad carrying one is certainly micro class.<a class="cite" href="#src-34">[34]</a> A reframed 8K 360° clip has detail closer to 2.7K or even 1080p once you pick a normal view, and things closer than 0.75 m to the camera stitch badly.<a class="cite" href="#src-35">[35]</a><a class="cite" href="#src-36">[36]</a> Gyroflow, the stabiliser below, cannot stabilise stitched 360° video.<a class="cite" href="#src-37">[37]</a> The Osmo 360 II writes up to 220 Mbps in 8K, about 99 GB an hour.<a class="cite" href="#src-38">[38]</a> 360° gear is changing fast, so treat it as a later experiment, not a first camera.</p>
+          <p>A note on the law: a draft Civil Drone Bill, 2025 would replace the Drone Rules and, according to legal commentary, remove the nano exemptions; it is not law as of 27 Nov 2026. We have not confirmed its wording.</p>
+        </div>
+      </details>
+
+      <h3 id="storage">How much storage?</h3>
+      <p>Bitrate decides file size. The rule: gigabytes per hour = megabits per second × 0.45 (3,600 s ÷ 8 bits per byte ÷ 1,000 = 0.45). So the O4 Pro at 130 Mbps writes about 58.5 GB per hour.<a class="cite" href="#src-4">[4]</a></p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>O4 Pro storage per hour of recording (GB/h = Mbps × 0.45)</caption>
+          <thead><tr><th scope="col">Mode</th><th scope="col" class="num">Mbps</th><th scope="col" class="num">GB per hour</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">4K at 60 fps</th><td class="num">130</td><td class="num">58.5</td></tr>
+            <tr><th scope="row">4K at 30 fps</th><td class="num">90</td><td class="num">40.5</td></tr>
+            <tr><th scope="row">1080p at 60 fps</th><td class="num">50</td><td class="num">22.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The bitrates come from an expert’s settings guide.<a class="cite" href="#src-39">[39]</a> The Pro’s 4 GB of built-in memory is only about 4 minutes, so you need a microSD card: a 128 GB card holds about 2 hours of 4K60, roughly 20 packs.</p>
+
+      <h2 id="stabilise">Smooth pictures: stabilisation, shutter and ND</h2>
+      <p>Cameras steady the picture in two ways. The first is <a class="term" data-term="eis" href="../reference/glossary.html#term-eis">electronic stabilisation</a> inside the camera (DJI calls it RockSteady, GoPro calls it HyperSmooth). The second is <a class="term" data-term="gyroflow" href="../reference/glossary.html#term-gyroflow">Gyroflow</a>, a free app that stabilises afterwards using the camera’s recorded gyro data.<a class="cite" href="#src-40">[40]</a><a class="cite" href="#src-37">[37]</a> To use Gyroflow with DJI, switch the camera’s own stabilisation off and set the field of view to Wide.<a class="cite" href="#src-37">[37]</a> Both methods move each frame <em>after</em> it was captured.</p>
+      <p>That is the catch. Each frame is a tiny photo. The shutter stays open for a moment, the exposure time, and anything that moves in that moment smears (<a class="term" data-term="motion-blur" href="../reference/glossary.html#term-motion-blur">motion blur</a>). Shake smears a frame while it is being captured. After stabilising, the smear points in the old shake direction while the picture moves differently, so you get a juddery, smeared look. Gyroflow’s own documentation says this applies to the camera’s built-in stabilisation as well.<a class="cite" href="#src-40">[40]</a></p>
+
+      <h3 id="shutter">Shutter speed: use the 90° default</h3>
+      <p><a class="term" data-term="shutter-angle" href="../reference/glossary.html#term-shutter-angle">Shutter angle</a> is a way to state exposure time. The classic film rule, 180°, means exposing for 1/(2 × frame rate), so 1/120 s at 60 fps. A 90° shutter is 1/240 s at 60 fps. For most scenic FPV with stabilisation, we recommend <strong>90°</strong>. It is a judgment based on the evidence, partly a matter of taste: Gyroflow’s makers say the 180° rule “doesn’t work” with digital stabilisation unless you fly very smoothly.<a class="cite" href="#src-40">[40]</a></p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Why 90°: the evidence and the arithmetic</summary>
+        <div class="deeper__body">
+          <ul>
+            <li>Gyroflow says the 180° rule “doesn’t work” with digital stabilisation unless you fly very smoothly, and that 90° or 45° is a much better choice.<a class="cite" href="#src-40">[40]</a></li>
+            <li>GoPro says stabilisation benefits from a smaller shutter angle, and its Labs documentation suggests 45° for good stabilisation.<a class="cite" href="#src-41">[41]</a></li>
+            <li>DJI says RockSteady works partly by increasing the shutter speed.<a class="cite" href="#src-42">[42]</a></li>
+            <li>One practitioner still uses 180° with ND filters for slow, relaxed cruising, and 90° for faster or shakier flying.<a class="cite" href="#src-43">[43]</a></li>
+          </ul>
+          <p>The numbers show why. Our rough estimate: a 4K frame spreads the O4 Pro’s wide field of view over about 30 pixels per degree. A 100°/s wobble from propwash during a 1/120 s exposure moves the image about 0.8°, a smear of about 25 pixels; at 1/240 s (our default) about 12 pixels; at 1/480 s about 6.<a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-40">[40]</a> A deliberate slow pan smears too, but in the direction you are moving, so it still looks natural.</p>
+        </div>
+      </details>
+
+      <h3 id="nd">ND filters: sunglasses for the camera</h3>
+      <p>An <a class="term" data-term="nd-filter" href="../reference/glossary.html#term-nd-filter">ND filter</a> is dark glass that cuts the light evenly, like sunglasses, so you can keep the shutter you chose in bright daylight. ND2 halves the light, ND4 leaves a quarter, ND8 an eighth; each halving is one <a class="term" data-term="exposure-stop" href="../reference/glossary.html#term-exposure-stop">stop</a>.<a class="cite" href="#src-43">[43]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“ND filters always make footage cinematic.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>They help only when you fly smoothly. With stabilisation and shaky flying, a slow shutter gives smeared, juddering footage. Gyroflow also cannot remove motion blur.<a class="cite" href="#src-40">[40]</a><a class="cite" href="#src-43">[43]</a></p></div>
+        </div>
+      </div>
+
+      <p>Whatever you choose, set the shutter manually; with auto exposure and an ND filter, the camera will pick a slower shutter and a higher ISO.<a class="cite" href="#src-43">[43]</a> As a starting point at 1/240 s: ND8 in bright sun, ND16 on snow or sand, none under heavy overcast.<a class="cite" href="#src-44">[44]</a> An expert says a set of ND8, ND16 and ND32 covers most needs.<a class="cite" href="#src-43">[43]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Which ND for which light, scene by scene</summary>
+        <div class="deeper__body">
+          <p>The table is derived from Kodak’s daylight exposure table at ISO 100, f/2.8, 60 fps. It is a starting point, accurate to about half a stop, so confirm with your camera’s histogram.<a class="cite" href="#src-44">[44]</a></p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Starting ND by light (ISO 100, f/2.8, 60 fps; derived)</caption>
+              <thead><tr><th scope="col">Light</th><th scope="col">For 1/240 (90°)</th><th scope="col">For 1/120 (180°)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Sun on sand or snow</th><td>ND16</td><td>ND32</td></tr>
+                <tr><th scope="row">Bright sun, hard shadows</th><td>ND8</td><td>ND16</td></tr>
+                <tr><th scope="row">Weak, hazy sun</th><td>ND4</td><td>ND8</td></tr>
+                <tr><th scope="row">Bright cloud</th><td>ND2</td><td>ND4</td></tr>
+                <tr><th scope="row">Heavy overcast or shade</th><td>none</td><td>ND2</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Indian scenery spans the whole table, at 1/240:<a class="cite" href="#src-44">[44]</a><a class="cite" href="#src-43">[43]</a></p>
+          <ul>
+            <li>Ladakh snow at midday: about ND16. (Ladakh is for later seasons: plan your first scenic trips below about 2,000 m, where thin air costs less flight time; see <a href="scenic-flying.html">Scenic flying</a>.)</li>
+            <li>Thar dunes at golden hour: about ND8, dropping to none as the sun sets.</li>
+            <li>Hazy Kerala backwaters: about ND4.</li>
+            <li>Monsoon overcast: none, with a higher ISO instead.</li>
+          </ul>
+          <p>Under artificial light, India’s 50 Hz mains power can cause flicker, so a shutter of 1/50 s or 1/100 s avoids it.<a class="cite" href="#src-45">[45]</a></p>
+        </div>
+      </details>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Only if you own a 2026 O4 Pro</summary>
+        <div class="deeper__body">
+          <div class="callout callout--asof" role="note">
+            <p class="callout__title">As of Nov 2026 <span>O4 Pro “Gyrogate”</span></p>
+            <p>Some 2026-built DJI O4 Pro units use a different gyro chip, and their stabilised footage judders while raw footage looks fine.<a class="cite" href="#src-46">[46]</a><a class="cite" href="#src-37">[37]</a> Gyroflow 1.7.0 (7 November 2026) added “Optical correction”, which the project says rescues such footage; no independent test exists yet.<a class="cite" href="#src-47">[47]</a> Use the newest release, 1.7.1 (20 November 2026), which fixes a horizon-lock drift bug in 1.7.0 that hit FPV clips.<a class="cite" href="#src-48">[48]</a> Sources disagree on whether soft-mounting the camera helps.</p>
+          </div>
+        </div>
+      </details>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 6 min</span></p>
+        <p class="link-card__title"><a href="https://docs.gyroflow.xyz/app/getting-started/common-filming-tips-and-issues" target="_blank" rel="noopener noreferrer">Common Filming Tips &amp; Issues</a></p>
+        <p class="link-card__meta">Gyroflow documentation · page still live in Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The clearest explanation of the shutter and motion-blur problem, from the people who make the tool.</dd></div>
+          <div><dt>Look for</dt><dd>Why the 180° rule fails with stabilisation, and how to add motion blur afterwards in your editor.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Short, last updated some years ago (the advice is stable), and the worked example uses a GoPro.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="editing">From footage to film</h2>
+      <p>Flying gives you raw clips; editing turns them into something people want to watch. The steps are the same on a phone or a laptop, and you can practise every one of them today on simulator replays.</p>
+
+      <figure class="figure" id="fig-pipeline">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 170" role="img" aria-labelledby="fig-pipeline-t fig-pipeline-d">
+            <title id="fig-pipeline-t">The eight steps from card to finished film</title>
+            <desc id="fig-pipeline-d">Two rows of four boxes. Top row: fly, copy the card to drive A, copy to drive B, stabilise. Bottom row: cut to music, grade colour, export, archive.</desc>
+            <defs><marker id="fig-pipeline-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-muted"/></marker></defs>
+            <g class="t-small">
+              <rect x="4" y="12" width="84" height="56" rx="8" class="f-soft s-muted" stroke-width="2"/><text x="46" y="36" text-anchor="middle" class="t-bold">1</text><text x="46" y="56" text-anchor="middle">Fly</text>
+              <rect x="106" y="12" width="84" height="56" rx="8" class="f-accent-soft s-accent" stroke-width="2"/><text x="148" y="36" text-anchor="middle" class="t-bold">2</text><text x="148" y="56" text-anchor="middle">Copy to A</text>
+              <rect x="208" y="12" width="84" height="56" rx="8" class="f-accent-soft s-accent" stroke-width="2"/><text x="250" y="36" text-anchor="middle" class="t-bold">3</text><text x="250" y="56" text-anchor="middle">Copy to B</text>
+              <rect x="310" y="12" width="84" height="56" rx="8" class="f-soft s-muted" stroke-width="2"/><text x="352" y="36" text-anchor="middle" class="t-bold">4</text><text x="352" y="56" text-anchor="middle">Stabilise</text>
+              <rect x="4" y="100" width="84" height="56" rx="8" class="f-soft s-muted" stroke-width="2"/><text x="46" y="124" text-anchor="middle" class="t-bold">5</text><text x="46" y="144" text-anchor="middle">Cut to music</text>
+              <rect x="106" y="100" width="84" height="56" rx="8" class="f-soft s-muted" stroke-width="2"/><text x="148" y="124" text-anchor="middle" class="t-bold">6</text><text x="148" y="144" text-anchor="middle">Grade</text>
+              <rect x="208" y="100" width="84" height="56" rx="8" class="f-soft s-muted" stroke-width="2"/><text x="250" y="124" text-anchor="middle" class="t-bold">7</text><text x="250" y="144" text-anchor="middle">Export</text>
+              <rect x="310" y="100" width="84" height="56" rx="8" class="f-accent-soft s-accent" stroke-width="2"/><text x="352" y="124" text-anchor="middle" class="t-bold">8</text><text x="352" y="144" text-anchor="middle">Archive</text>
+            </g>
+            <path d="M90 40 H104 M192 40 H206 M294 40 H308 M90 128 H104 M192 128 H206 M294 128 H308" class="s-muted w-2" marker-end="url(#fig-pipeline-arrow)"/>
+            <path d="M352 70 V84 H46 V98" class="s-muted w-2 f-none" marker-end="url(#fig-pipeline-arrow)"/>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> Teal boxes are the steps people skip and regret: two copies of every card, and an archive of the finished project.</figcaption>
+      </figure>
+
+      <h3 id="backups">Back up before you do anything else</h3>
+      <p>Keep three copies of anything important, on two kinds of storage, with one copy somewhere else: the <a class="term" data-term="backup-321" href="../reference/glossary.html#term-backup-321">3-2-1 rule</a>.<a class="cite" href="#src-49">[49]</a> Each evening copy every card to drive A (a folder named date_place_drone), copy A to drive B or the laptop, pack B in a different bag, and only then format the cards. The printable <a href="../reference/field-cards.html">field cards</a> carry an after-flight checklist.</p>
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Money <span>Backup costs, 27 Nov 2026</span></p>
+        <p>One retailer listed 1 TB portable SSDs at about ₹14,800–₹26,900 on 27 Nov 2026 (single retailer, prices volatile), so two drives start from about ₹29,600.<a class="cite" href="#src-50">[50]</a> Do not plan to back up raw footage over mobile data: at India’s median mobile upload speed of about 10–16 Mbps (Ookla, October 2026), an hour of 58.5 GB footage needs roughly 8–13 hours to upload.<a class="cite" href="#src-51">[51]</a> Back up locally; use the cloud only for finished films and project files.</p>
+      </div>
+
+      <h3 id="editors">Which editing app, and what is not available</h3>
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>CapCut and other apps</span></p>
+        <p>CapCut, the app many tutorials assume, was not available in India’s Google Play or App Store when we checked on 15 and 27 November 2026, though it is listed in the US stores.<a class="cite" href="#src-52">[52]</a><a class="cite" href="#src-53">[53]</a> The test is simple: open any app’s page in the official Indian store. “Not found” means do not install it.</p>
+      </div>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Was CapCut “banned in June 2020”?</summary>
+        <div class="deeper__body">
+          <p>That date and legal basis are often repeated, but we could not verify them: CapCut is not named on the 29 June 2020 list of 59 blocked apps.<a class="cite" href="#src-54">[54]</a> What matters for you is the store test above.</p>
+        </div>
+      </details>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Editors you can use in India <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></caption>
+          <thead><tr><th scope="col">Where</th><th scope="col">App</th><th scope="col">Cost and limits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Laptop or desktop</th><td>DaVinci Resolve (free)</td><td>Up to Ultra HD at 60 fps, described as an 8-bit tool; 10-bit and hardware H.264/H.265 are in the paid Studio version, ₹29,900 (Mac App Store) to ₹31,980 (Blackmagic India) on 27 Nov 2026 (it was briefly cheaper in mid-November).<a class="cite" href="#src-55">[55]</a><a class="cite" href="#src-56">[56]</a></td></tr>
+            <tr><th scope="row">Phone</th><td>YouTube Create, Instagram Edits, Adobe Premiere</td><td>Free, legally available in India, all export 4K.<a class="cite" href="#src-57">[57]</a><a class="cite" href="#src-58">[58]</a><a class="cite" href="#src-59">[59]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If you shoot 10-bit D-Log M, test a clip in the free Resolve before your trip: Blackmagic describes the free version as an 8-bit tool and ties 10-bit to Studio.<a class="cite" href="#src-55">[55]</a></p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go watch and read this <span class="badge">Free course · videos and PDF</span></p>
+        <p class="link-card__title"><a href="https://www.blackmagicdesign.com/products/davinciresolve/training" target="_blank" rel="noopener noreferrer">DaVinci Resolve Training</a></p>
+        <p class="link-card__meta">Blackmagic Design · confirmed live 27 Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The official, free, project-based course: cutting, colour, audio, vertical edits, export and backups. The Beginner’s Guide takes about 12.5 hours over 10 lessons.<a class="cite" href="#src-60">[60]</a><a class="cite" href="#src-61">[61]</a></dd></div>
+          <div><dt>Look for</dt><dd>The Beginner’s Guide lessons on copying grades between clips and on turning a horizontal edit into a vertical one.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Not about FPV. The guide is written for Resolve 20; the current version is 21.2. The videos and the large PDF are heavy: watch on Wi-Fi.</dd></div>
+        </dl>
+      </article>
+
+      <h3 id="grade">A simple colour grade</h3>
+      <p>“Flat” footage such as DJI’s <a class="term" data-term="d-log-m" href="../reference/glossary.html#term-d-log-m">D-Log M</a> keeps detail in bright and dark areas but looks grey until you grade it. The O4 Lite and O4 Wide have no D-Log M; only the O4 Pro does.<a class="cite" href="#src-4">[4]</a> If you will not grade, record in Normal colour. If you will, the recipe is short: stabilise, correct exposure and colour, apply DJI’s free LUT, add a light look, and copy one grade to every clip.<a class="cite" href="#src-61">[61]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The five-step grade recipe in Resolve</summary>
+        <div class="deeper__body">
+          <ol class="steps">
+            <li><p class="steps__title">Stabilise first</p><p>If clips look washed out after Gyroflow, the software is often just reading the colour range differently; fix it in Clip Attributes, Data Levels.<a class="cite" href="#src-62">[62]</a></p></li>
+            <li><p class="steps__title">Correct before the LUT</p><p>Set exposure with the <a class="term" data-term="waveform" href="../reference/glossary.html#term-waveform">waveform</a> (a graph of brightness across the picture) and balance colour with the RGB parade (the same graph for each colour), in a node (one adjustment step in Resolve) placed before the LUT.</p></li>
+            <li><p class="steps__title">Apply the official LUT</p><p>A <a class="term" data-term="lut" href="../reference/glossary.html#term-lut">LUT</a> converts colours in one step. DJI offers a free D-Log M to Rec.709 (the normal HD colour standard) file for the O4 series (version 1.0, 9 January 2025).<a class="cite" href="#src-63">[63]</a></p></li>
+            <li><p class="steps__title">Add a light look</p><p>A little contrast and saturation, and curves to bring out sky or greenery.</p></li>
+            <li><p class="steps__title">Copy one grade to every clip</p><p>Shoot with the same settings each day (locked white balance, same colour profile), then copy one grade across all clips so a whole trip matches.</p></li>
+          </ol>
+        </div>
+      </details>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/color-grade-fpv-videos/" target="_blank" rel="noopener noreferrer">How to Color Grade Cinematic FPV Drone Videos | Beginner’s tutorial</a></p>
+        <p class="link-card__meta">Oscar Liang · Updated April 2024 · confirmed live 27 Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>FPV-specific and done in Resolve: correction before grade, the waveform, the parade and curves.<a class="cite" href="#src-64">[64]</a></dd></div>
+          <div><dt>Look for</dt><dd>How he reads the waveform and parade before touching the look.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Written for the O3 and GoPro; for the O4, use DJI’s own LUT, not his O3 one.</dd></div>
+        </dl>
+      </article>
+
+      <h3 id="structure">Shape of a reel and a film</h3>
+      <p>One flight can feed two films. The O4 Pro’s 4:3 4K frame is 3840 × 2880 pixels. A 16:9 crop is 3840 × 2160, and a 9:16 vertical crop is 1620 × 2880, which still scales down to 1080 × 1920 with room to spare.<a class="cite" href="#src-4">[4]</a> Choose the music first, then edit to it.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Templates for a 30–60 second reel and a 3-minute film</summary>
+        <div class="deeper__body">
+          <div class="table-wrap">
+            <table class="table">
+              <caption>A 30–60 second reel (9:16): our recommended template</caption>
+              <thead><tr><th scope="col">Time</th><th scope="col">Purpose</th><th scope="col">Use</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0–2 s</th><td>Hook</td><td>Your most striking moment, not the take-off</td></tr>
+                <tr><th scope="row">2–8 s</th><td>Where are we?</td><td>One wide establishing shot</td></tr>
+                <tr><th scope="row">8–40 s</th><td>Build</td><td>5–10 shots of 1.5–4 s, cut on the beat</td></tr>
+                <tr><th scope="row">40–55 s</th><td>Payoff</td><td>Your best continuous shot, held 5–10 s</td></tr>
+                <tr><th scope="row">Last 1–2 s</th><td>Close</td><td>A frame that loops back, or a clean landing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>For a 3-minute film, open with a 5–10 second best moment, arrive with wide shots, give it 3–4 mini-scenes for the journey, save your best one-take or golden-hour sequence for the climax, and end quietly with credits that include any music attribution.</p>
+        </div>
+      </details>
+
+      <h3 id="edit-time">How long will editing take?</h3>
+      <div class="callout callout--unsure" role="note">
+        <p class="callout__title">Our estimate, not a measurement</p>
+        <p>We found no verified benchmark for hobby FPV editing. Our estimate: a 30–60 second reel takes about 3–5 hours at first, and a 3-minute trip film about 15–27 hours, roughly 5–9 hours per finished minute. Once practised, expect about 1.7–2.2 hours for a reel and 8.5–12 hours for a film. Learning the software comes on top (about 12.5 hours for Blackmagic’s course).<a class="cite" href="#src-61">[61]</a> Log your own times; they will be better data than ours.</p>
+      </div>
+      <p>When you are done, export MP4 (H.264) in 4K even if you shot lower; Shorts and Reels are 1080 × 1920.<a class="cite" href="#src-65">[65]</a><a class="cite" href="#src-66">[66]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Export bitrates for YouTube</summary>
+        <div class="deeper__body">
+          <p>For 4K at 24–30 fps, YouTube recommends 35–45 Mbps; at 48–60 fps, 53–68 Mbps; audio is AAC-LC at 48 kHz. Upload in 4K even if you shot lower resolution: YouTube gives higher-resolution uploads more bitrate.<a class="cite" href="#src-65">[65]</a></p>
+        </div>
+      </details>
+
+      <h2 id="music">Music without trouble</h2>
+      <p>Music is the easy trap. On YouTube a film song in your video usually triggers an automatic <a class="term" data-term="content-id" href="../reference/glossary.html#term-content-id">Content ID claim</a>: the money from ads goes to the song’s owner, or the video is blocked. A Short of 1–3 minutes with any active claim is blocked.<a class="cite" href="#src-67">[67]</a><a class="cite" href="#src-66">[66]</a> A <a class="term" data-term="copyright-strike" href="../reference/glossary.html#term-copyright-strike">copyright strike</a> is different: it follows a valid legal removal request, and three strikes in 90 days can end a channel.<a class="cite" href="#src-68">[68]</a></p>
+      <p>Before you monetise drone clips: earning anything (paid work, monetised clips) with a micro drone needs a pilot certificate and a type-certified drone, which is impossible with a self-build (our reading).</p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Crediting the artist or writing ‘no copyright intended’ makes it legal.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>YouTube says neither makes a use fair, and even a few seconds of a popular song can be claimed.<a class="cite" href="#src-69">[69]</a></p></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Safer music sources <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">What to know</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">YouTube Audio Library</th><td>Free music and sounds that Content ID will not claim; Creative Commons tracks need a credit in the description.<a class="cite" href="#src-70">[70]</a></td></tr>
+            <tr><th scope="row">Instagram’s music library</th><td>For personal, non-commercial use; some business accounts have no access.<a class="cite" href="#src-71">[71]</a></td></tr>
+            <tr><th scope="row">Paid libraries</th><td>For example Hoopr, from ₹1,499 a year (the vendor’s own price and its “no claims” promise).<a class="cite" href="#src-72">[72]</a> You may need to register your channel with them.</td></tr>
+            <tr><th scope="row">Film songs</th><td>Avoid. Indian law protects sound recordings for 60 years, and knowing infringement can be a crime (6 months to 3 years’ prison and a fine of ₹50,000–₹2,00,000).<a class="cite" href="#src-73">[73]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Help page · 5 min</span></p>
+        <p class="link-card__title"><a href="https://support.google.com/youtube/answer/6013276" target="_blank" rel="noopener noreferrer">Learn about copyright claims</a></p>
+        <p class="link-card__meta">YouTube Help · current as of Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>What a claim does, how disputes work and how Shorts are treated, from YouTube itself.</dd></div>
+          <div><dt>Look for</dt><dd>The difference between a claim and a strike, and the warning about disputing without a valid reason.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Not India-specific. Platform rules change often, so re-check before you publish.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="flashcards" data-component="flashcards" id="cards-filming">
+        <p class="flashcards__title kicker">Flashcards: filming</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>Uptilt for a slow cruise?</dt><dd>About 10–15°.</dd></div>
+          <div class="flashcard"><dt>90° shutter at 60 fps?</dt><dd>1/240 s.</dd></div>
+          <div class="flashcard"><dt>ND8?</dt><dd>Passes an eighth of the light: three stops.</dd></div>
+          <div class="flashcard"><dt>Gyroflow on DJI needs?</dt><dd>The camera’s stabilisation off, and field of view Wide.</dd></div>
+          <div class="flashcard"><dt>D-Log M?</dt><dd>Flat and grey until graded; on the O4 series, the O4 Pro only.</dd></div>
+          <div class="flashcard"><dt>3-2-1?</dt><dd>Three copies, on two kinds of storage, one kept elsewhere.</dd></div>
+          <div class="flashcard"><dt>Claim vs strike?</dt><dd>A claim takes the ad money or blocks the video; a strike penalises the channel.</dd></div>
+          <div class="flashcard"><dt>Golden window in India?</dt><dd>About 25–35 minutes, sun 0° to 6°.</dd></div>
+        </dl>
+      </div>
+
+      <div class="quiz" data-component="quiz" id="quiz-filming">
+        <p class="quiz__kicker kicker">Quick check</p>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Roughly what camera uptilt keeps the horizon level for a 650 g quad cruising at 15 m/s (54 km/h)?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-1"> 0°, because a flat camera always looks level</label><p class="quiz__why">Not quite. At 15 m/s the body leans forward by roughly 12–23°, so a 0° camera would stare at the ground.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-filming-1"> About 10–25°</label><p class="quiz__why">Right. Our model gives about 12° to 23° at this speed, depending on how draggy the drone is.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-1"> About 45°</label><p class="quiz__why">Too much. By our model, 45° matches about 23–32 m/s (80–115 km/h). At 15 m/s you would see mostly sky.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-1"> 90°, pointing straight up</label><p class="quiz__why">No. Straight up films only sky at any speed a drone flies: even 30 m/s needs only about 41–60° here.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You film at 60 fps with stabilisation on a bright sunny day. Which is our recommended default shutter speed?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-2"> 1/60 s</label><p class="quiz__why">That is a 360° shutter: huge blur that stabilisation cannot hide.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-2"> 1/120 s (180°)</label><p class="quiz__why">The classic film setting, good only for very smooth cruising. With shake it smears after stabilising.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-filming-2"> 1/240 s (90°), with about ND8</label><p class="quiz__why">Right. A faster shutter stabilises more cleanly. In bright sun the starting point is ND8.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-2"> Whatever auto exposure picks</label><p class="quiz__why">With an ND filter, auto exposure slows the shutter and raises ISO. Fix the shutter manually.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your self-built 3-inch quad weighs 180 g with its battery, without a camera. You add a 159 g action camera. Which class is it now?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-3"> Still nano, because the camera is not part of the drone</label><p class="quiz__why">No. The Drone Rules count all-up weight including payload.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-filming-3"> No longer nano: about 339 g makes it a micro drone</label><p class="quiz__why">Right. It is now a micro drone (over 250 g to 2 kg): camera, filter and battery all count, and micro brings a line-of-sight condition and insurance.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-3"> Still nano: the 250 g line counts the drone without its battery</label><p class="quiz__why">No. All-up weight is everything that flies: frame, battery, camera and filter.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You post a 2-minute YouTube Short with a famous film song. What most likely happens?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-4"> It stays up and you earn the ad money</label><p class="quiz__why">No. A claim sends the money to the song’s owner, if the video is allowed at all.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-4"> A claim turns it into a strike and the channel is deleted at once</label><p class="quiz__why">A claim is not a strike. Strikes follow a valid legal removal request, and three are needed to risk termination.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-filming-4"> It is blocked, because a Short of 1–3 minutes with an active claim is blocked</label><p class="quiz__why">Right. This is YouTube’s own rule for Shorts longer than a minute.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-4"> Nothing, because you credited the artist</label><p class="quiz__why">Crediting does not make a use fair.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">A tutorial tells you to use CapCut. What is the best check?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-5"> Download it from any website</label><p class="quiz__why">No. Installers from random websites can carry malware, and the app is missing from the Indian store for a reason.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-filming-5"> Look it up in the official Indian app store; if it is missing, use YouTube Create, Edits, Premiere or Resolve</label><p class="quiz__why">Right. “Not found” in the Indian store means do not install it. The ideas in the tutorial still transfer to the alternatives.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-5"> Assume every Chinese-made app is banned</label><p class="quiz__why">Not true: the test is the Indian store page, not the country of origin.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Coorg, evening, after a day of filming: three full cards, one SSD, your laptop. What do you do before tomorrow?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-filming-6"> Copy each card to the SSD, copy the SSD to the laptop, then format the cards</label><p class="quiz__why">Right. Two copies exist before any card is wiped, and the SSD can travel in a different bag from the laptop.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-6"> Format now; one copy on the SSD is enough</label><p class="quiz__why">No. With one copy, a single drive failure, theft or spill loses the whole trip.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-filming-6"> Upload everything to the cloud tonight, then format</label><p class="quiz__why">Not realistic. An hour of 4K60 is about 58.5 GB, which takes roughly 8–13 hours at the median Indian mobile upload speed.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>Your analog whoop and first build record no HD video; your scenic camera is the O4 Pro build. Until any drone can get a UIN, rehearse and edit in the simulator.</li>
+          <li>Cinematic means smooth, not slow. Climb the shot ladder from push-ins and rising reveals; save dives and chases for much later.</li>
+          <li>Match camera uptilt to speed: about 10–15° for a beginner. Lean grows with the square of speed.</li>
+          <li>The camera counts towards the 250 g line, and golden light in India lasts only about half an hour.</li>
+          <li>With stabilisation, a 90° shutter (1/240 s at 60 fps) with a light ND filter is a safer default than 180°.</li>
+          <li>Budget about 58.5 GB per hour of O4 Pro 4K60, keep two copies before you format, and use only music you have a licence for.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <div class="callout callout--legal" role="note">
+          <p class="callout__title">Legal</p>
+          <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India’s Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has “temporarily suspended” registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA’s drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+        </div>
+        <p>You need no filming kit to start. Here is what to do at each stage of your path.</p>
+        <ul>
+          <li><strong>Now (simulator):</strong> fly ladder steps 1–4 until height and speed stay steady on replay. Export one replay and cut a 30-second reel in YouTube Create with an Audio Library track.</li>
+          <li><strong>Aquila20 whoop (indoors only, if you accept that indoor flying is unsettled):</strong> its DVR is a coach, not a camera. Record your stick practice and watch it back for jerky throttle and sudden stops.</li>
+          <li><strong>First build (analog, sub-250 g):</strong> for flying, not filming. Once it holds a UIN, your first real shot is a slow push-in or rising reveal over open ground in a green zone checked on the map that day, with the landowner’s permission, a spotter, in sight, after you have checked local police notices. Camera angle 10–15°.</li>
+          <li><strong>Scenic camera (the O4 Pro build):</strong> the O4 Pro costs about ₹25,000 and records 4K at about 217 g all-up, still nano. A 5-inch build (about 550–710 g) is micro class before any camera is added. Settings: 4K, 4:3, 60 fps; in-camera stabilisation off and field of view Wide (for Gyroflow); manual 1/240 s; ND8 in bright sun; Normal colour until you can grade.</li>
+          <li><strong>First scenic trip:</strong> somewhere below about 2,000 m, such as Coorg or Munnar, on a spot that is green on the map (ideas in the <a href="scenic-india.html">Scenic India atlas</a>). Check the sun in SunCalc for your spot and date. One SSD plus your laptop gives you two copies (an SSD from about ₹14,800). Format nothing until both copies exist.</li>
+        </ul>
+        <p>Next, see <a href="community-and-growth.html">Community and growth</a> for the people who will help you get better, and revisit <a href="indian-drone-law.html">Indian drone law</a> before any real shoot.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">“<a href="https://store.steampowered.com/news/app/1682970" target="_blank" rel="noopener noreferrer">Uncrashed: FPV Drone Simulator, news and update notes</a>”, Steam, 2026 (replay mode records video). Accessed 27 Nov 2026.</li>
+          <li id="src-2">“<a href="https://store.steampowered.com/news/app/3491280" target="_blank" rel="noopener noreferrer">The Zone – FPV Drone Simulator, news and update notes</a>”, Steam, 8 Nov 2026 update (replay keeps the last 10 minutes, with export). Accessed 27 Nov 2026.</li>
+          <li id="src-3">“<a href="https://betafpv.com/products/vr04-fpv-goggles" target="_blank" rel="noopener noreferrer">VR04 FPV Goggles</a>”, BetaFPV, product page published 5 Feb 2026 (DVR 480p at 30 fps). Accessed 15 Nov 2026.</li>
+          <li id="src-4">“<a href="https://www.dji.com/global/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series: Specs</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-5">“<a href="https://oscarliang.com/cinematic-fpv-drone-video/" target="_blank" rel="noopener noreferrer">How to Make Your FPV Drone Videos Look Cinematic</a>”, Oscar Liang, oscarliang.com, updated 1 Oct 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-6">“<a href="https://oscarliang.com/camera-angle/" target="_blank" rel="noopener noreferrer">What's the Best Camera Angle for an FPV Drone?</a>”, Oscar Liang, oscarliang.com, updated 13 Jan 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-7">“<a href="https://dl.djicdn.com/downloads/DJI_Avata_2/UM/20250108/DJI_Avata_2_User_Manual_v1.0_en.pdf" target="_blank" rel="noopener noreferrer">DJI Avata 2 User Manual v1.0</a>”, DJI, 8 Jan 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-8">“<a href="https://betaflight.com/docs/wiki/guides/current/Betaflight-2025.12-CLI-commands" target="_blank" rel="noopener noreferrer">2025.12 CLI Command Line Reference</a>”, Betaflight official docs, 2025.12 release (current release 2026.6.2). Accessed 15 Nov 2026.</li>
+          <li id="src-9">“<a href="https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20251210/DJI_Neo_2_User_Manual_v1.2_en.pdf" target="_blank" rel="noopener noreferrer">DJI Neo 2 User Manual v1.2</a>”, DJI, 10 Dec 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-10">“<a href="https://www.dji.com/global/avata-2/specs" target="_blank" rel="noopener noreferrer">DJI Avata 2: Specs</a>”, DJI, undated product page. Accessed 15 Nov 2026.</li>
+          <li id="src-11">“<a href="https://www.dji.com/global/neo-2/specs" target="_blank" rel="noopener noreferrer">DJI Neo 2: Specs</a>”, DJI, undated product page. Accessed 15 Nov 2026.</li>
+          <li id="src-12">“<a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">The Drone Rules, 2021 (G.S.R. 589(E))</a>”, Ministry of Civil Aviation, Gazette of India, 25 Aug 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-13">“<a href="https://oscarliang.com/cinewhoop/" target="_blank" rel="noopener noreferrer">Best Cinewhoops in 2026: Top FPV Drones for Indoor and Outdoor Cinematic Shots</a>”, Oscar Liang, oscarliang.com, updated 25 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-14">“<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/drag-equation/" target="_blank" rel="noopener noreferrer">Drag Equation</a>”, NASA Glenn Research Center, 1 Jul 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-15">“<a href="https://www.grc.nasa.gov/www/k-12/airplane/vectpart.html" target="_blank" rel="noopener noreferrer">Vector Components</a>”, NASA Glenn Research Center, 13 May 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-16">“<a href="https://oscarliang.com/propwash/" target="_blank" rel="noopener noreferrer">What's Propwash in FPV Drone Flying and How to Eliminate It</a>”, Oscar Liang, oscarliang.com, 3 Aug 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-17">“<a href="https://betaflight.com/docs/wiki/guides/current/Rate-Calculator" target="_blank" rel="noopener noreferrer">Rate Calculator</a>”, Betaflight official docs, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-18">“<a href="https://oscarliang.com/rates/" target="_blank" rel="noopener noreferrer">FPV Drone Rates and Expo Explained: How to Find the Best Betaflight Actual Rates</a>”, Oscar Liang, oscarliang.com, updated 3 Jul 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-19">“<a href="https://oscarliang.com/throttle-mid-expo/" target="_blank" rel="noopener noreferrer">How to Setup Throttle Mid &amp; Throttle Expo in Betaflight</a>”, Oscar Liang, oscarliang.com, 28 Feb 2026; earlier advice: "How To Slow Down FPV Drone Using Throttle Scale", 18 Jun 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-20">“<a href="https://www.suncalc.org/" target="_blank" rel="noopener noreferrer">SunCalc: sun position and sunlight phases</a>”, suncalc.org, live tool. Accessed 27 Nov 2026.</li>
+          <li id="src-21">“<a href="https://mausam.imd.gov.in/imd_latest/contents/pdf/forecasting_sop.pdf" target="_blank" rel="noopener noreferrer">Standard Operation Procedure: Weather Forecasting and Warning</a>”, India Meteorological Department, Mar 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-22">“<a href="https://timesofindia.indiatimes.com/city/delhi/mexican-tourist-flies-drone-near-india-gate-fir-registered/articleshow/134841113.cms" target="_blank" rel="noopener noreferrer">Mexican tourist flies drone near India Gate; FIR registered</a>”, The Times of India, 9 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-23">“<a href="https://mumbaipolice.gov.in/files/PressRelease/4080.pdf" target="_blank" rel="noopener noreferrer">Order u/s 163 BNSS, ref. CP/XI(6)/163/(11)/2026</a>”, Commissioner of Police, Brihanmumbai, 5 Nov 2026 (in force 14 Nov–13 Dec 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-24">“<a href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf" target="_blank" rel="noopener noreferrer">The Information Technology Act, 2000 (updated)</a>”, India Code, updated text. Accessed 15 Nov 2026.</li>
+          <li id="src-25">“<a href="https://asi.nic.in/pdf/dosanddonts.pdf" target="_blank" rel="noopener noreferrer">Draft Do's and Don'ts for Protected Monuments and Sites</a>”, Archaeological Survey of India, PDF modified 19 Aug 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-26">“<a href="https://indiacinehub.gov.in/sites/default/files/2024-05/ministry-of-environment-forests-terms-conditons-for-filming_0.pdf" target="_blank" rel="noopener noreferrer">Terms and Conditions for Filming</a>”, Ministry of Environment &amp; Forests, via India Cine Hub, uploaded May 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-27">“<a href="https://www.hindustantimes.com/cities/others/bareilly-police-seize-250-drones-warn-of-gangster-act-for-spreading-rumours-101754315886261.html" target="_blank" rel="noopener noreferrer">Bareilly police seize 250 drones, warn of Gangster Act for spreading rumours</a>”, Hindustan Times, 4 Aug 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-28">“<a href="https://indiacinehub.gov.in/permission/aerial-filming" target="_blank" rel="noopener noreferrer">Aerial Filming permission</a>”, India Cine Hub, Ministry of Information &amp; Broadcasting, page modified 27 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-29">“<a href="https://www.civilaviation.gov.in/sites/default/files/2026-05/bharatiya-vayuyan-adhiniyam-2024-2_0.pdf" target="_blank" rel="noopener noreferrer">The Bharatiya Vayuyan Adhiniyam, 2024 (Act No. 16 of 2024)</a>”, Ministry of Law and Justice (Ministry of Civil Aviation copy), 11 Dec 2024. Accessed 27 Nov 2026.</li>
+          <li id="src-30">“<a href="https://tujorc.com/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>”, TujoRC, ₹24,750 on 27 Nov 2026 (other Indian shops ₹25,799–31,578 the same day, per our cost research). Accessed 27 Nov 2026.</li>
+          <li id="src-31">“<a href="https://gopro.com/en/in/shop/cameras" target="_blank" rel="noopener noreferrer">Cameras (incl. comparison)</a>”, GoPro India, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-32">“<a href="https://www.dji.com/global/osmo-action-6/specs" target="_blank" rel="noopener noreferrer">Osmo Action 6: Specs</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-33">“<a href="https://www.dji.com/global/o4-air-unit/faq" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series: FAQ</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-34">“<a href="https://www.dji.com/global/360/specs" target="_blank" rel="noopener noreferrer">Osmo 360: Specs</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-35">“<a href="https://oscarliang.com/antigravity-a1/" target="_blank" rel="noopener noreferrer">Review: Antigravity A1</a>”, Oscar Liang, oscarliang.com, 11 Dec 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-36">“<a href="https://www.dji.com/global/360/faq" target="_blank" rel="noopener noreferrer">Osmo 360: FAQ</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-37">“<a href="https://docs.gyroflow.xyz/app/getting-started/supported-cameras/dji" target="_blank" rel="noopener noreferrer">DJI (supported cameras)</a>”, Gyroflow documentation, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-38">“<a href="https://www.dji.com/global/360-2/specs" target="_blank" rel="noopener noreferrer">Osmo 360 II: Specs</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-39">“<a href="https://oscarliang.com/how-to-setup-dji-o4-pro/" target="_blank" rel="noopener noreferrer">How to set up DJI O4 Pro (best settings)</a>”, Oscar Liang, oscarliang.com, 28 Jan 2025, modified 27 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-40">“<a href="https://docs.gyroflow.xyz/app/getting-started/common-filming-tips-and-issues" target="_blank" rel="noopener noreferrer">Common Filming Tips &amp; Issues</a>”, Gyroflow documentation, page still live in Nov 2026 (it says it was last updated some years ago). Accessed 27 Nov 2026.</li>
+          <li id="src-41">“<a href="https://gopro.github.io/labs/control/maxshut/" target="_blank" rel="noopener noreferrer">Maximum Shutter Angle</a>”, GoPro Labs, 23 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-42">“<a href="https://www.dji.com/global/osmo-action-6/faq" target="_blank" rel="noopener noreferrer">Osmo Action 6: FAQ</a>”, DJI, live page in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-43">“<a href="https://oscarliang.com/nd-filter-fpv/" target="_blank" rel="noopener noreferrer">How to use ND Filters on FPV Drones</a>”, Oscar Liang, oscarliang.com, first published 2018, modified 7 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-44">“<a href="https://www.kodakprofessional.com/sites/default/files/2025-07/e4046.pdf" target="_blank" rel="noopener noreferrer">KODAK PROFESSIONAL EKTAR 100 Film, Technical Data E-4046 (daylight exposure table)</a>”, Kodak Alaris, Jan 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-45">“<a href="https://law.resource.org/pub/in/bis/S05/is.sp.30.2011.pdf" target="_blank" rel="noopener noreferrer">SP 30:2011 National Electrical Code of India (mains frequency 50 Hz)</a>”, Bureau of Indian Standards, 2011. Accessed 15 Nov 2026.</li>
+          <li id="src-46">“<a href="https://oscarliang.com/dji-o4-pro-gyro-stabilization-issue/" target="_blank" rel="noopener noreferrer">New Gyro in DJI O4 Pro Air Unit Might Be Causing Image Stabilization Issues</a>”, Oscar Liang, oscarliang.com, 13 May 2026, updated Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-47">“<a href="https://github.com/gyroflow/gyroflow/releases/tag/v1.7.0" target="_blank" rel="noopener noreferrer">Release v1.7.0</a>”, Gyroflow on GitHub, 7 Nov 2026 (the project's own claims). Accessed 15 Nov 2026.</li>
+          <li id="src-48">“<a href="https://github.com/gyroflow/gyroflow/releases/tag/v1.7.1" target="_blank" rel="noopener noreferrer">Release v1.7.1</a>”, Gyroflow on GitHub, 20 Nov 2026 (marked Latest; fixes horizon-lock drift in FPV clips, a 1.7.0 regression). Accessed 27 Nov 2026.</li>
+          <li id="src-49">“<a href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf" target="_blank" rel="noopener noreferrer">Data Backup Options</a>”, US-CERT (CISA) and Carnegie Mellon University, 2012. Accessed 15 Nov 2026.</li>
+          <li id="src-50">“<a href="https://onlyssd.com/shop/filters/interface/external-ssd/" target="_blank" rel="noopener noreferrer">External SSD listing</a>”, OnlySSD (PrimeABGB group), listing seen 27 Nov 2026 (one retailer). Accessed 27 Nov 2026.</li>
+          <li id="src-51">“<a href="https://www.speedtest.net/global-index/india" target="_blank" rel="noopener noreferrer">Speedtest Global Index: India</a>”, Ookla, data updated Oct 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-52">“<a href="https://play.google.com/store/apps/details?id=com.lemon.lvoverseas&hl=en_IN&gl=IN" target="_blank" rel="noopener noreferrer">CapCut: Video Editor (Google Play, India storefront)</a>”, Google Play, observed 15 and 27 Nov 2026. Accessed 27 Nov 2026 (404).</li>
+          <li id="src-53">“<a href="https://apps.apple.com/us/app/capcut-photo-video-editor/id1500855883" target="_blank" rel="noopener noreferrer">CapCut: Photo &amp; Video Editor (App Store lookup, India and US)</a>”, Apple App Store, US version 20.3.0 of 24 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-54">“<a href="https://pib.gov.in/PressReleasePage.aspx?PRID=1635206" target="_blank" rel="noopener noreferrer">Government bans 59 mobile apps which are prejudicial to sovereignty and integrity of India</a>”, Press Information Bureau (MeitY), 29 Jun 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-55">“<a href="https://itunes.apple.com/lookup?id=419527253&entity=software&country=in" target="_blank" rel="noopener noreferrer">DaVinci Resolve in the India App Store (version 21.2)</a>”, Apple App Store lookup service, version of 6 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-56">“<a href="https://www.blackmagicdesign.com/in/products/davinciresolve" target="_blank" rel="noopener noreferrer">DaVinci Resolve (India page)</a>”, Blackmagic Design, live page in Nov 2026 (Studio ₹31,980). Accessed 27 Nov 2026.</li>
+          <li id="src-57">“<a href="https://play.google.com/store/apps/details?id=com.instagram.basel&hl=en_IN&gl=IN" target="_blank" rel="noopener noreferrer">Edits: Video Editor (Google Play, India)</a>”, Instagram, listing updated 9 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-58">“<a href="https://play.google.com/store/apps/details?id=com.google.android.apps.youtube.producer&hl=en_IN&gl=IN" target="_blank" rel="noopener noreferrer">YouTube Create: Video editor (Google Play, India)</a>”, Google LLC, listing updated 13 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-59">“<a href="https://play.google.com/store/apps/details?id=com.adobe.premiere&hl=en_IN&gl=IN" target="_blank" rel="noopener noreferrer">Adobe Premiere: Video Editor (Google Play, India)</a>”, Adobe, listing updated 13 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-60">“<a href="https://www.blackmagicdesign.com/products/davinciresolve/training" target="_blank" rel="noopener noreferrer">DaVinci Resolve Training</a>”, Blackmagic Design, live page in Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-61">“<a href="https://documents.blackmagicdesign.com/UserManuals/DaVinci-Resolve-20-Beginners-Guide.pdf" target="_blank" rel="noopener noreferrer">The Beginner's Guide to DaVinci Resolve 20</a>”, Blackmagic Design, 2025 (a 643-page PDF). Accessed 15 Nov 2026.</li>
+          <li id="src-62">“<a href="https://docs.gyroflow.xyz/app/video-editor-plugins/general-plugin-workflow" target="_blank" rel="noopener noreferrer">Video editor plug-ins: general plugin workflow</a>”, Gyroflow documentation, updated Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-63">“<a href="https://www.dji.com/global/o4-air-unit/downloads" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series: Downloads (D-Log M to Rec.709 LUT)</a>”, DJI, LUT version 1.0 of 9 Jan 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-64">“<a href="https://oscarliang.com/color-grade-fpv-videos/" target="_blank" rel="noopener noreferrer">How to Color Grade Cinematic FPV Drone Videos | Beginner’s tutorial</a>”, Oscar Liang, oscarliang.com, 7 Apr 2024. Accessed 27 Nov 2026.</li>
+          <li id="src-65">“<a href="https://support.google.com/youtube/answer/1722171" target="_blank" rel="noopener noreferrer">YouTube recommended upload encoding settings</a>”, YouTube Help, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-66">“<a href="https://support.google.com/youtube/answer/15424877" target="_blank" rel="noopener noreferrer">Understand three-minute YouTube Shorts</a>”, YouTube Help, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-67">“<a href="https://support.google.com/youtube/answer/6013276" target="_blank" rel="noopener noreferrer">Learn about copyright claims</a>”, YouTube Help, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-68">“<a href="https://support.google.com/youtube/answer/2814000" target="_blank" rel="noopener noreferrer">Understand copyright strikes</a>”, YouTube Help, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-69">“<a href="https://support.google.com/youtube/answer/9783148" target="_blank" rel="noopener noreferrer">Fair use on YouTube</a>”, YouTube Help, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-70">“<a href="https://support.google.com/youtube/answer/3376882" target="_blank" rel="noopener noreferrer">Use music and sound effects from the Audio Library</a>”, YouTube Help, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-71">“<a href="https://www.facebook.com/help/instagram/402084904469945" target="_blank" rel="noopener noreferrer">Access to the licensed music library on Instagram</a>”, Instagram Help Centre, current in Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-72">“<a href="https://hoopr.ai/pricing" target="_blank" rel="noopener noreferrer">Pricing and FAQ</a>”, Hoopr, as displayed 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-73">“<a href="https://ipindia.gov.in/storage/uploads/docs-operator/910cd3b9-98b0-4713-bbd8-db4d02f95d1c.pdf" target="_blank" rel="noopener noreferrer">The Copyright Act, 1957 (as amended to 2012)</a>”, Office of the Controller General of Patents, Designs and Trade Marks (IP India). Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="filming-your-flights/filming-your-flights.model.js"></script>
+<script src="filming-your-flights/filming-your-flights.js"></script>
+</body>
+</html>

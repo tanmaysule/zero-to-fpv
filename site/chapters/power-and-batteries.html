@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power: electricity, batteries and flight time · Zero to FPV</title>
+<meta name="description" content="Volts, amps and watt-hours in plain English — why FPV flights last minutes, and how to live safely with LiPos.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/power-and-batteries.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="power-and-batteries">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part B · How an FPV drone works</span><span aria-hidden="true">·</span><span>Chapter 4</span></p>
+        <h1>Power: electricity, batteries and flight time</h1>
+        <p class="lede">Volts, amps and watt-hours in plain English — why FPV flights last minutes, and how to live safely with LiPos.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 27 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Read a battery label and work out how much energy the pack really holds.</li>
+            <li>Estimate the flight time of any drone, and see why FPV flights last minutes, not hours.</li>
+            <li>Understand voltage sag, and know when to land.</li>
+            <li>Charge, store and retire LiPo packs safely in an Indian home, from your first whoop to your own build.</li>
+          </ul>
+          <p class="learn__answers">Answers your questions: “How long (and how far) can each type fly?” and “What basics do I need to read up on and understand — aerodynamics? voltage? energy?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>You have reached the viewpoint at last. Goggles on, the valley opens up below you, and the drone climbs into the mist. You are flying exactly as you dreamed. Then a beep warns you that the battery is nearly flat. You check the clock: four minutes. A well-known 5-inch freestyle drone is advertised at 14 minutes of flight, yet a careful reviewer flying it hard measured about 3 to 4 minutes.<a class="cite" href="#src-1">[1]</a></p>
+      <p>Nothing is broken. This is simply how power works on a small aircraft that must lift itself with spinning propellers. Of the basics you asked about, this chapter covers voltage and energy: four ideas (volts, amps, watts and watt-hours) explain almost everything about flight time. Aerodynamics was <a href="../chapters/how-a-quad-flies.html">the previous chapter</a>. Plain pictures come first, then real numbers; the maths waits in optional boxes.</p>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Short answer <span>How long and how far?</span></p>
+        <p>Per pack: a tiny whoop about 3–7 minutes; the Aquila20 kit about 10 (maker’s figure); a sub-250 g 3-inch like your first build 5–7 flown gently; a 5-inch 3–6. Plan on two-thirds of any box figure. Distance: the law and your radio links limit you long before the battery does (<a href="#how-far">how far</a>).</p>
+      </div>
+
+      <h2 id="the-tank">The battery is a fuel tank</h2>
+      <p>Think of your drone as a tank of water feeding a small turbine. The tank is the battery. The pipe is the wiring. The turbine is a motor. Three ideas describe what happens, and one more explains the losses.</p>
+
+      <figure class="figure" id="fig-water">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 190" role="img" aria-labelledby="fig-water-t fig-water-d">
+            <title id="fig-water-t">Electricity as water in a pipe</title>
+            <desc id="fig-water-d">A tank labelled battery sits on the left. A pipe carries water to a motor on the right. The water level is voltage, the flow along the pipe is current, and a narrow part of the pipe is resistance, where pressure is lost as heat.</desc>
+            <defs><marker id="fig-water-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-power"/></marker></defs>
+            <rect x="10" y="30" width="90" height="120" rx="8" class="f-soft s-muted" stroke-width="2"/>
+            <rect x="12" y="62" width="86" height="86" rx="6" class="f-sky"/>
+            <text x="55" y="112" text-anchor="middle" class="t-bold">Battery</text>
+            <path d="M104 120 H 160" class="s-power w-3"/>
+            <path d="M160 108 H 200 V 132 H 160 Z" class="f-warn s-warn" stroke-width="2"/>
+            <path d="M200 120 H 268" class="s-power w-3" marker-end="url(#fig-water-arrow)"/>
+            <circle cx="325" cy="120" r="48" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="325" y="125" text-anchor="middle">Motor</text>
+            <text x="55" y="22" text-anchor="middle" class="t-small t-bold">Volts: pressure</text>
+            <text x="232" y="96" text-anchor="middle" class="t-small t-bold">Amps: flow</text>
+            <text x="180" y="168" text-anchor="middle" class="t-small t-muted">Resistance: narrow pipe, lost pressure, heat</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> The water picture. Notice that the motor, not the battery, decides how much water flows: open the throttle and the turbine drinks more.</figcaption>
+      </figure>
+
+      <ul>
+        <li><a class="term" data-term="voltage" href="../reference/glossary.html#term-voltage">Voltage</a> (volts, V) is the pressure. One LiPo cell is 3.7 V on average (“nominal”) and 4.2 V when full. Cells are wired in a row, and the number of cells is the <a class="term" data-term="cell-count" href="../reference/glossary.html#term-cell-count">S count</a>. So a 6S pack is 22.2 V nominal and 25.2 V full.<a class="cite" href="#src-2">[2]</a></li>
+        <li><a class="term" data-term="current" href="../reference/glossary.html#term-current">Current</a> (amps, A) is the flow. The motors decide how much flows, not the battery: more throttle, more amps.</li>
+        <li><a class="term" data-term="watt" href="../reference/glossary.html#term-watt">Power</a> (watts, W) is pressure times flow: <strong>watts = volts × amps</strong>. Power is what turns into thrust.<a class="cite" href="#src-3">[3]</a></li>
+        <li><a class="term" data-term="resistance" href="../reference/glossary.html#term-resistance">Resistance</a> (ohms) is the narrow part of the pipe. It wastes pressure and turns it into heat. Every battery, wire, solder joint and plug has a little.<a class="cite" href="#src-4">[4]</a></li>
+      </ul>
+      <p>Where the water picture breaks: real electricity does not “run out” of the pipe at the motor; it flows in a loop. Keep the picture for pressure, flow and losses, and no further.</p>
+
+      <h3 id="s-count">Cells, S and the numbers on a pack</h3>
+      <p>A pack label usually shows the S count, the capacity in mAh and a C rating. The S count sets the voltage, which is the first thing to match to your drone: plugging a pack with more cells into parts built for fewer can damage them.<a class="cite" href="#src-2">[2]</a></p>
+      <p><strong><a class="term" data-term="mah" href="../reference/glossary.html#term-mah">mAh</a></strong> (milliamp-hours) is how much current the pack can supply for how long: 1500 mAh is 1.5 A for an hour, or 15 A for six minutes. The <strong><a class="term" data-term="c-rating" href="../reference/glossary.html#term-c-rating">C rating</a></strong> is the maker’s claim for how fast it can deliver: capacity in Ah × C = maximum amps, so 1500 mAh at 50C claims 75 A. In the water picture, C is the width of the tank’s outlet. Labels exaggerate it (see the myth under <a href="#sag">sag</a>).<a class="cite" href="#src-2">[2]</a></p>
+      <p>The table shows each S count and where to land.</p>
+
+      <div class="table-wrap"><table class="table">
+        <caption>LiPo pack voltages by S count. Landing voltage is 3.5 V per cell (our arithmetic from the guidance in the sources).</caption>
+        <thead><tr><th scope="col">Pack</th><th scope="col" class="num">Nominal (V)</th><th scope="col" class="num">Full (V)</th><th scope="col" class="num">Land at (V)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1S</th><td class="num">3.7</td><td class="num">4.2</td><td class="num">3.5</td></tr>
+          <tr><th scope="row">2S</th><td class="num">7.4</td><td class="num">8.4</td><td class="num">7.0</td></tr>
+          <tr><th scope="row">3S</th><td class="num">11.1</td><td class="num">12.6</td><td class="num">10.5</td></tr>
+          <tr><th scope="row">4S</th><td class="num">14.8</td><td class="num">16.8</td><td class="num">14.0</td></tr>
+          <tr><th scope="row">6S</th><td class="num">22.2</td><td class="num">25.2</td><td class="num">21.0</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 id="why-6s">Why bigger drones use more cells</h3>
+      <p>Because watts = volts × amps, the same power needs fewer amps at a higher voltage. One kilowatt (1,000 W) is about 68 A on 4S but 45 A on 6S, at nominal voltage.<a class="cite" href="#src-3">[3]</a> Fewer amps means less heat in the wires, plugs and the pack itself.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Amps for the same power on 1S, 4S and 6S</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Current needed for the same power at nominal voltage (arithmetic: amps = watts ÷ volts).</caption>
+            <thead><tr><th scope="col">Power</th><th scope="col" class="num">1S (3.7 V)</th><th scope="col" class="num">4S (14.8 V)</th><th scope="col" class="num">6S (22.2 V)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">100 W</th><td class="num">27 A</td><td class="num">6.8 A</td><td class="num">4.5 A</td></tr>
+              <tr><th scope="row">500 W</th><td class="num">135 A</td><td class="num">34 A</td><td class="num">22.5 A</td></tr>
+              <tr><th scope="row">1000 W</th><td class="num">270 A</td><td class="num">68 A</td><td class="num">45 A</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“A 60 A ESC pushes 60 A into my motors.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>The <a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESC</a> rating is a limit, not what flows. The motors and throttle decide the draw.<a class="cite" href="#src-5">[5]</a></p></div>
+        </div>
+      </div>
+
+      <h2 id="energy">Energy: why watt-hours beat mAh</h2>
+      <p>A tank of water is measured in litres, not in “how long the pipe is”. A battery’s tank is measured in <a class="term" data-term="watt-hour" href="../reference/glossary.html#term-watt-hour">watt-hours</a> (Wh): how many watts it can supply for one hour. The label’s mAh is only part of the answer, because mAh ignores the voltage.</p>
+      <p><strong>Wh = (mAh ÷ 1,000) × cells × volts per cell.</strong> Use 3.7 V per cell for LiPo,<a class="cite" href="#src-2">[2]</a> and about 3.8 V for LiHV (a typical figure we have not sourced). Four real examples:</p>
+      <ul>
+        <li>6S 1100 mAh (a 5-inch pack): 1.1 × 6 × 3.7 = <strong>24.4 Wh</strong>.</li>
+        <li>4S 1500 mAh: 1.5 × 4 × 3.7 = <strong>22.2 Wh</strong>.</li>
+        <li>A 1S 320 mAh LiHV whoop pack: 0.32 × 1 × 3.8 ≈ <strong>1.2 Wh</strong>, about a twentieth of a 5-inch pack.<a class="cite" href="#src-6">[6]</a></li>
+        <li>An Aquila20 kit pack, 2S LiHV 1100 mAh: 1.1 × 2 × 3.8 ≈ <strong>8.4 Wh</strong>.<a class="cite" href="#src-7">[7]</a></li>
+      </ul>
+      <p>The second label looks bigger than the first (1500 is more than 1100) but holds <em>less</em> energy, because the first has two more cells.</p>
+
+      <figure class="figure" id="fig-wh">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 200" role="img" aria-labelledby="fig-wh-t fig-wh-d">
+            <title id="fig-wh-t">Three packs compared by energy</title>
+            <desc id="fig-wh-d">Three horizontal bars. A 4S 1500 mAh LiPo holds 22.2 watt-hours, a 6S 1100 mAh LiPo holds 24.4, and a DJI Avata 2 battery holds 31.7.</desc>
+            <text x="10" y="26" class="t-small">4S 1500 mAh LiPo: 22.2 Wh</text>
+            <rect x="10" y="34" width="200" height="26" rx="5" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="10" y="94" class="t-small">6S 1100 mAh LiPo: 24.4 Wh</text>
+            <rect x="10" y="102" width="220" height="26" rx="5" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="10" y="162" class="t-small">DJI Avata 2 battery (2150 mAh): 31.7 Wh</text>
+            <rect x="10" y="170" width="285" height="26" rx="5" class="f-journey s-journey" stroke-width="2"/>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> Bar length is energy. The mAh numbers (1500, 1100, 2150) would give a different, misleading order of the first two.<a class="cite" href="#src-8">[8]</a></figcaption>
+      </figure>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“More mAh always means longer flights.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Compare packs in Wh. mAh is only comparable between packs with the same S count.</p></div>
+        </div>
+      </div>
+
+      <h2 id="flight-time">Flight time: energy divided by power</h2>
+      <p>Here is the one equation worth remembering:</p>
+      <p><strong>Flight time (hours) = usable watt-hours ÷ average watts.</strong> Multiply by 60 for minutes.</p>
+      <p>Usable matters: you land with some energy left. Our model plans to use about 80% of a LiPo pack (an assumption; we suggest checking it against the “mAh used” number on your goggles’ display).<a class="cite" href="#src-9">[9]</a> A 5-inch flown hard draws several hundred watts, so even a good pack is empty in minutes.</p>
+
+      <h3 id="real-numbers">Real drones, real numbers</h3>
+      <p>The table lists measured flight times from reviewers and the average power they imply. Treat each row as one reviewer’s data point, not a law of nature.</p>
+      <div class="table-wrap"><table class="table table--compare">
+        <caption>Real flight times and the power they imply (cinewhoop: 286 g with the 850 pack<a class="cite" href="#src-10">[10]</a>; 5-inch: one drone, two packs<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-11">[11]</a>). Power is our arithmetic with 80% of the pack used (Avata 2: 20% reserve<a class="cite" href="#src-12">[12]</a>). The Avata 2 is an example only: DJI drones are not sold to private buyers in India (as of Nov 2026).</caption>
+        <thead><tr><th scope="col">Drone and pack</th><th scope="col" class="num">Energy</th><th scope="col" class="num">Real time</th><th scope="col" class="num">Implied power</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cinewhoop 4S 850</th><td class="num">12.6 Wh</td><td class="num">7–7.5 min</td><td class="num">about 83 W</td></tr>
+          <tr><th scope="row">Cinewhoop 4S 1500</th><td class="num">22.2 Wh</td><td class="num">about 11 min</td><td class="num">about 97 W</td></tr>
+          <tr><th scope="row">5-inch 6S 1100</th><td class="num">24.4 Wh</td><td class="num">3–4 min hard (claim: 14)</td><td class="num">about 290–390 W</td></tr>
+          <tr><th scope="row">5-inch 6S Li-ion 4000</th><td class="num">about 79 Wh (measured)</td><td class="num">12–13 min</td><td class="num">about 290–320 W</td></tr>
+          <tr><th scope="row">DJI Avata 2, 2150 mAh</th><td class="num">31.7 Wh</td><td class="num">about 16 min (claim: 23)</td><td class="num">about 95 W</td></tr>
+        </tbody>
+      </table></div>
+      <p>Three things stand out.</p>
+      <ol class="steps">
+        <li><p class="steps__title">Style changes power a lot.</p><p>The 5-inch’s claimed 14 minutes is a gentle-cruise figure. Flips and punch-outs push the motors to 80–100% throttle, and hard freestyle gave 3–4 minutes.<a class="cite" href="#src-1">[1]</a> Typical mixed flying gives about 5–6 (<a href="../chapters/sizes-weights-flight-times.html#five-inch">chapter 2</a>), so plan on 3–6 minutes for a 5-inch. Hovering needs far less: this drone hovered at about 19% throttle (5-inch quads typically 20–25%).</p></li>
+        <li><p class="steps__title">Even gentle claims are optimistic.</p><p>DJI’s 23 minutes for the Avata 2 is measured at 21.6 km/h in no wind, down to 0%. A reviewer got about 16 minutes before the 20% warning.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-12">[12]</a></p></li>
+        <li><p class="steps__title">Energy per kilogram matters.</p><p>Li-ion packs hold about twice the energy of LiPo at similar weight, which is how the same 5-inch drone reaches 12–13 minutes.<a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-1">[1]</a> The catch comes in the <a href="#chemistry">battery types section</a>.</p></li>
+      </ol>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Note <span>Small drones</span></p>
+        <p>A 65 mm whoop flies about 3–4 minutes and a 75–85 mm whoop 3.5–7 (<a href="../chapters/sizes-weights-flight-times.html#whoops">tiny whoops</a>). The Aquila20 gets about 10 from its 8.4 Wh pack, by the maker’s figure.<a class="cite" href="#src-7">[7]</a> A sub-250 g 3-inch flies 5–7 gently and 3–4 hard; a 7-inch about 9. The table’s <em>cinewhoop</em> is a roughly 300 g, 3-inch ducted camera drone, much bigger than a tiny whoop.</p>
+      </div>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Tip</p>
+        <p>On your own build, turn on “mAh used” in the goggles’ on-screen display from the first flight. It counts what you have taken out of the pack; land at about 80–90% of the rated capacity.<a class="cite" href="#src-9">[9]</a></p>
+      </div>
+
+      <h3 id="calculator">Try it: a flight-time calculator</h3>
+      <p>Start from a real example and change one thing at a time. Watch what weight does to a bigger pack.</p>
+
+      <figure class="widget" id="flight-calc" aria-labelledby="flight-calc-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="flight-calc-title">How pack size, current and weight change flight time</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: flight time in minutes is 60 × usable Wh ÷ average watts. A 6S 1100 mAh pack holds 24.4 Wh; at about 15 A (333 W) that is roughly 3.5 minutes. A bigger pack adds energy but also weight, so each extra mAh buys less time than the one before.</p>
+        <figcaption>Try: pick the 5-inch example and drag capacity up. The dashed line ignores weight; the solid line adds it. Then drop the current to 8 A, and try the whoop examples (their currents are worked back from measured or maker flight times). The current you set stays fixed when you change the cells, so 6S at the same amps draws more watts than 4S. Estimates, not promises.</figcaption>
+      </figure>
+
+      <h3 id="weight">Why a bigger pack stops helping</h3>
+      <p>Look at the two lines in the calculator. Doubling the pack does not double the flight time, because a heavier drone needs more power just to hover. The cinewhoop shows it with real data: its 1500 mAh pack holds about 1.8 times the energy of the 850 mAh pack, but flight time rose only from about 7 to about 11 minutes (1.5 times).<a class="cite" href="#src-10">[10]</a> Light weight is the main efficiency lever you have.<a class="cite" href="#src-14">[14]</a></p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> The weight spiral in numbers</summary>
+        <div class="deeper__body">
+          <p>Textbook rotor theory says the ideal power to hover grows with weight to the power 1.5. Double the weight and hover power is 2<sup>1.5</sup> ≈ 2.8 times, not 2 times. Our calculator uses this: power at a new weight = power × (new weight ÷ old weight)<sup>1.5</sup>, and it counts pack weight as energy ÷ 120 Wh/kg for LiPo (150 for LiHV, 200 for Li-ion).</p>
+          <p>These are our own estimates; the 1.5 power law is textbook theory we have not yet checked against a source. Check it against the cinewhoop: our model predicts about 9 minutes for the 1500 mAh pack, against about 11 measured. The direction is right; the size is rough.</p>
+        </div>
+      </details>
+
+      <h3 id="how-far">How far can it go?</h3>
+      <p>Range is the energy you have divided by what each kilometre costs. In battery terms, kilometres per amp-hour = speed ÷ current. A long-range 4-inch cruising steadily gets about 7–8 km per amp-hour, so a big Li-ion pack could cover 20 km or more; a 5-inch flown hard covers a few kilometres, and a whoop a kilometre or two at most (our model estimate).<a class="cite" href="#src-15">[15]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Range in numbers</summary>
+        <div class="deeper__body">
+          <p>A long-range 4-inch drone flown steadily drew about 6–7 A at 50 km/h and 7–8 A at 60 km/h.<a class="cite" href="#src-15">[15]</a> That is about 7–8.5 km for every amp-hour taken from the pack (our arithmetic: 50 ÷ 6.5 ≈ 7.7). With a hypothetical 4S Li-ion pack giving 3 Ah usable (the reviewed drone flies 4S, on an 850 mAh LiPo or a Li-ion pack), that would be roughly 21–25 km of total flying, so a radius of roughly 10–12 km out and back, before keeping a reserve and allowing for wind. Chapter 2’s “about 7 km per small pack” is the same idea for a sub-250 g 4-inch on its own small pack.</p>
+          <p>Wind is the trap: a tailwind outbound hides how hard the headwind home will be, and climbing back costs extra. Fly a short test first and watch “mAh used”.<a class="cite" href="#src-16">[16]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--legal" role="note" id="flying-today">
+        <p class="callout__title">Legal <span>Flying lawfully today</span></p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+      <p>Once you can fly, the law and your links limit distance long before the battery does: line of sight applies to drones over 250 g, and video is limited to 25 mW (<a href="../chapters/indian-drone-law.html#goggles">law</a>, <a href="../chapters/radio-video-goggles.html">radio</a>, <a href="../chapters/sizes-weights-flight-times.html#how-far">three kinds of range</a>).</p>
+
+      <h2 id="chemistry">LiPo, LiHV and Li-ion: which battery type?</h2>
+      <p>Almost every FPV drone uses one of three lithium chemistries. All store a lot of energy in a small space, so all deserve respect.</p>
+      <div class="table-wrap"><table class="table table--compare">
+        <caption>Battery types compared. Energy per kilogram is worked out from reviewers’ data; treat it as approximate. *LiHV landing voltage: similar to LiPo, not verified.</caption>
+        <thead><tr><th scope="col"></th><th scope="col">LiPo</th><th scope="col">LiHV</th><th scope="col">Li-ion</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Full charge, per cell</th><td>4.20 V</td><td>about 4.35 V</td><td>4.20 V</td></tr>
+          <tr><th scope="row">Land at, per cell</th><td>about 3.5–3.6 V</td><td>≈ LiPo*</td><td>about 3.0 V (check the datasheet)</td></tr>
+          <tr><th scope="row">Punch (continuous C)</th><td>high, about 50C</td><td>high</td><td>low, about 5C</td></tr>
+          <tr><th scope="row">Energy per kg</th><td>about 120 Wh/kg</td><td>about 150 Wh/kg (1S whoop pack)</td><td>about 200–245 Wh/kg</td></tr>
+          <tr><th scope="row">Best for</th><td>Freestyle, racing, 3–5 inch</td><td>Tiny whoops, micro quads</td><td>Long range, 6–7 inch</td></tr>
+        </tbody>
+      </table></div>
+      <p class="source-line">Sources: <a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-17">[17]</a><a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-6">[6]</a></p>
+      <ul>
+        <li><strong>LiPo</strong> (lithium polymer) is the standard flight pack: lots of punch, modest energy per kilogram. <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> is what your first build will use.</li>
+        <li><strong><a class="term" data-term="lihv" href="../reference/glossary.html#term-lihv">LiHV</a></strong> charges to 4.35 V per cell instead of 4.2 V, for a little more energy and RPM. It became the standard for tiny quads.<a class="cite" href="#src-6">[6]</a> The Aquila20 kit’s packs are LiHV.<a class="cite" href="#src-18">[18]</a> It must only be charged to 4.35 V if the pack is rated for it, and the charger’s battery-type setting must match the pack. Charging a normal LiPo to 4.35 V is dangerous.<a class="cite" href="#src-6">[6]</a></li>
+        <li><strong><a class="term" data-term="li-ion" href="../reference/glossary.html#term-li-ion">Li-ion</a></strong> (the cylindrical 18650 and 21700 cells) stores about twice the energy at similar weight but cannot deliver big current. That suits cruising long-range builds, not freestyle.<a class="cite" href="#src-13">[13]</a> Your RadioMaster Pocket radio runs on two 18650 Li-ion cells, so these are the first lithium cells you will own: charge them in the radio or a proper charger, never loose in a pocket.</li>
+      </ul>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Li-ion packs and what’s coming</summary>
+        <div class="deeper__body">
+          <p>One blogger’s 100-cycle test found LiHV faded faster than LiPo, a single test.<a class="cite" href="#src-19">[19]</a></p>
+          <p>A measured 6S “4000 mAh” Li-ion pack delivered about 3,650 mAh and weighed 398 g.<a class="cite" href="#src-11">[11]</a> Li-ion packs for aircraft often have no protection circuit, because it would cut power in mid-air.<a class="cite" href="#src-11">[11]</a></p>
+          <p><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span> Vendors advertise “semi-solid-state” packs at 350 Wh/kg and more (a 380 Wh/kg claim appeared in January 2026), aimed at commercial and industrial drones.<a class="cite" href="#src-20">[20]</a> These are vendor claims only, with no independent FPV test, so treat them as unproven for freestyle flying.</p>
+          <p>Separately, Betaflight 2026.6 (current release 2026.6.2, 16 Sep 2026) lets you set up several <a class="term" data-term="battery-profile" href="../reference/glossary.html#term-battery-profile">battery profiles</a> on the flight controller and switch between them in the app, which helps if you fly both LiPo and Li-ion packs.<a class="cite" href="#src-21">[21]</a> This matters from your first build; the Aquila20 does not run Betaflight.</p>
+        </div>
+      </details>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/lipo-battery-guide/" target="_blank" rel="noopener noreferrer">How to Use LiPo Batteries for FPV Drones: Beginner’s Guide and Recommendations</a></p>
+        <p class="link-card__meta">Oscar Liang · Updated November 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The best plain-language guide we found to S, mAh, C rating, connectors, sag and when to land.</dd></div>
+          <div><dt>Look for</dt><dd>The sections on C ratings and on landing voltage, including the note on 1S whoops.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Contains affiliate links, prices are in US dollars, and it has no India angle. It does not teach the watt-hour maths above, which is why this chapter does.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="sag">Voltage sag, internal resistance and when to land</h2>
+      <p>Open the throttle hard and the voltage on your goggles’ display drops, then recovers when you ease off. This is <a class="term" data-term="voltage-sag" href="../reference/glossary.html#term-voltage-sag">voltage sag</a>. It is normal, and it is the narrow pipe from Figure 1 at work.</p>
+      <p>Every pack has a small <a class="term" data-term="internal-resistance" href="../reference/glossary.html#term-internal-resistance">internal resistance</a>. The voltage lost is current × resistance, and the power lost becomes heat inside the pack.<a class="cite" href="#src-4">[4]</a> Resistance rises as a pack is used and ages, so a fresh pack sags less and stays cool, and an old one sags more and feels sluggish.<a class="cite" href="#src-4">[4]</a></p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Sag and heat in numbers</summary>
+        <div class="deeper__body">
+          <p>A worked example, using our own illustrative numbers: a 4S pack with 8 mΩ (milliohm, one thousandth of an ohm) per cell has 32 mΩ in total. At 60 A the sag is 60 × 0.032 ≈ 1.9 V, about 0.48 V per cell. The heat inside the pack at that moment is 60 × 60 × 0.032 ≈ 115 W.</p>
+          <p>Heat in any resistance is I² × R: it grows with the <em>square</em> of the current. Double the current and the heat is four times. That is why thin wires and small plugs get hot. A genuine Amass XT60 plug is specified at no more than 1.0 mΩ of contact resistance, so at 30 A it heats about 30 × 30 × 0.001 = 0.9 W, and at 60 A about 3.6 W.<a class="cite" href="#src-22">[22]</a> That sounds small, but it all lands on a tiny plug. A worn or fake plug with several times the resistance heats several times as much. Connector ratings disagree (35 A on Amass’s own XT60-F sheet; 30 A continuous with 60 A burst from Holybro; 60 A in one popular guide, which conflicts with the maker’s sheet), so use the lower figures when you choose.<a class="cite" href="#src-22">[22]</a></p>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“A 100C pack is five times better than a 20C pack.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>C ratings are often exaggerated and are not comparable between brands. A higher C rating also costs extra metal and weight. Measured sag is a better guide than the label.<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-14">[14]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="when-to-land">Land by about 3.5 V per cell</h3>
+      <p>At about 3.5 V per cell under load, roughly 10% of the charge is left.<a class="cite" href="#src-9">[9]</a> Do not wait for 3.0 V per cell: running a LiPo that low repeatedly raises its internal resistance and shortens its life.<a class="cite" href="#src-2">[2]</a> On 6S that is 21.0 V, on 4S 14.0 V, and on the Aquila20’s 2S packs 7.0 V on its display. Sag makes the on-screen number look lower than the resting voltage, so use voltage <em>and</em> “mAh used” together where you have both.</p>
+
+      <div class="callout callout--unsure" role="note">
+        <p class="callout__title">If unsure <span>Landing rule</span></p>
+        <p>Set your low-battery warning to about 3.5 V per cell for LiPo and LiHV, and land when it sounds. Li-ion packs follow their datasheet instead (see the box below).</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Tiny whoops and Li-ion packs land differently</summary>
+        <div class="deeper__body">
+          <p><strong>Tiny 1S whoops</strong> sag far more. Some pilots land at 3.1–3.2 V under load and let the pack recover to about 3.5 V,<a class="cite" href="#src-9">[9]</a> but the same author now advises beginners not to copy that: after landing, the pack should recover above 3.5–3.6 V per cell and should not be unusually hot.<a class="cite" href="#src-2">[2]</a></p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/whoop-toothpick-lipo-battery/" target="_blank" rel="noopener noreferrer">Best LiPo Batteries for Micro FPV Drones (1S, 2S, 3S, 4S | 300mAh to 1000mAh)</a></p>
+            <p class="link-card__meta">Oscar Liang · 24 August 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Measured capacity and sag of real small packs, including 1S whoop packs.</dd></div>
+              <div><dt>Look for</dt><dd>The “LiPo or LiHV?” section.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>It is a shopping roundup with affiliate links and US stores; read it for the tests.</dd></div>
+            </dl>
+          </article>
+          <p><strong>Li-ion</strong> is flown lower. A Betaflight 2026.6 preview article (written at release-candidate stage) uses 2.9 V as its Li-ion warning example, and one reviewer lands near 3.0 V.<a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-13">[13]</a> This guide’s Li-ion floor is 3.0 V per cell; for a first Li-ion pack a warning near 3.1 V is a conservative suggestion of ours, not a sourced figure.</p>
+        </div>
+      </details>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/monitor-measure-battery-voltage-alarm-drone/" target="_blank" rel="noopener noreferrer">Decide When to Land FPV Drone by Monitoring Battery Voltage and mAh Consumption</a></p>
+        <p class="link-card__meta">Oscar Liang · 2017, updated May 2024</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Setting the voltage alarm, the 90% rule and the 1S whoop landing note.</dd></div>
+          <div><dt>Look for</dt><dd>The per-S voltage list and the tiny-whoop paragraph.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Older screenshots and affiliate links. Its 3.1 V whoop figure is not one to copy as a beginner (see above).</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="heat-cold">Heat, cold and the Indian climate</h2>
+      <p>Lithium cells are fussy about temperature: heat ages a pack, and cold steals capacity for the day.</p>
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Plains summer, Himalayan morning</span></p>
+        <p>Our inference from general data, not an FPV measurement. A pack left in a shadeless field at 40–45 °C in a plains summer flies well that day but ages fast. A parked car is far worse: the inside can reach 51–67 °C within 15 minutes, so keep packs in the shade and never in a vehicle.<a class="cite" href="#src-23">[23]</a><a class="cite" href="#src-24">[24]</a> At minus 10 to minus 20 °C on a Himalayan morning, a pack may give only about half its capacity with heavy sag; a pack kept warm in a pocket flies noticeably longer.<a class="cite" href="#src-25">[25]</a> Charge hobby LiPos only between 0 and 45 °C (DJI’s own packs: 5–40 °C), so a hot pack from a summer flight or a frozen one from a mountain must reach that range first.<a class="cite" href="#src-26">[26]</a><a class="cite" href="#src-8">[8]</a></p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Temperature data</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Temperature effects on lithium cells, general data (not tested on FPV packs).</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Effect</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cold: -18 °C</th><td>About 50% of the capacity you get at 27 °C. It returns on warming.<a class="cite" href="#src-25">[25]</a></td></tr>
+              <tr><th scope="row">Use at 30 / 40 / 45 °C</th><td>Cycle life about 20% / 40% / 50% lower than at 20 °C.<a class="cite" href="#src-25">[25]</a></td></tr>
+              <tr><th scope="row">One year stored at 40 °C</th><td>Keeps about 85% of capacity if stored at 40% charge, but about 65% if stored full.<a class="cite" href="#src-27">[27]</a></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </details>
+
+      <h2 id="charging">Charging safely</h2>
+      <p>Treated well, a drone battery is safe. Damaged, overcharged or overheated, it can burst into a fierce fire with toxic smoke. Most e-bike battery fires happen while charging, and most LiPo fires could be stopped by someone present at the charger.<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-29">[29]</a></p>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>The five habits</span></p>
+        <ol>
+          <li>Use a smart <a class="term" data-term="balance-charger" href="../reference/glossary.html#term-balance-charger">balance charger</a> with the balance lead (the small extra plug with one wire per cell) plugged in.</li>
+          <li>Charge at <a class="term" data-term="charge-rate" href="../reference/glossary.html#term-charge-rate">1C</a> unless the maker says otherwise.</li>
+          <li>Charge on a hard, non-flammable surface, in a fire-resistant container, away from curtains, bedding and exits.</li>
+          <li>Be in the room and awake the whole time. Never charge overnight or when you go out.</li>
+          <li>Store packs half-full, cool and dry.</li>
+        </ol>
+      </div>
+      <p>A printable version of these habits is on the <a href="../reference/field-cards.html">field cards</a>.</p>
+
+      <h3 id="charge-rate">How fast to charge</h3>
+      <p>1C means charging at a current in amps equal to the capacity in amp-hours. A 1500 mAh pack at 1C charges at 1.5 A, and the charge takes at least 60 minutes divided by the C rate, so about an hour.<a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-2">[2]</a> Faster charging “does not hasten the full-charge state by much”, because the slow final stage gets longer.<a class="cite" href="#src-31">[31]</a> Ads promising “6S in about 10 minutes” mean roughly 6C, with more heat and stress. If the maker’s rating is unknown, stay at or below 1C.<a class="cite" href="#src-30">[30]</a></p>
+      <p>A charger’s watts are a ceiling, not a speed, and chargers that plug straight into the wall often give far less (one is rated 200 W from a DC supply but 50 W from the wall).<a class="cite" href="#src-30">[30]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> What the charger’s watts mean</summary>
+        <div class="deeper__body">
+          <p>The power a charger must supply is current × 4.2 V × cells.<a class="cite" href="#src-32">[32]</a> One 6S 1300 mAh pack at 1C needs 1.3 A × 25.2 V ≈ 33 W. Six 6S 1500 mAh packs charged together need about 227 W; on a 200 W charger you would get only 0.88C.<a class="cite" href="#src-32">[32]</a> Chargers with a built-in mains supply usually deliver much less than their headline rating: the ISDT 608AC is rated 200 W from a DC source but only 50 W from the wall.<a class="cite" href="#src-30">[30]</a> At 1C that still covers one 6S pack, and easily one 4S pack for your first build.</p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 12 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/choose-lipo-battery-charger-power-supply/" target="_blank" rel="noopener noreferrer">Choosing the Best LiPo Battery Charger and Power Supply for FPV Drones</a></p>
+            <p class="link-card__meta">Oscar Liang · 3 July 2025 (edit history ends July 2025)</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Clear wattage maths, AC versus DC chargers and how to size a power supply.</dd></div>
+              <div><dt>Look for</dt><dd>The sections on why built-in supplies are weaker than the rating, and on power supply sizing.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>US dollars, affiliate links, and no coverage of Indian mains sockets, BIS marks or power cuts. We cover those below.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Tip <span>What to buy</span></p>
+        <p><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span> Your whoop’s charger comes in the box: the Aquila20 kit’s USB charger needs no settings and charges one pack at a time (about 20–30 minutes from empty in one test).<a class="cite" href="#src-18">[18]</a> Never use it, or any 4.35 V-only whoop charger, on a normal LiPo.<a class="cite" href="#src-33">[33]</a> For your first build: a 1–6S AC/DC smart charger with LiPo, LiHV and storage modes, about ₹3,399–5,499 in Indian shops.</p>
+      </div>
+
+      <h3 id="where-to-charge">Where to charge in an Indian flat</h3>
+      <p>Every authoritative source agrees: a hard, heat-resistant surface, away from anything that burns and from your escape route, someone awake and present, and a smoke alarm.<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-30">[30]</a> In a typical flat: a tiled or stone floor or counter in the room where you are sitting, an arm’s length from curtains, bedding and sofas, well away from the kitchen, the LPG cylinder and the front door. Unplug the charger when you finish,<a class="cite" href="#src-28">[28]</a> and let a pack cool after a flight before charging.<a class="cite" href="#src-2">[2]</a></p>
+      <p><strong>LiPo bags</strong> are cheap but “not effective at stopping or containing fire”.<a class="cite" href="#src-2">[2]</a> A metal ammo-type box with its rubber seal removed and a few vent holes is the budget favourite, with a bucket of dry sand nearby.<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-34">[34]</a> India’s Central Pollution Control Board’s July 2026 guideline for damaged batteries uses the same logic: a lined metal container that is not airtight.<a class="cite" href="#src-35">[35]</a> No container makes charging risk-free.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Official guidance · 8 min</span></p>
+        <p class="link-card__title"><a href="https://www.london-fire.gov.uk/safety/e-bikes-and-e-scooters/how-to-charge-e-bikes-and-e-scooters-safely/" target="_blank" rel="noopener noreferrer">How to charge e-bikes and e-scooters safely</a></p>
+        <p class="link-card__meta">London Fire Brigade · Current page (undated)</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>A fire service’s plain rules for charging lithium batteries, which apply equally to your drone packs.</dd></div>
+          <div><dt>Look for</dt><dd>The charging-spot advice and the warning signs of a failing battery.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Written for e-bikes in the UK. The emergency number there is 999; in India it is 112.</dd></div>
+        </dl>
+      </article>
+
+      <h3 id="power-cuts">Power cuts, inverters and UPS units</h3>
+      <p>A power cut during charging does not harm the pack: lithium charging “can be intermittent”.<a class="cite" href="#src-31">[31]</a> The risk is human: a charger that restarts when you are not looking. So when the power goes, end the session and disconnect the packs. The simplest rule: <strong>do not start a charge on battery backup</strong>, and check your charger’s power supply label for “100–240 V~” before using it on India’s 230 V mains.<a class="cite" href="#src-30">[30]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Inverters and UPS units</summary>
+        <div class="deeper__body">
+          <p>The makers’ manuals do not say whether chargers resume by themselves after a cut.<a class="cite" href="#src-30">[30]</a> If you charge on a home inverter, remember that square-wave inverters can make electronics hum, run hot or fail, and that a pure-sine type is closer to mains.<a class="cite" href="#src-36">[36]</a> Size a UPS about 20–30% above the load.<a class="cite" href="#src-37">[37]</a></p>
+        </div>
+      </details>
+
+      <h2 id="storing">Storing, retiring and disposing</h2>
+
+      <h3 id="storage">Storage voltage</h3>
+      <p>If you will not fly for more than about a week, use the charger’s storage function to bring packs to 3.80–3.85 V per cell, and keep them cool and dry: full and hot ages a pack fastest.<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-27">[27]</a> In an Indian summer, an inner cupboard near floor level beats a balcony or a parked car (our translation of the heat data).<a class="cite" href="#src-24">[24]</a> Take the Aquila20’s packs out of the drone after flying: even switched off, a pack leaks a tiny current and can over-discharge over weeks.<a class="cite" href="#src-18">[18]</a></p>
+      <p><strong>Monsoon.</strong> Packs are not waterproof. Dry a wet pack before charging, and do not use one that has been submerged.<a class="cite" href="#src-28">[28]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Store them full so they are ready to fly.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>A year at 40 °C leaves about 65% capacity if stored full, against 85% at storage charge.<a class="cite" href="#src-27">[27]</a> Packs left full too long can also swell.<a class="cite" href="#src-2">[2]</a></p></div>
+        </div>
+      </div>
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Tiny packs and loose cells are harmless.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>A single cell can burn, and loose cells can short against keys or coins in a pocket.<a class="cite" href="#src-38">[38]</a> Treat whoop packs and your radio’s 18650s with the same habits.</p></div>
+        </div>
+      </div>
+
+      <h3 id="retire-now">When to retire a pack</h3>
+      <div class="checklist checklist--columns" data-component="checklist" id="check-retire">
+        <p class="checklist__title">Retire the pack immediately if any of these is true</p>
+        <ul>
+          <li><label><input type="checkbox"> It is swollen (puffed). Swelling cannot be fixed.</label></li>
+          <li><label><input type="checkbox"> It is dented, punctured, or has damaged wires after a crash.</label></li>
+          <li><label><input type="checkbox"> It comes off the drone hot, or is warm while charging at 1C.</label></li>
+          <li><label><input type="checkbox"> One cell is repeatedly very different from the others.</label></li>
+          <li><label><input type="checkbox"> It has been under water.</label></li>
+          <li><label><input type="checkbox"> It hisses, cracks or smells of chemicals.</label></li>
+        </ul>
+      </div>
+      <p>A puffed pack that still flies is finished: swelling means the cell is failing.<a class="cite" href="#src-28">[28]</a> Oscar Liang’s rule of thumb for any doubtful pack: “If you ever ask yourself this question, the answer is likely no.” He replaces packs after 200–300 cycles or 2–3 years.<a class="cite" href="#src-39">[39]</a></p>
+
+      <details class="deeper" id="pack-health">
+        <summary><span class="deeper__kind">Go deeper</span> Reading pack health</summary>
+        <div class="deeper__body">
+          <p>Many chargers show each cell’s internal resistance at the end of a charge. As a rough guide for 1500 mAh packs: under 10 mΩ is great, 10–15 is fine, 15–20 is a little old and over 20 is time to retire. Smaller packs read higher, and that is normal.<a class="cite" href="#src-39">[39]</a> The reading changes with temperature and charge, so write down each new pack’s number and compare it with that pack’s own baseline. A fixed threshold is a weak guide.<a class="cite" href="#src-39">[39]</a> Cells that differ a lot from each other inside one pack end up unbalanced, and the weak cell runs hot.<a class="cite" href="#src-39">[39]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>If a pack smokes or burns</span></p>
+        <p>Get everyone out, raise the alarm and call <strong>112</strong>, India’s national emergency number.<a class="cite" href="#src-40">[40]</a> Do not try to fight it: burning lithium cells give off toxic gas, including hydrogen fluoride.<a class="cite" href="#src-41">[41]</a> Only a tiny, contained fire with a clear exit behind you might be tackled: water is appropriate for lithium-ion, and sand allows a controlled burn.<a class="cite" href="#src-34">[34]</a> If a pack gets hot or starts hissing during charging, switch the charger off at the wall if that is safe; do not touch a hot pack with bare hands.<a class="cite" href="#src-34">[34]</a></p>
+      </div>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> How much toxic gas?</summary>
+        <div class="deeper__body">
+          <p>In lab tests, burning lithium-ion cells released 20–200 mg of hydrogen fluoride for every watt-hour of capacity, so a single 4S 1500 mAh pack (22 Wh) could release roughly 0.4–4.4 g (our extrapolation from cell tests, for scale only).<a class="cite" href="#src-41">[41]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Disposal in India</span></p>
+        <p>As of Nov 2026, India’s Battery Waste Management Rules 2022 cover all batteries. As the end user you must keep waste batteries out of household waste and hand them to a collection, refurbishment or recycling channel:<a class="cite" href="#src-42">[42]</a> the seller’s or brand’s take-back, a collection centre linked to an authorised recycler, or your municipality’s collection.<a class="cite" href="#src-35">[35]</a> We could not verify which cities accept damaged hobby LiPos, so call ahead. Tape the connectors and bag each pack separately.<a class="cite" href="#src-35">[35]</a> Never bin a pack: it can be crushed in collection and start a fire.<a class="cite" href="#src-43">[43]</a></p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Does a BIS mark make a charger safe?</summary>
+        <div class="deeper__body">
+          <p>Not on its own. A BIS registration is a maker’s self-declaration backed by a sample lab test, and marks can be faked.<a class="cite" href="#src-44">[44]</a> It also says nothing about a hobby charger or your battery. Still, a mark on an adapter or power bank is a useful sign: check its R-number in the BIS Care app (“Verify R-Number under CRS”).<a class="cite" href="#src-45">[45]</a></p>
+        </div>
+      </details>
+
+      <h2 id="building-safely">If you build: electricity safety</h2>
+      <p>You plan to build your own drone, so meet one more risk now. A <a class="term" data-term="short-circuit" href="../reference/glossary.html#term-short-circuit">short circuit</a> is a path with almost no resistance, so the current is huge. Carbon fibre conducts, exposed pads can touch the frame, and a reversed plug can kill an ESC.<a class="cite" href="#src-46">[46]</a> Two cheap habits prevent most damage: check for shorts with a <a class="term" data-term="multimeter" href="../reference/glossary.html#term-multimeter">multimeter</a> before the first power-up, and use a <a class="term" data-term="smoke-stopper" href="../reference/glossary.html#term-smoke-stopper">smoke stopper</a> (a current limiter) on the first connection. The common bulb type uses 12 V car bulbs and was tested on 3S only, so for your 4S build use an adjustable electronic one set to about 1 A. It limits the current but does not make a wrong build safe.<a class="cite" href="#src-47">[47]</a> Our <a href="../chapters/your-first-build.html#power-up">first build chapter</a> walks through the order of steps.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Multimeter traps and a step-by-step guide</summary>
+        <div class="deeper__body">
+          <p>Never measure battery current by touching the probes across the pack with the meter in current mode: that is a short and blows the meter’s fuse. And a beep on the continuity test can be false: charging capacitors cause a brief beep, and motor windings can beep between motor pads.<a class="cite" href="#src-46">[46]</a></p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/multimeter-fpv/" target="_blank" rel="noopener noreferrer">Tutorial: How to Use a Multimeter to Test Your FPV Drone</a></p>
+            <p class="link-card__meta">Oscar Liang · Updated 25 September 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Step-by-step continuity, voltage and polarity checks with photos.</dd></div>
+              <div><dt>Look for</dt><dd>The order of checks before the first power-up.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Meter links are affiliate links; read the safety order first and ignore the shopping.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-power">
+        <p class="quiz__kicker kicker">Quick check</p>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Which pack holds more energy: a 6S 1100 mAh LiPo or a 4S 1500 mAh LiPo?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-1"> The 6S 1100 mAh, about 24.4 Wh against 22.2 Wh</label><p class="quiz__why">Right. Wh = mAh ÷ 1,000 × cells × 3.7 V, and the extra two cells more than make up for the lower mAh.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-1"> The 4S 1500 mAh, because 1500 is bigger than 1100</label><p class="quiz__why">Tempting, but mAh ignores voltage. A 6S pack is 50% higher in voltage than a 4S pack, so the same mAh holds 50% more energy.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-1"> They hold exactly the same energy</label><p class="quiz__why">They are close, but not equal: 24.4 Wh versus 22.2 Wh. Always do the sum.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">A 5-inch drone is advertised at 14 minutes but you get 4. What is the most likely reason?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-2"> The claim is for gentle flying; hard freestyle draws several times the power</label><p class="quiz__why">Right. Flight time is usable Wh ÷ average watts, and aggressive flying multiplies the watts. One reviewer saw 3–4 minutes against a 14-minute claim.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-2"> The battery must be faulty</label><p class="quiz__why">Unlikely. Gaps like this are normal, and the same pattern shows up even on the DJI Avata 2 (claimed 23 minutes, about 16 real).</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-2"> The motors draw less current at high throttle</label><p class="quiz__why">The opposite: current rises steeply with throttle, which is why hovering lasts much longer than flipping.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your goggles show a brief dip to 3.3 V per cell when you punch the throttle early in a flight, then 3.8 V when you ease off. What does this mean?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-3"> Normal voltage sag; the pack recovers, so judge by voltage and “mAh used” together</label><p class="quiz__why">Right. Sag is current × resistance and goes away when the current drops. A recovering dip is not an empty pack.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-3"> The battery is empty and you must land now</label><p class="quiz__why">An empty pack would stay low after you ease off. The recovery to 3.8 V shows plenty is left.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-3"> One cell has failed, so retire the pack</label><p class="quiz__why">A failed cell shows on the charger as one cell far from the others, and it stays low. A dip that recovers as soon as you ease off is sag.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your whoop charger has one setting, 4.35 V per cell. Your packs are plain LiPo. What do you do?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-4"> Don’t use it on these packs; get a charger you can set to 4.20 V</label><p class="quiz__why">Right. A plain LiPo is full at 4.20 V per cell. The charger’s setting must match the pack.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-4"> Use it; the extra voltage just gives more punch</label><p class="quiz__why">It overcharges a LiPo, which is dangerous. Only packs rated LiHV may go to 4.35 V.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-4"> Use it, but unplug early</label><p class="quiz__why">You can’t judge the cut-off by eye, and you would be gambling with a fire. The setting must match the pack.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">One of your packs has puffed up slightly, but it still flies fine. What do you do?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-5"> Stop using it, isolate it, and hand it to a battery take-back or recycling channel</label><p class="quiz__why">Right. Swelling means the cell is failing and cannot be repaired. Indian rules also say not to put batteries in household waste.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-5"> Keep flying it but charge it at a lower current</label><p class="quiz__why">A puffed pack has higher resistance and heats more. A lower current does not make it safe.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-5"> Put it in the household bin once it is fully discharged</label><p class="quiz__why">Never bin a pack. It can be crushed in collection and start a fire, and the Battery Waste Management Rules require separate handover.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You swap the cinewhoop’s 850 mAh pack (about 7 minutes) for a 1500 mAh pack with 1.8 times the energy. Flight time becomes about…</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-6"> 12.6 minutes</label><p class="quiz__why">That is 7 × 1.8: it ignores the extra weight, which makes the drone need more power just to hover.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-6"> About 11 minutes</label><p class="quiz__why">Right. That is what a reviewer measured: a heavier drone needs more power, so the 1.8 times the energy bought only about 1.5 times the minutes.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-6"> Still 7 minutes</label><p class="quiz__why">More energy does help, just less than in proportion. The weight penalty is real but smaller than the energy gain.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-power">
+        <p class="flashcards__title kicker">Flashcards</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>Watt-hour</dt><dd>Energy: mAh ÷ 1,000 × cells × 3.7 V for LiPo (3.8 V for LiHV).</dd></div>
+          <div class="flashcard"><dt>Why do bigger drones use 6S?</dt><dd>The same watts need fewer amps at a higher voltage, so less heat in wires, plugs and the pack.</dd></div>
+          <div class="flashcard"><dt>Why doesn’t double the mAh give double the minutes?</dt><dd>Weight. The bigger pack is heavier, so the drone needs more power just to hover.</dd></div>
+          <div class="flashcard"><dt>Voltage sag</dt><dd>The dip in voltage under load: current × internal resistance. It recovers when you ease off.</dd></div>
+          <div class="flashcard"><dt>Land at</dt><dd>About 3.5 V per cell for LiPo and LiHV, under load (7.0 V on a 2S pack like the Aquila20’s).</dd></div>
+          <div class="flashcard"><dt>A 1S whoop reads 3.2 V under load. What now?</dt><dd>Normal sag for a tiny pack, but it means land now. After landing it should recover above 3.5–3.6 V.</dd></div>
+          <div class="flashcard"><dt>Why store at 3.8 V?</dt><dd>A pack stored full and hot ages fastest. 3.80–3.85 V per cell is the storage level.</dd></div>
+          <div class="flashcard"><dt>1C</dt><dd>Charge current in amps equal to capacity in amp-hours, about an hour.</dd></div>
+          <div class="flashcard"><dt>If a pack burns</dt><dd>Get out, call 112, do not fight it.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>Watts = volts × amps, and flight time = usable watt-hours ÷ average watts. Compare packs in Wh, not mAh.</li>
+          <li>FPV flights last minutes because fast flying uses hundreds of watts: about 3–7 minutes for a tiny whoop, 3–6 for a 5-inch (3–4 flown hard), 4–8 for a cinewhoop, 12–13 with a big Li-ion pack. Plan on two-thirds of any box figure.</li>
+          <li>A bigger pack adds weight, so each extra mAh buys less time.</li>
+          <li>Voltage sag is normal. Land at about 3.5 V per cell under load, and use “mAh used” alongside voltage.</li>
+          <li>Charge at 1C, with the balance lead in, on a non-flammable surface, only while you are awake and present. Store at 3.80–3.85 V per cell, retire swollen or damaged packs, and never bin them.</li>
+        </ul>
+      </section>
+
+      <div class="callout callout--unsure" role="note">
+        <p class="callout__title">If unsure <span>Your power defaults</span></p>
+        <p>For every pack you own: charge at 1C with the balance lead in, only while you are in the room. Land at about 3.5 V per cell, store at 3.80–3.85 V, retire any pack you doubt, and compare packs in watt-hours, not mAh. If you can keep only one habit, make it never leaving a charging pack alone.</p>
+      </div>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <p>Plan around energy, not labels, and follow the packs along your path.</p>
+        <ol class="steps">
+          <li><p class="steps__title">Now: simulator and radio</p><p>Your first lithium cells are the two 18650s in your RadioMaster Pocket. Set up your charging spot now: a tiled surface, a metal box and a smoke alarm, away from the LPG cylinder and your way out.</p></li>
+          <li><p class="steps__title">The whoop step: the Aquila20 kit</p><p><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span> Its two proprietary 2S LiHV 1100 mAh packs (BT3.0 plug) hold about 8.4 Wh and fly about 10 minutes each by the maker’s figure.<a class="cite" href="#src-7">[7]</a> Charge them only with the kit’s own 2S HV charger, one at a time; switch each pack off and take it out of the drone after flying.<a class="cite" href="#src-18">[18]</a> Spare packs (₹3,415 a pair) were out of stock on 27 Nov 2026, and makers such as BetaFPV and RadioMaster won’t post LiPos to India. Before the first power-up, set the video transmitter to 25 mW on B2–B7. Fly first in N mode, then S, then M. Outdoors waits for a UIN, and indoor flying is legally unsettled (see <a href="#flying-today">Flying lawfully today</a>).</p></li>
+          <li><p class="steps__title">Your build: a sub-250 g 3-inch on 4S</p><p>Match the S count to every part. Use a multimeter and a 1 A electronic smoke stopper before the first power-up. Get a 1–6S balance charger with LiHV and storage modes (about ₹3,399–5,499). Expect 5–7 minutes a pack flown gently, so buy several (see <a href="../chapters/what-it-costs.html">what it costs</a>).</p></li>
+        </ol>
+        <p>For the dream: on a scenic day each pack is a few minutes of footage, so plan every shot. Keep packs in an inner pocket on a cold Himalayan morning, and never in a hot car. The <a href="../chapters/scenic-india.html">scenic India atlas</a> suggests places, and the <a href="../reference/field-cards.html">field cards</a> carry the charging and landing checks. Next: <a href="../chapters/radio-video-goggles.html">how the radio and video links work</a>.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Oscar Liang, “<a href="https://oscarliang.com/geprc-vapor-d5-o4/" target="_blank" rel="noopener noreferrer">Review: GEPRC Vapor D5 O4</a>”, oscarliang.com, 2025 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-2">Oscar Liang, “<a href="https://oscarliang.com/lipo-battery-guide/" target="_blank" rel="noopener noreferrer">How to Use LiPo Batteries for FPV Drones: Beginner’s Guide and Recommendations</a>”, oscarliang.com, updated Nov 2026 (edit history: “Nov 2026 – Updated guide”). Accessed 27 Nov 2026.</li>
+          <li id="src-3">Oscar Liang, “<a href="https://oscarliang.com/6s-mini-quad-racing-drone" target="_blank" rel="noopener noreferrer">6S vs 4S LiPo for FPV Drones</a>”, oscarliang.com, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-4">Battery University, “<a href="https://batteryuniversity.com/article/bu-802a-how-does-rising-internal-resistance-affect-performance" target="_blank" rel="noopener noreferrer">BU-802a: How does Rising Internal Resistance affect Performance?</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-5">Oscar Liang, “<a href="https://oscarliang.com/esc" target="_blank" rel="noopener noreferrer">ESC guide for FPV drones</a>”, oscarliang.com, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-6">Oscar Liang, “<a href="https://oscarliang.com/whoop-toothpick-lipo-battery/" target="_blank" rel="noopener noreferrer">Best LiPo Batteries for Micro FPV Drones (1S, 2S, 3S, 4S | 300mAh to 1000mAh)</a>”, oscarliang.com, 24 Aug 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-7">BetaFPV, “<a href="https://betafpv.com/products/aquila20-fpv-kit" target="_blank" rel="noopener noreferrer">Aquila20 FPV Kit</a>” product page (2S HV 1100 mAh battery, BT3.0 charger, N/S/M modes, about 10 minutes, 122 g take-off weight), live page. Accessed 27 Nov 2026.</li>
+          <li id="src-8">DJI, “<a href="https://store.dji.com/product/dji-avata-2-intelligent-flight-battery" target="_blank" rel="noopener noreferrer">DJI Avata 2 Intelligent Flight Battery</a>”, DJI Store, page modified Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-9">Oscar Liang, “<a href="https://oscarliang.com/monitor-measure-battery-voltage-alarm-drone/" target="_blank" rel="noopener noreferrer">Decide When to Land FPV Drone by Monitoring Battery Voltage and mAh Consumption</a>”, oscarliang.com, 2017, updated May 2024. Accessed 27 Nov 2026.</li>
+          <li id="src-10">Oscar Liang, “<a href="https://oscarliang.com/geprc-cinelog30-v3/" target="_blank" rel="noopener noreferrer">Review: GEPRC Cinelog30 V3</a>”, oscarliang.com, 2025 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-11">Oscar Liang, “<a href="https://oscarliang.com/auline-6s-4000mah-45a" target="_blank" rel="noopener noreferrer">Review: Auline 6S 4000mAh 45A 21700 Li-ion</a>”, oscarliang.com, 30 Oct 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-12">Space.com, “<a href="https://space.com/dji-avata-2-drone-review" target="_blank" rel="noopener noreferrer">DJI Avata 2 drone review</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-13">Oscar Liang, “<a href="https://oscarliang.com/li-ion-battery-long-range" target="_blank" rel="noopener noreferrer">Li-ion Batteries for Long Range FPV</a>”, oscarliang.com, 2026 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-14">Oscar Liang, “<a href="https://oscarliang.com/improve-fpv-drone-flight-time-efficiency" target="_blank" rel="noopener noreferrer">How to Improve FPV Drone Efficiency</a>”, oscarliang.com, 2026 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-15">Oscar Liang, “<a href="https://oscarliang.com/flywoo-explorer-lr4-o4-pro" target="_blank" rel="noopener noreferrer">Review: Flywoo Explorer LR4 O4 Pro</a>”, oscarliang.com, 2025 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-16">Oscar Liang, “<a href="https://oscarliang.com/long-range-fpv-flying-mini-quad/" target="_blank" rel="noopener noreferrer">Long Range FPV Flying</a>”, oscarliang.com, 2026 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-17">Battery University, “<a href="https://batteryuniversity.com/article/bu-205-types-of-lithium-ion" target="_blank" rel="noopener noreferrer">BU-205: Types of Lithium-ion</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-18">Oscar Liang, “<a href="https://oscarliang.com/betafpv-aquila20/" target="_blank" rel="noopener noreferrer">Review: BetaFPV Aquila20 FPV Drone Kit</a>”, oscarliang.com, 23 Nov 2025 (LiHV packs at 4.35 V per cell with a power switch; USB charger, one pack at a time, 20–30 minutes from empty). Accessed 27 Nov 2026.</li>
+          <li id="src-19">Oscar Liang, “<a href="https://oscarliang.com/lihv-battery" target="_blank" rel="noopener noreferrer">LiHV Battery test</a>”, oscarliang.com, 2026 (page current). Accessed 15 Nov 2026.</li>
+          <li id="src-20">Gens Ace (Tattu), “<a href="https://gensace.de/blogs/news/tattu-unveils-revolutionary-semi-solid-state-battery-powering-the-future-of-commercial-drones" target="_blank" rel="noopener noreferrer">Tattu Unveils Revolutionary Semi-Solid State Battery</a>”, undated; a vendor’s own claims (a further 380 Wh/kg vendor claim appeared in January 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-21">Betaflight, “<a href="https://betaflight.com/docs/wiki/release/Betaflight-2026-6-Release-Notes" target="_blank" rel="noopener noreferrer">Betaflight 2026.6 Release Notes</a>”, 2026 (current release 2026.6.2, 16 Sep 2026), for battery-profile switching; and Unmanned Tech, “<a href="https://blog.unmanned.tech/betaflight-2026-6-rc-configurator/" target="_blank" rel="noopener noreferrer">Betaflight 2026.6 is coming, and it is not a small tidy-up</a>”, 2026, written at release-candidate stage, the source of the 2.9 V Li-ion example. Accessed 27 Nov 2026.</li>
+          <li id="src-22">Amass, “<a href="https://www.china-amass.net/uploads/57.XT60-F-SPEC-2025V0.pdf" target="_blank" rel="noopener noreferrer">XT60-F Product Specification (2025V0)</a>”, 2025 (1.0 mΩ, 35 A). Also Holybro, “<a href="https://docs.holybro.com/power-module-and-pdb/power-module/connector-and-wire-rating" target="_blank" rel="noopener noreferrer">Connector &amp; Wire Rating</a>”, about 2022 (30 A continuous, 60 A burst), and Oscar Liang, “<a href="https://oscarliang.com/wires-connectors/" target="_blank" rel="noopener noreferrer">Wires and connectors guide</a>”, undated (gives 60 A as the “official datasheet” figure, which conflicts with Amass’s sheet). Accessed 15 Nov 2026.</li>
+          <li id="src-23">C. McLaren, J. Null and J. Quinn, “<a href="https://www.noheatstroke.org/s/Null-Pediatrics.pdf" target="_blank" rel="noopener noreferrer">Heat Stress From Enclosed Vehicles: Moderate Ambient Temperatures Cause Significant Temperature Rise in Enclosed Vehicles</a>”, Pediatrics 116(1): e109–e112, July 2005 (the 51–67 °C within 15 minutes is from an earlier study it cites). Accessed 27 Nov 2026.</li>
+          <li id="src-24">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Neo_2/SG/20260112/DJI_Neo_2_Safety_Guidelines_v1.2.pdf" target="_blank" rel="noopener noreferrer">DJI Neo 2 Safety Guidelines v1.2</a>”, Jan 2026 (“DO NOT leave the batteries near heat sources such as inside a vehicle on hot days”). Accessed 27 Nov 2026.</li>
+          <li id="src-25">Battery University, “<a href="https://batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures" target="_blank" rel="noopener noreferrer">BU-502: Discharging at High and Low Temperatures</a>”, 27 Oct 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-26">Battery University, “<a href="https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures" target="_blank" rel="noopener noreferrer">BU-410: Charging at High and Low Temperatures</a>”, 1 Mar 2022 (lithium-ion: charge at 0–45 °C, best 10–30 °C). Accessed 27 Nov 2026.</li>
+          <li id="src-27">Battery University, “<a href="https://batteryuniversity.com/article/bu-702-how-to-store-batteries" target="_blank" rel="noopener noreferrer">BU-702: How to Store Batteries</a>”, 27 Oct 2021. Accessed 27 Nov 2026. (Estimates for lithium-cobalt cells, not tests of hobby LiPos.)</li>
+          <li id="src-28">London Fire Brigade, e-bike and e-scooter safety pages, including “<a href="https://www.london-fire.gov.uk/safety/e-bikes-and-e-scooters/how-to-charge-e-bikes-and-e-scooters-safely/" target="_blank" rel="noopener noreferrer">How to charge e-bikes and e-scooters safely</a>” (live pages, undated). Accessed 27 Nov 2026.</li>
+          <li id="src-29">Oscar Liang, “<a href="https://oscarliang.com/parallel-charging-multiple-lipo/" target="_blank" rel="noopener noreferrer">Mastering LiPo Parallel Charging: The Safety Guide for FPV Drone Pilots</a>”, oscarliang.com, 16 Apr 2023, modified Jun 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-30">ISDT, “<a href="https://www.isdt.co/down/pdf/608AC.pdf" target="_blank" rel="noopener noreferrer">608AC Smart Charger user manual</a>”, undated (file dated 17 Nov 2025). Accessed 27 Nov 2026.</li>
+          <li id="src-31">Battery University, “<a href="https://batteryuniversity.com/article/bu-409-charging-lithium-ion" target="_blank" rel="noopener noreferrer">BU-409: Charging Lithium-ion</a>”, 25 Oct 2021. Accessed 27 Nov 2026.</li>
+          <li id="src-32">Oscar Liang, “<a href="https://oscarliang.com/choose-lipo-battery-charger-power-supply/" target="_blank" rel="noopener noreferrer">Choosing the Best LiPo Battery Charger and Power Supply for FPV Drones</a>”, oscarliang.com, 3 Jul 2025 (edit history’s last entry: July 2025). Accessed 27 Nov 2026.</li>
+          <li id="src-33">Oscar Liang, “<a href="https://oscarliang.com/best-tiny-whoop/" target="_blank" rel="noopener noreferrer">Best Tiny Whoop</a>” (chargers section), oscarliang.com, 1 Aug 2025, modified 9 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-34">Battery University, “<a href="https://batteryuniversity.com/article/bu-304a-safety-concerns-with-li-ion" target="_blank" rel="noopener noreferrer">BU-304a: Safety Concerns with Li-ion</a>”, 22 Feb 2022. Accessed 15 Nov 2026.</li>
+          <li id="src-35">Central Pollution Control Board, “<a href="https://eprbattery.cpcb.gov.in/upload/adminDoc/Guidelines%20for%20Collectio,%20Handling,%20Storage%20and%20Transportation%20of%20Waste%20Batteries.pdf" target="_blank" rel="noopener noreferrer">Guidelines for Collection, Handling, Storage, and Transportation of Waste Batteries</a>”, July 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-36">Luminous Power Technologies, “<a href="https://www.luminousindia.com/blogs/difference-between-sine-wave-and-square-wave-inverters" target="_blank" rel="noopener noreferrer">Difference Between Sine Wave and Square Wave Inverters</a>”, 2 Sep 2026 (a manufacturer’s general guidance). Accessed 15 Nov 2026.</li>
+          <li id="src-37">CyberPower, “<a href="https://www.cyberpower.com/global/en/knowledge/buying-guide/ups" target="_blank" rel="noopener noreferrer">UPS buying guide</a>”, undated (a manufacturer’s general guidance). Accessed 15 Nov 2026.</li>
+          <li id="src-38">U.S. Fire Administration (FEMA), “<a href="https://www.usfa.fema.gov/downloads/pdf/publications/electronic_cigarettes.pdf" target="_blank" rel="noopener noreferrer">Electronic Cigarette Fires and Explosions in the United States 2009–2016</a>”, July 2017. Accessed 15 Nov 2026.</li>
+          <li id="src-39">Oscar Liang, “<a href="https://oscarliang.com/when-retire-lipo-battery" target="_blank" rel="noopener noreferrer">When to Retire/Dispose LiPo Battery?</a>”, oscarliang.com, 2020, revised 2023, modified Apr 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-40">Ministry of Home Affairs, “<a href="https://www.mha.gov.in/en/divisionofmha/disaster-management-division" target="_blank" rel="noopener noreferrer">Disaster Management Division</a>” (lists the Dial 112 Emergency Response Support System), live page. Accessed 15 Nov 2026.</li>
+          <li id="src-41">Larsson, Andersson, Blomqvist and Mellander, “<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5577247/" target="_blank" rel="noopener noreferrer">Toxic fluoride gas emissions from lithium-ion battery fires</a>”, Scientific Reports 7:10018, 30 Aug 2017 (the same text is at <a href="https://www.nature.com/articles/s41598-017-09784-z" target="_blank" rel="noopener noreferrer">nature.com</a> if the PMC page does not load). Accessed 27 Nov 2026.</li>
+          <li id="src-42">Ministry of Environment, Forest and Climate Change, “<a href="https://eprbattery.cpcb.gov.in/upload/adminDoc/Battery-WasteManagementRules-2022.pdf" target="_blank" rel="noopener noreferrer">Battery Waste Management Rules, 2022</a>” (S.O. 3984(E)), 24 Aug 2022, as amended to Feb 2025 (no later amendment found on 27 Nov 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-43">U.S. Environmental Protection Agency, “<a href="https://www.epa.gov/recycle/used-lithium-ion-batteries" target="_blank" rel="noopener noreferrer">Used Lithium-Ion Batteries</a>”, 20 Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-44">Bureau of Indian Standards, “<a href="https://www.crsbis.in/BIS/app_srv/tdc/gl/docs/BIS_Conformity_Assessment_Regulation_2018_Gazette_Notification.pdf" target="_blank" rel="noopener noreferrer">BIS (Conformity Assessment) Regulations, 2018</a>” (Scheme II), Gazette of India, 2018; product list: “<a href="https://www.bis.gov.in/product-certification/products-under-compulsory-certification/scheme-ii-registration-scheme/?lang=en" target="_blank" rel="noopener noreferrer">Scheme II (Registration Scheme)</a>”, updated 26 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-45">Bureau of Indian Standards, “<a href="https://www.bis.gov.in/bis-apps/?lang=en" target="_blank" rel="noopener noreferrer">BIS Care App</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-46">Oscar Liang, “<a href="https://oscarliang.com/multimeter-fpv/" target="_blank" rel="noopener noreferrer">Tutorial: How to Use a Multimeter to Test Your FPV Drone</a>”, oscarliang.com, 25 Sep 2026; and “<a href="https://oscarliang.com/check-esc-motor-pads-short/" target="_blank" rel="noopener noreferrer">How to Check If ESC Motor Pads are Short-Circuited</a>”, 9 Jun 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-47">Oscar Liang, “<a href="https://oscarliang.com/smoke-stopper/" target="_blank" rel="noopener noreferrer">Build a Smoke Stopper for Mini Quad and Drones</a>”, oscarliang.com, 15 May 2018 (the bulb design: 12 V car bulbs, tested on 3S). Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="power-and-batteries/power-and-batteries.model.js"></script>
+<script src="power-and-batteries/power-and-batteries.js"></script>
+</body>
+</html>

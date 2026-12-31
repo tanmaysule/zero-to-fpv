@@ -1,0 +1,21 @@
+/* Chapter-only styles for the explorer in indian-drone-law.html. Tokens only. Needed because widgets.js has
+   no weight-versus-threshold meter or multi-line verdict list. */
+#law-widget .law-meter { margin: 0 0 var(--space-3, 1rem); }
+#law-widget .law-meter__track { position: relative; display: flex; height: 22px; border: 1px solid var(--c-border-strong); border-radius: 6px; background: var(--c-surface-2); overflow: hidden; }
+#law-widget .law-meter__seg { display: block; height: 100%; transition: width .15s; }
+#law-widget .law-meter__seg--a { background: var(--c-accent); }
+#law-widget .law-meter__seg--b { background: var(--c-journey); }
+#law-widget .law-meter__seg--c { background: var(--c-text-2); }
+#law-widget .law-meter__line { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--c-bad); }
+#law-widget .law-meter__scale { position: relative; display: block; height: 1.4em; margin: .25rem 0 0; font-size: .8rem; color: var(--c-text-2); }
+#law-widget .law-meter__scale span { position: absolute; top: 0; white-space: nowrap; }
+#law-widget .law-meter__scale span:first-child { left: 0; }
+#law-widget .law-meter__nano { transform: translateX(-4px); }
+#law-widget .law-verdicts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+#law-widget .law-verdicts__row { display: grid; gap: .15rem; padding: .5rem .75rem; border: 1px solid var(--c-border); border-left-width: 5px; border-radius: 6px; background: var(--c-surface); }
+#law-widget .law-verdicts__row--good { border-left-color: var(--c-good); }
+#law-widget .law-verdicts__row--warn { border-left-color: var(--c-journey); }
+#law-widget .law-verdicts__row--bad { border-left-color: var(--c-bad); }
+#law-widget .law-verdicts__label { font-weight: 600; }
+#law-widget .law-verdicts__tag { margin-left: .4rem; padding: 0 .45rem; border: 1px solid var(--c-border-strong); border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+#law-widget .law-verdicts__text { font-size: .92rem; color: var(--c-text-2); }

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Zero to FPV">
+  <!-- App icon: the guide's quad mark on the accent colour (the accent and journey design tokens).
+       Full-bleed, with the mark inside the central safe zone, so it also works as a "maskable" Android icon.
+       PNG copies (icon-192.png, icon-512.png) are rendered from this file by tools/make-icons.js. -->
+  <rect width="512" height="512" fill="#0E6B6B"/>
+  <path d="M40 392 C 130 350, 200 410, 290 368 S 430 300, 472 330" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="6"/>
+  <path d="M40 432 C 140 392, 220 446, 310 408 S 440 352, 472 372" fill="none" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="6"/>
+  <g transform="translate(256 244) scale(12) translate(-12 -12)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round">
+    <circle cx="5.5" cy="5.5" r="3.5"/>
+    <circle cx="18.5" cy="5.5" r="3.5"/>
+    <circle cx="5.5" cy="18.5" r="3.5"/>
+    <circle cx="18.5" cy="18.5" r="3.5"/>
+    <path d="M8 8l8 8M16 8l-8 8"/>
+  </g>
+  <circle cx="256" cy="244" r="20" fill="#F39A3C"/>
+</svg>

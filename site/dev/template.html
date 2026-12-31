@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- COPY THIS FILE to site/chapters/<chapter-id>.html. Then replace every CAPITALISED placeholder,
+     set data-chapter on <body>, and point the chapter glossary <script> at your own file.
+     Handbook: process/standards/site-v1-handbook.md · Gallery of every component: site/dev/components.html -->
+<title>Power: electricity, batteries and flight time · Zero to FPV</title>
+<meta name="description" content="Volts, amps and watt-hours in plain English — why FPV flights last minutes, and how to live safely with LiPos.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/power-and-batteries.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="power-and-batteries">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <!-- 1. CHAPTER HEADER: part label, title, summary, reading time, as-of, what you'll learn -->
+      <header class="chapter-head">
+        <p class="kicker"><span>Part B · How an FPV drone works</span><span aria-hidden="true">·</span><span>Chapter 4</span></p>
+        <h1>Power: electricity, batteries and flight time</h1>
+        <p class="lede">Volts, amps and watt-hours in plain English — why FPV flights last minutes, and how to live safely with LiPos.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 14 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>OUTCOME ONE, phrased as something the reader can do or decide.</li>
+            <li>OUTCOME TWO.</li>
+            <li>OUTCOME THREE.</li>
+          </ul>
+          <p class="learn__answers">Answers your questions: “How long (and how far) can each type fly?” and “What basics do I need to read up on?”</p>
+        </div>
+      </header>
+
+      <!-- 2. DRAFT NOTE (keep for v1) -->
+      <p class="status-note"><span class="badge badge--draft">v1 draft</span><span>Written in November 2026 from research still being fact-checked. Every fact links to its source; tell us if something looks wrong.</span></p>
+
+      <!-- 3. HOOK: one or two short paragraphs that start from the reader's world -->
+      <p>HOOK PARAGRAPH. Start from something the reader has seen or wants. Introduce jargon only with a glossary link, like <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a>, and back every non-trivial fact with a citation.<a class="cite" href="#src-1">[1]</a></p>
+
+      <!-- 4. SECTIONS: h2 per big idea (each with a short, unique id), h3 for sub-points. The TOC is built from these. -->
+      <h2 id="big-idea">FIRST BIG IDEA</h2>
+      <p>Intuition first, then a picture, then numbers, then (only if useful) the formula.</p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Tip</p>
+        <p>One practical, specific tip.</p>
+      </div>
+
+      <figure class="figure" id="fig-example">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 150" role="img" aria-labelledby="fig-example-t fig-example-d">
+            <title id="fig-example-t">FIGURE TITLE</title>
+            <desc id="fig-example-d">What the figure shows, in one or two sentences, for screen-reader users.</desc>
+            <defs><marker id="fig-example-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-power"/></marker></defs>
+            <rect x="10" y="30" width="110" height="90" rx="10" class="f-soft s-muted" stroke-width="2"/>
+            <text x="65" y="80" text-anchor="middle">Battery</text>
+            <path d="M128 75 H 262" class="s-power w-3" marker-end="url(#fig-example-arrow)"/>
+            <text x="195" y="62" text-anchor="middle" class="t-muted t-small">energy flows</text>
+            <circle cx="325" cy="75" r="55" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="325" y="80" text-anchor="middle">Motors</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> CAPTION: what to notice, in one sentence.</figcaption>
+      </figure>
+
+      <h3 id="sub-point">A SUB-POINT</h3>
+      <p>Text.</p>
+
+      <h2 id="go-and-look">SECOND BIG IDEA</h2>
+      <p>Where excellent material already exists, send the reader to it.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go watch this <span class="badge">Video · 12 min</span></p>
+        <p class="link-card__title"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">EXACT TITLE OF THE VIDEO OR ARTICLE</a></p>
+        <p class="link-card__meta">CREATOR · Published MONTH YEAR</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>One line: why this is the best thing to read or watch on this topic.</dd></div>
+          <div><dt>Look for</dt><dd>What to pay attention to.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>What is outdated or not true in India (or remove this row).</dd></div>
+        </dl>
+      </article>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> OPTIONAL DETAIL TITLE</summary>
+        <div class="deeper__body"><p>Optional depth for curious readers. The chapter must make sense without it.</p></div>
+      </details>
+
+      <!-- 5. CHECK YOURSELF -->
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-power">
+        <p class="quiz__kicker kicker">Quick check</p>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">QUESTION?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-power-1"> RIGHT ANSWER</label><p class="quiz__why">Why it is right.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-1"> TEMPTING WRONG ANSWER</label><p class="quiz__why">Why it is tempting, and why it is wrong.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-power-1"> ANOTHER WRONG ANSWER</label><p class="quiz__why">Why it is wrong.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <!-- 6. ENDING: takeaways, then what it means for the reader, then sources -->
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>TAKEAWAY ONE.</li>
+          <li>TAKEAWAY TWO.</li>
+          <li>TAKEAWAY THREE.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <p>The decision or next step this chapter leads to, for a beginner in India.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">AUTHOR OR ORGANISATION, “<a href="https://example.org/" target="_blank" rel="noopener noreferrer">TITLE</a>”, PUBLISHER, DATE PUBLISHED. Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+</body>
+</html>

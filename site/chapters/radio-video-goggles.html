@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio, video and goggles · Zero to FPV</title>
+<meta name="description" content="How you control the drone and see from it: radio links, analog vs digital video, and goggles that fit you.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/radio-video-goggles.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="radio-video-goggles">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part B · How an FPV drone works</span><span aria-hidden="true">·</span><span>Chapter 5</span></p>
+        <h1>Radio, video and goggles</h1>
+        <p class="lede">How you control the drone and see from it: radio links, analog vs digital video, and goggles that fit you.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 25 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Read radio strength in decibels, and see why terrain, antennas and frequency beat raw transmitter power.</li>
+            <li>Choose a radio that will last, and use two numbers (RSSI and LQ) to know when to turn back.</li>
+            <li>Tell analog, digital and HDZero video apart, and why the goggles you buy decide your whole system.</li>
+            <li>Know India’s lawful radio settings: 2.4 GHz control, and video at 25 mW on safe channels.</li>
+            <li>Check that goggles will fit your eyes and body, and plan a gentle 2 to 4 week start.</li>
+          </ul>
+          <p class="learn__answers">Answers your questions: “What does each option cost? How long would it take to learn, and to build one?” and “What basics do I need to read up on and understand?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture a viewpoint above a green valley in the Western Ghats, early morning, mist still in the folds. You pull the goggles down. Suddenly you are not standing on the rock any more: you are gliding over the tree tops, and the ridge you were looking at is rushing past below you.</p>
+      <p>Two invisible radio links make that work: one carries your sticks up to the drone, the other carries the picture back to your eyes. This chapter explains both, the goggles you wear and what can go wrong. It needs no physics degree, only a few simple ideas and one very useful habit: <strong>know when to turn back</strong>.</p>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">Short answers <span><span class="badge badge--asof"><time datetime="2026-11">As of 27 Nov 2026</time></span></span></p>
+        <p><strong>What does it cost?</strong> A radio you keep for years (RadioMaster Pocket ELRS, ₹7,504 to ₹10,559) plus goggles. On this guide’s path the first pair (VR04, analog) comes in the whoop kit (BetaFPV Aquila20 FPV Kit, ₹38,849). Alone, analog box goggles cost about ₹11,000; digital about ₹33,000 to ₹48,000 (DJI) or ₹33,969 (Walksnail Goggles L).<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-3">[3]</a> <a href="#q-cost">Full costs</a>.</p>
+        <p><strong>How long?</strong> About 2 to 4 weeks of short sessions to get used to goggles, after about 5 to 20 simulator hours (see <a href="learning-to-fly.html">Learning to fly</a>). Fitting the video transmitter is part of <a href="your-first-build.html">your first build</a>.</p>
+        <p><strong>What basics?</strong> Five: decibels, terrain, RSSI and LQ, latency, and your own eyes. <a href="#q-basics">Why these five</a>.</p>
+        <p><strong>Can I fly today?</strong> As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.<a class="cite" href="#src-4">[4]</a> <a href="#flying-today">What you can do now</a>.</p>
+      </div>
+
+      <h2 id="two-links">Two radio links, two directions</h2>
+      <p>An FPV drone is always on two separate radio links at once. They use different frequencies, different hardware and, importantly, they fail in different ways.</p>
+      <ul>
+        <li><strong>Control link (up).</strong> Your hand-held <a class="term" data-term="radio-transmitter" href="../reference/glossary.html#term-radio-transmitter">radio</a> sends stick positions to a small <a class="term" data-term="receiver" href="../reference/glossary.html#term-receiver">receiver</a> on the drone, many times per second. In November 2026 the default system is <a class="term" data-term="elrs" href="../reference/glossary.html#term-elrs">ExpressLRS</a> (ELRS), an open-source system that many brands build hardware for.<a class="cite" href="#src-5">[5]</a></li>
+        <li><strong>Video link (down).</strong> A <a class="term" data-term="vtx" href="../reference/glossary.html#term-vtx">video transmitter</a> (VTX) on the drone sends the camera picture to a receiver inside your <a class="term" data-term="goggles" href="../reference/glossary.html#term-goggles">goggles</a>.<a class="cite" href="#src-6">[6]</a></li>
+      </ul>
+
+      <figure class="figure" id="fig-links">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 190" role="img" aria-labelledby="fig-links-t fig-links-d">
+            <title id="fig-links-t">The two radio links of an FPV drone</title>
+            <desc id="fig-links-d">Your radio sends stick commands up to the drone on the control link, ELRS on 2.4 gigahertz. The drone sends camera video down to your goggles on the video link, at 5.8 gigahertz and 25 milliwatts in India.</desc>
+            <defs>
+              <marker id="fig-links-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-signal"/></marker>
+            </defs>
+            <rect x="8" y="14" width="120" height="52" rx="10" class="f-soft s-muted" stroke-width="2"/>
+            <text x="68" y="38" text-anchor="middle" class="t-bold">Your radio</text>
+            <text x="68" y="56" text-anchor="middle" class="t-muted t-small">sticks and switches</text>
+            <rect x="8" y="124" width="120" height="52" rx="10" class="f-soft s-muted" stroke-width="2"/>
+            <text x="68" y="148" text-anchor="middle" class="t-bold">Your goggles</text>
+            <text x="68" y="166" text-anchor="middle" class="t-muted t-small">screen + video receiver</text>
+            <rect x="272" y="40" width="120" height="110" rx="12" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="332" y="82" text-anchor="middle" class="t-bold">Drone</text>
+            <text x="332" y="102" text-anchor="middle" class="t-muted t-small">control receiver</text>
+            <text x="332" y="120" text-anchor="middle" class="t-muted t-small">camera + VTX</text>
+            <path d="M134 40 L 266 62" class="s-signal w-3" marker-end="url(#fig-links-arrow)"/>
+            <text x="200" y="36" text-anchor="middle" class="t-small t-bold">Control link</text>
+            <text x="200" y="22" text-anchor="middle" class="t-muted t-small">ELRS, 2.4 GHz</text>
+            <path d="M266 130 L 134 152" class="s-signal w-3 dashed" marker-end="url(#fig-links-arrow)"/>
+            <text x="200" y="176" text-anchor="middle" class="t-small t-bold">Video link</text>
+            <text x="196" y="120" text-anchor="middle" class="t-muted t-small">5.8 GHz, 25 mW in India</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Two links, two directions. If the control link dies the drone triggers its failsafe; if the video link dies you are flying blind. In India 2.4 GHz is the only lawful control band, and video stays at 25 mW (see <a href="#goggles-decide">the legal box below</a>).</figcaption>
+      </figure>
+
+      <h2 id="radio-sense">Radio sense: decibels, power and distance</h2>
+      <p>Radio behaves like a light you cannot see. It travels in straight lines, it spreads out as it goes, and solid things stop it. Two ideas explain most of what a pilot needs.</p>
+
+      <h3 id="decibels">Decibels: the only arithmetic you need</h3>
+      <p>Radio people count strength in <a class="term" data-term="decibel" href="../reference/glossary.html#term-decibel">decibels</a> (dB). The scale is built so that adding is easy: <strong>+3 dB doubles the power, +10 dB is ten times the power</strong>. Absolute power is quoted in <a class="term" data-term="dbm" href="../reference/glossary.html#term-dbm">dBm</a>, which compares against 1 milliwatt: 0 dBm is 1 mW, 20 dBm is 100 mW, 30 dBm is 1 W.<a class="cite" href="#src-7">[7]</a></p>
+      <p>The surprise is what this does to distance. Signals spread out like ripples, so <strong>every +6 dB doubles your free-space range</strong>. Doubling transmitter power (+3 dB) gives only about 1.41 times the range; you need four times the power for twice the range.<a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-8">[8]</a></p>
+
+      <div class="table-wrap"><table class="table">
+        <caption>What more power buys, in an open field (same everything else)</caption>
+        <thead><tr><th scope="col">Transmitter power</th><th scope="col" class="num">dBm</th><th scope="col" class="num">Range vs 25 mW</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">25 mW</th><td class="num">14</td><td class="num">1.0×</td></tr>
+          <tr><th scope="row">100 mW</th><td class="num">20</td><td class="num">2.0×</td></tr>
+          <tr><th scope="row">400 mW</th><td class="num">26</td><td class="num">4.0×</td></tr>
+          <tr><th scope="row">1,600 mW</th><td class="num">32</td><td class="num">8.0×</td></tr>
+        </tbody>
+      </table></div>
+      <p>Sixty-four times the power for eight times the range, and more heat, more battery drain and more interference for everyone else. Antennas, placement and a clear path are worth far more than extra watts.<a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-9">[9]</a> That is good news in India, where <strong>25 mW is the video limit</strong>: with a good antenna setup it can still exceed a kilometre in clear air.<a class="cite" href="#src-10">[10]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“More transmitter power gives proportionally more range.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Doubling power adds 3 dB and about 1.41 times the range. For ELRS, 100 to 250 mW is enough for most pilots.<a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-11">[11]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="frequency">Frequency: why video dies first</h3>
+      <p>Think of a torch beam. A high frequency such as 5.8 GHz is a narrow, easily blocked beam. A lower one such as 2.4 GHz, or 868/915 MHz (physics only: not lawful for control in India), is a wider, softer light that leaks around obstacles a little better. Over the same open-air distance, 5.8 GHz loses 7.7 dB more than 2.4 GHz, which is about 2.4 times less range on paper, before any obstacle.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-12">[12]</a> The <a href="#nerd-formulas">nerd box</a> has the numbers.</p>
+      <p>That is why your control link (2.4 GHz) usually outlasts your video (5.8 GHz). It is also why the ELRS project tells new users to choose 2.4 GHz: even a small receiver can reach about 5 km in line of sight at 250 Hz and 100 mW, far more than a beginner needs.<a class="cite" href="#src-5">[5]</a></p>
+
+      <h3 id="terrain">Terrain: “I can see it” is not enough</h3>
+      <p>Radio does not travel along a thin pencil line. It uses a fat, rugby-ball-shaped region around that line, called the <a class="term" data-term="fresnel-zone" href="../reference/glossary.html#term-fresnel-zone">first Fresnel zone</a>. As a rule of thumb you want at least 60% of it clear of ridges, trees and ground. At 1 km on 5.8 GHz that rugby ball is about 3.6 m in radius at its middle, so a ridge edge just a few metres below your line of sight is already in the way.<a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-14">[14]</a></p>
+
+      <figure class="figure" id="fig-ridge">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 180" role="img" aria-labelledby="fig-ridge-t fig-ridge-d">
+            <title id="fig-ridge-t">A ridge poking into the radio path</title>
+            <desc id="fig-ridge-d">A pilot on the left and a drone on the right with a dashed rugby-ball shape between them. A ridge rises from the ground and its tip pokes into the lower part of the shape, even though the straight line of sight is clear.</desc>
+            <path d="M0 160 L 400 160 L 400 180 L 0 180 z" class="f-soft"/>
+            <path d="M120 160 L 205 100 L 290 160 z" class="f-soft s-ground" stroke-width="2"/>
+            <ellipse cx="200" cy="82" rx="168" ry="34" class="f-none s-signal dashed w-2"/>
+            <path d="M32 82 L 368 82" class="s-muted w-1"/>
+            <circle cx="32" cy="82" r="7" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="368" cy="82" r="7" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="32" y="112" text-anchor="middle" class="t-small">You</text>
+            <text x="368" y="112" text-anchor="middle" class="t-small">Drone</text>
+            <text x="200" y="22" text-anchor="middle" class="t-small t-muted">Fresnel zone (the “rugby ball”)</text>
+            <text x="392" y="150" text-anchor="end" class="t-small t-bold">ridge tip pokes in</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> You can see the drone along the straight line, yet the ridge tip still steals signal. Vertical scale exaggerated for clarity.</figcaption>
+      </figure>
+
+      <p>The numbers are harsh. A ridge that just touches your line of sight costs about 6 dB. Ten metres deep into the shadow of that same 1 km link, on 5.8 GHz, it can cost 24 dB or more (our calculation from the standard knife-edge model).<a class="cite" href="#src-14">[14]</a><a class="cite" href="#src-13">[13]</a> And receivers do not fade politely.</p>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Note <span>The cliff</span></p>
+        <p>A receiver decodes perfectly until the signal drops just below its limit, then fails fast. ELRS’s own documents say it “could happen extremely fast”.<a class="cite" href="#src-15">[15]</a> So the margin you keep must be a margin against <em>terrain</em>, not just against distance.</p>
+      </div>
+
+      <h3 id="small-losses">Small things that cost real decibels</h3>
+      <p>Your body between you and the antenna, a ridge edge and mismatched antennas each cost 3 to 20 dB. <a class="term" data-term="polarisation" href="../reference/glossary.html#term-polarisation">Polarisation</a> is how the wave twists: match it, which in practice means buying the same hand (RHCP with RHCP) for both ends of a video link.<a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-17">[17]</a><a class="cite" href="#src-7">[7]</a></p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Tip <span>Antennas on the drone</span></p>
+        <ul>
+          <li>A dipole (the common stick antenna) is weakest along its tip, so aim its <em>side</em> at the drone, never its tip.<a class="cite" href="#src-9">[9]</a></li>
+          <li>Keep the active part of an antenna in free air, away from carbon fibre, the battery and big metal. Carbon blocks and detunes it.<a class="cite" href="#src-9">[9]</a></li>
+          <li>After every crash check antennas, wires and connectors. Small U.FL plugs (push-on) are fragile; sturdy SMA and RP-SMA plugs (screw-on) look alike but do not fit each other, so check which you need.<a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-9">[9]</a></li>
+        </ul>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> What each small mistake costs, with photos of good antenna mounting</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Typical losses (approximate; combine them and they add up)</caption>
+            <thead><tr><th scope="col">What goes wrong</th><th scope="col" class="num">Loss</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Your body between you and the antenna (2.4 GHz)</th><td class="num">10 to 20 dB</td></tr>
+              <tr><th scope="row">Ridge edge just touching the line of sight</th><td class="num">about 6 dB</td></tr>
+              <tr><th scope="row">Linear antenna meeting a circular one</th><td class="num">about 3 dB</td></tr>
+              <tr><th scope="row">Opposite-hand circular antennas (right-hand vs left-hand)</th><td class="num">about 20 dB</td></tr>
+              <tr><th scope="row">Two linear antennas turned 90 degrees apart</th><td class="num">about 20 dB</td></tr>
+            </tbody>
+          </table></div>
+          <p>The body figure comes from sensor-network and scooter studies, not FPV, so treat it as a rough guide.<a class="cite" href="#src-16">[16]</a> The polarisation numbers come from antenna references and a long-standing FPV rule of thumb.<a class="cite" href="#src-17">[17]</a><a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-7">[7]</a></p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/antenna-positioning/" target="_blank" rel="noopener noreferrer">Best Antenna Position &amp; Alignment for FPV Drone Transmitter and Receiver</a></p>
+        <p class="link-card__meta">Oscar Liang · 13 Oct 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Photos of good and bad antenna mounting on real drones, which words alone cannot show.</dd></div>
+          <div><dt>Look for</dt><dd>Where the antenna tips point, and how far they sit from carbon and the battery.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Contains affiliate links.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“If I can see the quad, the signal is fine.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Ridges inside the Fresnel zone, the ground and your own body can each cost 6 to 25 dB while the drone is still plainly visible.<a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-16">[16]</a></p></div>
+        </div>
+      </div>
+
+      <h2 id="try-it">Try it: range, power and terrain</h2>
+      <p>A worked example first, using the widget’s own model (2.4 GHz control at 100 mW, 4 dB of antenna gain). The drone is 1 km out over the valley. In open air the control link reads −76 dBm, 32 dB above its limit: green. Behind a ridge poking 10 m above your line of sight it falls to −97 dBm, only 11 dB of margin: amber, head back. Your 25 mW analog video (illustrative limit) was already at its edge in open air; behind the ridge it is gone. That is “video dies first”.</p>
+      <p>Now try it yourself: pick a link, move the drone away and raise a ridge into the path. The ELRS limits are real; the analog video limit is a teaching value. Only 2.4 GHz control and 25 mW video are lawful in India; the other settings show the physics.</p>
+
+      <figure class="widget" id="range-widget" aria-labelledby="range-widget-title">
+        <div class="widget__head"><p class="kicker">Interactive</p><p class="widget__title" id="range-widget-title">Range, power and terrain</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: signal falls 6 dB every time distance doubles; a ridge poking into the path can cost 6 to 25 dB within a few metres; and you should start back when the margin above the receiver’s limit drops to 15 dB and turn back at once at 10 dB.</p>
+        <figcaption>Try: (1) raise the ridge from −20 m to +10 m at 1,000 m; (2) switch to the video link; (3) under “More settings”, double the power from 100 to 250 mW and see how little the chart moves. The ridge always sits halfway between you and the drone, so it moves with the drone.</figcaption>
+      </figure>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>A model, not a promise</span></p>
+        <p>This is an open-field model with one smooth ridge. Real hillsides, trees, buildings and Wi-Fi are messier. Never plan a flight to the “range” it prints. Indian rules require line of sight for drones over 250 g that rely on the “model” exemption; goggles alone fail that condition (probable) and goggles plus a spotter is unsettled. A nano (250 g or less) has no line-of-sight condition, so goggle flying is not prohibited, but a <a class="term" data-term="spotter" href="../reference/glossary.html#term-spotter">spotter</a> is still the default. Behind a ridge is out of sight on any reading. Details: <a href="indian-drone-law.html#goggles">Indian drone law: goggles and line of sight</a>.</p>
+      </div>
+
+      <details class="deeper deeper--nerd" id="nerd-formulas">
+        <summary><span class="deeper__kind">Nerd box</span> The formulas behind the widget</summary>
+        <div class="deeper__body">
+          <p><strong>Power to dBm:</strong> dBm = 10 × log10(mW). <strong>Free-space path loss:</strong> FSPL (dB) = 32.44 + 20 log10(f in MHz) + 20 log10(d in km). Doubling the distance or the frequency adds 6 dB.<a class="cite" href="#src-8">[8]</a></p>
+          <div class="table-wrap"><table class="table">
+            <caption>Open-air signal loss (dB)</caption>
+            <thead><tr><th scope="col">Distance</th><th scope="col" class="num">868 MHz</th><th scope="col" class="num">2.4 GHz</th><th scope="col" class="num">5.8 GHz</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">500 m</th><td class="num">85</td><td class="num">94</td><td class="num">102</td></tr>
+              <tr><th scope="row">1 km</th><td class="num">91</td><td class="num">100</td><td class="num">108</td></tr>
+              <tr><th scope="row">5 km</th><td class="num">105</td><td class="num">114</td><td class="num">122</td></tr>
+            </tbody>
+          </table></div>
+          <p><strong>Budget:</strong> received = transmit dBm + antenna gains − path loss − other losses. <strong>Margin</strong> = received − the receiver’s limit.</p>
+          <p><strong>Fresnel radius</strong> at the ridge: r1 = √(λ·d1·d2 ÷ (d1+d2)), with wavelength λ = 300 ÷ f(MHz) metres. <strong>Ridge loss</strong> uses the single knife-edge approximation: v = h·√(2(d1+d2) ÷ (λ·d1·d2)), loss ≈ 6.9 + 20 log10(√((v−0.1)²+1) + v − 0.1) dB for v above −0.78, and 0 below that.<a class="cite" href="#src-14">[14]</a><a class="cite" href="#src-13">[13]</a> Here h is the height of the ridge above the straight line, and the widget puts the ridge at the midpoint (d1 = d2).</p>
+          <p>Worked example: 100 mW at 2.4 GHz is 20 dBm. With 4 dB of antenna gain and 100 dB of path loss at 1 km, you receive 20 + 4 − 100 = −76 dBm, which is 32 dB above the −108 dBm limit of ELRS at 250 Hz. A ridge 10 m above the line at the midpoint gives v ≈ 2.5 and about 21 dB of extra loss: −97 dBm.</p>
+          <p><strong>e.i.r.p.</strong> (the power India’s video limit counts) is transmitter power plus the drone antenna’s gain, so a 25 mW VTX on a high-gain antenna is over the limit.</p>
+        </div>
+      </details>
+
+      <h2 id="turn-back">When to turn back: RSSI and LQ</h2>
+      <p>Your radio shows two numbers, and ELRS explains them with a conversation. <a class="term" data-term="rssi" href="../reference/glossary.html#term-rssi">RSSI</a> is how <em>loud</em> your friend’s voice is, in dBm (more negative is weaker). <a class="term" data-term="link-quality" href="../reference/glossary.html#term-link-quality">LQ</a> is the percentage of words you actually understood.<a class="cite" href="#src-15">[15]</a></p>
+      <p>RSSI falls steadily with distance, like a fuel gauge. LQ sits near 100% and then collapses, like a warning light that comes on very late. So watch RSSI first. Every receiver has a <a class="term" data-term="sensitivity-limit" href="../reference/glossary.html#term-sensitivity-limit">sensitivity limit</a>, and slower <a class="term" data-term="packet-rate" href="../reference/glossary.html#term-packet-rate">packet rates</a> can hear fainter signals.<a class="cite" href="#src-15">[15]</a> At <strong>250 Hz, the default for scenic flying</strong>, the limit is −108 dBm: <strong>start back at −93 dBm</strong> (15 dB above the limit) and <strong>turn now at −98 dBm</strong> (10 dB above).<a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-11">[11]</a></p>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>The turn-back rule</span></p>
+        <ul>
+          <li><strong>Green:</strong> more than 15 dB above the limit and LQ 90 to 100%. Fly.</li>
+          <li><strong>Amber:</strong> 10 to 15 dB above the limit, or LQ sustained below 90%. Stop going further; turn towards home, climb or regain a clear line of sight.</li>
+          <li><strong>Red:</strong> less than 10 dB above the limit, or LQ below 70%. Turn back immediately and climb. Below 50% LQ a failsafe may be seconds away (our own advice).</li>
+        </ul>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Other packet rates, and where experts differ</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>ELRS 2.4 GHz turn-back points (RSSI, dBm)</caption>
+            <thead><tr><th scope="col">Rate (limit)</th><th scope="col" class="num">Start back</th><th scope="col" class="num">Turn now</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">500 Hz (−105)</th><td class="num">−90</td><td class="num">−95</td></tr>
+              <tr><th scope="row">250 Hz (−108)</th><td class="num">−93</td><td class="num">−98</td></tr>
+              <tr><th scope="row">150 Hz (−112)</th><td class="num">−97</td><td class="num">−102</td></tr>
+              <tr><th scope="row">50 Hz (−115)</th><td class="num">−100</td><td class="num">−105</td></tr>
+            </tbody>
+          </table></div>
+          <p>“Start back” is the limit plus 15 dB; “turn now” is the limit plus 10 dB. Typical uses: 500 Hz for freestyle and whoops, 250 Hz for scenic flying, 150 Hz behind trees and terrain, 50 Hz for maximum range (about 10 dB more than 500 Hz, roughly three times the range).<a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-11">[11]</a></p>
+          <p>The experts agree on the shape of the rule and differ slightly on numbers: ELRS suggests an alarm 5 to 10 dB above the limit and 60% LQ; Oscar Liang uses 10 dB and 70%.<a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-11">[11]</a> The extra 5 dB “start back” buffer is our own synthesis for beginners, so treat it as a sensible default rather than gospel.</p>
+        </div>
+      </details>
+
+      <h3 id="failsafe">What “failsafe” means</h3>
+      <p>If the drone hears nothing from you for more than 0.1 seconds, the flight controller shows <a class="term" data-term="rxloss" href="../reference/glossary.html#term-rxloss">RXLOSS</a> on your screen. <a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a> then holds your last commands for about 0.3 s and enters <strong>Stage 1</strong> of its <a class="term" data-term="failsafe" href="../reference/glossary.html#term-failsafe">failsafe</a>: it centres the sticks and cuts throttle to minimum. <strong>1.5 s after the last good signal, Stage 2 (Drop)</strong> begins: the motors stop and the quad falls. <a class="term" data-term="gps-rescue" href="../reference/glossary.html#term-gps-rescue">GPS Rescue</a> (flies home by GPS, if fitted) does nothing unless you set it up.<a class="cite" href="#src-20">[20]</a></p>
+      <p>The Aquila20 whoop on this guide’s path does not run Betaflight and its failsafe is not documented: test it with the radio switched off, props off, before its first hover. “Telemetry lost” on your radio is different: only data coming <em>back</em> to the radio was missed, and the drone may still be under full control. On ELRS 3.x, which this guide keeps you on, it shows up more often (4.1 added a grace period).<a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-20">[20]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go read</span> Two guides to RSSI and LQ</summary>
+        <div class="deeper__body">
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 5 min</span></p>
+        <p class="link-card__title"><a href="https://www.expresslrs.org/info/signal-health/" target="_blank" rel="noopener noreferrer">Signal Health (RSSI and LQI)</a></p>
+        <p class="link-card__meta">ExpressLRS project · updated December 2025</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The official explanation of RSSI versus LQ and the sensitivity table for every packet rate, straight from the people who wrote the firmware.</dd></div>
+          <div><dt>Look for</dt><dd>The conversation analogy, and the table of limits for your packet rate.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Terse, with no India angle and no turn-back advice. For that, read the next card.</dd></div>
+        </dl>
+      </article>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 12 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/lq-rssi/" target="_blank" rel="noopener noreferrer">LQ, RSSI and SNR: RC Link Signal Indicators Explained for ExpressLRS and Crossfire</a></p>
+        <p class="link-card__meta">Oscar Liang · May 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Practical thresholds, alarm settings and a real range test from an experienced pilot.</dd></div>
+          <div><dt>Look for</dt><dd>His alarm values and the point where LQ “falls off a cliff” in the test.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Contains affiliate links, and the simplified table lists 50 Hz at −117 dBm where ELRS lists −115 for 2.4 GHz. Use the ELRS table. Crossfire, also covered, is not lawful in India.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h2 id="radio-choice">Choosing your radio</h2>
+      <p>Your radio is the one piece of kit you will keep for years. It flies the simulator, your first whoop and every drone after it, so this is where not to cut corners. Buy one that has all of these:</p>
+      <ol class="steps">
+        <li><p class="steps__title">Built-in ELRS at 2.4 GHz</p><p>From a maker whose radio is an official ELRS target. In India 2.4 GHz is the only lawful control band.<a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-22">[22]</a></p></li>
+        <li><p class="steps__title"><a class="term" data-term="edgetx" href="../reference/glossary.html#term-edgetx">EdgeTX</a> software</p><p>The free radio operating system, on a model that EdgeTX still supports in its current 2.12 series.<a class="cite" href="#src-23">[23]</a></p></li>
+        <li><p class="steps__title"><a class="term" data-term="hall-gimbal" href="../reference/glossary.html#term-hall-gimbal">Hall-effect</a> sticks</p><p>Contactless sensing lasts longer than the older potentiometer type, and full-size sticks give finer control than “nano” ones.<a class="cite" href="#src-24">[24]</a></p></li>
+        <li><p class="steps__title">An external module bay</p><p>Lets you add another link later without buying a new radio.<a class="cite" href="#src-24">[24]</a></p></li>
+      </ol>
+
+      <div class="table-wrap"><table class="table">
+        <caption>Radio picks and one trap (₹ with GST; one-day listings, 27 Nov 2026) <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></caption>
+        <thead><tr><th scope="col">Radio</th><th scope="col" class="num">₹</th><th scope="col">Verdict</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">RadioMaster Pocket ELRS</th><td class="num" data-value="7504">7,504–10,559</td><td><strong>Start here.</strong> Cheapest radio that is both full EdgeTX and mainline ELRS; hall-effect nano gimbals and a Nano module bay.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-25">[25]</a></td></tr>
+          <tr><th scope="row">RadioMaster Zorro ELRS</th><td class="num">15,684</td><td>Compact gamepad style; ageing design, small 18350 cells.<a class="cite" href="#src-26">[26]</a></td></tr>
+          <tr><th scope="row">RadioMaster Boxer ELRS</th><td class="num">24,482</td><td>Buy once, full size, fan-cooled module up to 1 W (India allows up to 1 W at 2.4 GHz; we recommend 250 mW or less).<a class="cite" href="#src-27">[27]</a><a class="cite" href="#src-22">[22]</a></td></tr>
+          <tr><th scope="row">FlySky FS-i6 with receiver</th><td class="num" data-value="5999">5,999 (15 Nov)</td><td><strong>Avoid as your main radio.</strong> Cannot use ELRS receivers.<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-24">[24]</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>The Pocket ran from ₹7,504 (Indian Robo Store, in stock) to ₹10,559 (Robocraze, which was sold out on 27 Nov). Its two 18650 cells are not included and add roughly ₹640, so a Pocket setup is about ₹8,100 to ₹11,200.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-29">[29]</a> Importing one yourself is not cheaper once duty and card fees are added (our estimate: at least about ₹9,100); see <a href="buying-and-importing.html">Buying in India</a>.<a class="cite" href="#src-25">[25]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“The cheapest radio is fine; I’ll upgrade later.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>A ₹5,999 FS-i6 (15 Nov 2026 listing) cannot fly ELRS drones, so “later” means paying twice: ₹5,999 + ₹7,504 = ₹13,503, which is 80% more than buying the Pocket on day one (more again at the dearer shop).<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-1">[1]</a></p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>ELRS 3 and ELRS 4 do not talk</span></p>
+        <p>ExpressLRS version 4 (released 6 February 2026) cannot connect to version 3. Your radio and every receiver must share the same major version, the same band and the same <a class="term" data-term="bind-phrase" href="../reference/glossary.html#term-bind-phrase">binding phrase</a> (the shared password that pairs radio and receiver).<a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-31">[31]</a> Most current whoops and kit radios ship on 3.x (BetaFPV on 3.5.6; the Aquila20 kit’s receiver is ELRS 3). So <strong>keep every device, your Pocket included, on 3.x</strong> until all of them can move to 4.x together. How to match versions: <a href="first-flights-and-safety.html">First flights</a>.</p>
+      </div>
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure <span>Do this</span></p>
+        <p>Buy a RadioMaster Pocket ELRS and keep it on ELRS 3.x (or a Zorro or Boxer if your budget allows). Use 2.4 GHz, 250 Hz and 100 to 250 mW, and set your alarms with the turn-back rule above. It also flies simulators, which we recommend before any real drone.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Second-hand radios, and a fuller radio guide</summary>
+        <div class="deeper__body">
+          <p>Old gear such as FrSky R9M or Ghost hardware cannot run ELRS version 4 at all, which makes cheap second-hand bargains risky.<a class="cite" href="#src-30">[30]</a> Any 900 MHz radio or module is physics only in India: not lawful to use, and risky even to own (see “owning radio gear” below). Buy 2.4 GHz only.<a class="cite" href="#src-22">[22]</a></p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/radio-transmitter/" target="_blank" rel="noopener noreferrer">Choosing the Best Radio Transmitter for Your FPV Drone: A Beginner’s Guide</a></p>
+        <p class="link-card__meta">Oscar Liang · 10 Aug 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Gimbals, protocols and form factors explained beyond price, with photos.</dd></div>
+          <div><dt>Look for</dt><dd>The gimbal and form-factor sections, to see what “nano” sticks and module bays look like.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>US prices and affiliate links; 900 MHz and Crossfire options are not lawful in India.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h2 id="video">Video: analog, digital and HDZero</h2>
+      <p>The picture in your goggles takes one of three roads. The differences matter for how it looks, how quickly it arrives and, above all, how it <em>fails</em>.</p>
+      <ul>
+        <li><strong><a class="term" data-term="analog-video" href="../reference/glossary.html#term-analog-video">Analog</a></strong> sends the camera’s old TV-style signal straight over the air. It is cheap, light and quick, and still the usual choice for tiny whoops, with new gear released in 2026. But it is a weak <em>final</em> tool for filming scenery: in one reviewer’s words, “like watching a TV from the 70s”.<a class="cite" href="#src-6">[6]</a></li>
+        <li><strong>Compressed <a class="term" data-term="digital-video" href="../reference/glossary.html#term-digital-video">digital</a></strong> (DJI O4, Walksnail Avatar and several budget newcomers) squeezes an HD picture into data and sends it. Far clearer, slightly slower. On the drone it uses an <a class="term" data-term="air-unit" href="../reference/glossary.html#term-air-unit">air unit</a>: a matched camera and transmitter.<a class="cite" href="#src-6">[6]</a></li>
+        <li><strong><a class="term" data-term="hdzero" href="../reference/glossary.html#term-hdzero">HDZero</a></strong> is digital without compression: fixed, very low delay, and analog-like sparkles when weak.<a class="cite" href="#src-32">[32]</a></li>
+      </ul>
+
+      <figure class="figure" id="fig-breakup">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 220" role="img" aria-labelledby="fig-breakup-t fig-breakup-d">
+            <title id="fig-breakup-t">How picture quality falls as the signal weakens</title>
+            <desc id="fig-breakup-d">A schematic graph. Analog quality falls gradually. HDZero falls more steeply but smoothly. Compressed digital stays clean, then drops abruptly to blocks and a freeze. A key in the lower left names the three lines.</desc>
+            <path d="M52 20 V 180 H 380" class="f-none s-muted w-2"/>
+            <text x="216" y="206" text-anchor="middle" class="t-small t-muted">signal gets weaker →</text>
+            <text x="14" y="104" text-anchor="middle" class="t-small t-muted" transform="rotate(-90 14 104)">picture quality →</text>
+            <path d="M52 32 C 150 40, 250 70, 372 168" class="f-none s-warn w-3"/>
+            <path d="M52 32 C 160 34, 230 38, 262 44 L 270 160 L 372 176" class="f-none s-signal w-3"/>
+            <path d="M52 24 C 160 30, 260 62, 372 128" class="f-none s-good w-3 dashed"/>
+            <path d="M66 116 H 90" class="f-none s-warn w-3"/>
+            <text x="98" y="121" class="t-small t-bold">Analog</text>
+            <path d="M66 140 H 90" class="f-none s-good w-3 dashed"/>
+            <text x="98" y="145" class="t-small t-bold">HDZero</text>
+            <path d="M66 164 H 90" class="f-none s-signal w-3"/>
+            <text x="98" y="169" class="t-small t-bold">Compressed digital</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 3.</strong> Schematic, not measured data: analog fades slowly, compressed digital falls off a cliff, HDZero sparkles at a fixed delay.<a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-6">[6]</a></figcaption>
+      </figure>
+
+      <p>That gradual analog fade is its famous early warning: you see it getting worse before it dies. Compressed digital has a “cliff” like the radio link does, though DJI and Walksnail soften it with a two-way link that asks for lost data again, at the price of extra delay when the signal is weak.<a class="cite" href="#src-6">[6]</a></p>
+
+      <h3 id="latency">Latency: how late is the picture?</h3>
+      <p><a class="term" data-term="latency" href="../reference/glossary.html#term-latency">Latency</a> is the delay between something happening in front of the lens and you seeing it in the goggles. In one reviewer’s end-to-end tests, analog takes 10 to 20 ms; digital systems (DJI O4, Walksnail, HDZero) about 14 to 44 ms depending on mode; budget ArtLynk about 65 ms.<a class="cite" href="#src-33">[33]</a><a class="cite" href="#src-32">[32]</a></p>
+      <p>What do those milliseconds mean in the air? At 60 km/h a drone covers 16.7 metres every second. Over 28 ms that is 0.47 m flown “blind”; over 66 ms it is 1.1 m. That is why a racer cares about 10 ms and a scenic pilot gliding along a hillside mostly does not.<a class="cite" href="#src-33">[33]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Measured delays, system by system</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Measured end-to-end delay (one tester, about ±4 ms)</caption>
+            <thead><tr><th scope="col">System</th><th scope="col" class="num">Delay</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Analog (one test set)</th><td class="num">20 ms</td></tr>
+              <tr><th scope="row">DJI O4, Racing Mode</th><td class="num">20 ms</td></tr>
+              <tr><th scope="row">DJI O4, 100 fps</th><td class="num">28 ms</td></tr>
+              <tr><th scope="row">DJI O4, 60 fps</th><td class="num">44 ms</td></tr>
+              <tr><th scope="row">Walksnail Avatar, Goggles X</th><td class="num">28 ms</td></tr>
+              <tr><th scope="row">BetaFPV ArtLynk P1</th><td class="num" data-value="66">64 to 68 ms</td></tr>
+              <tr><th scope="row">HDZero (maker’s figure)</th><td class="num" data-value="14">about 14 ms</td></tr>
+            </tbody>
+          </table></div>
+          <p>How each one fails when the signal fades:<a class="cite" href="#src-33">[33]</a><a class="cite" href="#src-6">[6]</a></p>
+          <ul>
+            <li><strong>Analog:</strong> gradual static; the picture rolls if sync is lost.</li>
+            <li><strong>DJI O4:</strong> the most robust; delay rises, then the picture blocks and freezes.</li>
+            <li><strong>Walksnail:</strong> like DJI; delay varies, blocks when weak.</li>
+            <li><strong>ArtLynk:</strong> shows an edge warning when weak.</li>
+            <li><strong>HDZero:</strong> sparkles; fixed delay, no cliff.</li>
+          </ul>
+          <p>HDZero’s figure is the maker’s own “full frame” number of about 14 ms, a different definition from its quoted 3 ms “sub-frame” number. DJI’s own rated figures (“as low as” 15 ms with Goggles 3, 19 ms with Goggles N3, in clean open air) are best cases; the 20 ms above is a measurement.<a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-34">[34]</a><a class="cite" href="#src-33">[33]</a> Always compare like with like.</p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/fpv-system-latency/" target="_blank" rel="noopener noreferrer">FPV System Latency: Test Results and How to Measure It Yourself</a></p>
+            <p class="link-card__meta">Oscar Liang · October 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Real measured delays, and a home method with a 240 fps camera if you want to test your own gear.</dd></div>
+              <div><dt>Look for</dt><dd>The results table, and how the same system changes with frame rate.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>One tester, about ±4 ms accuracy, and HDZero is not included.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h3 id="goggles-decide">The goggles decide your system</h3>
+      <p>Each video system is an island and your goggles are the passport. DJI goggles show only DJI video: no analog, no third-party systems, and no flight simulators.<a class="cite" href="#src-35">[35]</a><a class="cite" href="#src-36">[36]</a> Walksnail Avatar goggles show Avatar (Goggles X can add analog), but not the newer Walksnail Ascent.<a class="cite" href="#src-37">[37]</a> HDZero has its own goggles and lists no Indian dealer.<a class="cite" href="#src-38">[38]</a> Goggles outlast many drones, so <strong>buy the goggles once, for the system you will keep</strong>. Air units are per drone.<a class="cite" href="#src-6">[6]</a> Cheap analog goggles are the exception: the VR04 pair in the whoop kit is a low-cost learning pair that also serves your first, analog build.</p>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Goggles and DJI parts on Indian shelves, 27 Nov 2026</span></p>
+        <p><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span> Prices include GST and are one-day listings. DJI FPV parts are on sale in India: O4 Air Unit Pro ₹24,750 (TujoRC) to ₹31,578 (Zbotic); O4 ₹14,999 (TujoRC) to ₹20,999 (Zbotic). DJI goggles: Goggles N3 ₹38,986 (₹33,039 at a dealer that sells only to authorised entities), Integra ₹40,999–42,999, Goggles 2 ₹47,999.<a class="cite" href="#src-3">[3]</a> Walksnail and analog goggles are at Robu.in; warranties are short (3 months on some Walksnail goggles).<a class="cite" href="#src-39">[39]</a></p>
+      </div>
+      <div class="table-wrap"><table class="table">
+        <caption>Goggles at Indian retailers (₹, with GST, 27 Nov 2026)</caption>
+        <thead><tr><th scope="col">Goggles</th><th scope="col">Type</th><th scope="col" class="num">₹</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">VR04 (in the Aquila20 FPV Kit)</th><td>Analog box</td><td class="num" data-value="0">in the ₹38,849 kit</td></tr>
+          <tr><th scope="row">Eachine EV800</th><td>Analog box</td><td class="num" data-value="11000">about 11,000–11,500</td></tr>
+          <tr><th scope="row">Skyzone Cobra SD</th><td>Analog box</td><td class="num">27,489</td></tr>
+          <tr><th scope="row">Walksnail Goggles L</th><td>Digital box (screen refreshes 60 times a second)</td><td class="num">33,969</td></tr>
+          <tr><th scope="row">DJI Goggles N3 / Integra / Goggles 2</th><td>Digital (DJI only)</td><td class="num" data-value="33000">about 33,000–48,000</td></tr>
+          <tr><th scope="row">Skyzone SKY04O Pro</th><td>Analog slim</td><td class="num">58,849</td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure <span>This guide’s path</span></p>
+        <p><strong>First goggles:</strong> the VR04 pair in the BetaFPV Aquila20 FPV Kit (₹38,849 at Zbotic, in stock 27 Nov 2026); they also serve your first, analog build. Buy the kit with a <a class="term" data-term="gst-invoice" href="../reference/glossary.html#term-gst-invoice">GST invoice</a> and ask for its DGFT import authorisation: whether any imported drone can ever be registered is uncertain.<a class="cite" href="#src-2">[2]</a> <strong>Scenic goal, later:</strong> a DJI O4 Pro and DJI goggles, bought once registration is realistic, and only after you have tried goggles on. Shops and imports: <a href="buying-and-importing.html">Buying in India</a>.</p>
+      </div>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Your radios have their own law</span></p>
+        <p><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span> Separate from the drone rules, as of 27 Nov 2026: <strong>control: 2.4 GHz only</strong>, up to 1 W conducted; we recommend 250 mW or less. ExpressLRS 900 MHz (915, 868 and IN866) and Crossfire are not lawful. <strong>Video: 5725–5875 MHz at 25 mW <a class="term" data-term="eirp" href="../reference/glossary.html#term-eirp">e.i.r.p.</a></strong> is the clearly lawful setting for every system; e.i.r.p. includes antenna gain.<a class="cite" href="#src-22">[22]</a> <strong>Analog channels:</strong> A2–A7, B2–B7, F1–F7, R4–R6; never R1, R2, R7, R8, F8 or band E. DJI: use <a class="term" data-term="ce-mode" href="../reference/glossary.html#term-ce-mode">CE mode</a> (25 mW at 5.8 GHz).<a class="cite" href="#src-34">[34]</a> Details: <a href="indian-drone-law.html#radio">Your radios have their own law</a>.</p>
+      </div>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Edge channels, digital systems and owning radio gear</summary>
+        <div class="deeper__body">
+        <p>Up to 1 W applies only to Wi-Fi-type digital systems, and whether FPV digital counts is unruled (uncertain). 1.2/1.3, 3.3 and 6 GHz are out. Avoid the edge channels R3, A1, A8, B1 and B8. Walksnail CH1, 2, 6 and 7 are unusable. An unactivated DJI O4 is capped at 20 mW.<a class="cite" href="#src-22">[22]</a> DJI’s “region mode” changes power and bands by location; it is not a range unlock.<a class="cite" href="#src-40">[40]</a></p>
+        <p>Since 23 Jun 2026 possessing radio gear needs an authorisation or exemption (Telecommunications Act 2023); licence-free gear used within these limits is exempt, so prefer models with an Indian <a class="term" data-term="eta" href="../reference/glossary.html#term-eta">ETA</a>.<a class="cite" href="#src-41">[41]</a> The 2026 possession rules give authorisations only to businesses, government and a few licence holders, so do not buy or keep a 900 MHz radio or module (ExpressLRS 915, 868 or IN866, or Crossfire).<a class="cite" href="#src-41">[41]</a> High-power analog VTXs (800 mW and more) are openly sold in India, but being on a shop shelf does not make using them lawful.<a class="cite" href="#src-42">[42]</a></p>
+        </div>
+      </details>
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Never power a VTX without its antenna</span></p>
+        <p>With no antenna the radio energy has nowhere to go and the transmitter can cook itself. Do not leave a DJI O4 powered on the bench either: its standby is only about 2.5 to 3 minutes at 25 °C, and above 25 °C DJI advises extra cooling.<a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-40">[40]</a></p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 20 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/fpv-system/" target="_blank" rel="noopener noreferrer">Which FPV System Should You Buy in 2026? Analog, DJI, HDZero, Walksnail, Ascent, Artlynk, OpenIPC</a></p>
+        <p class="link-card__meta">Oscar Liang · October 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The most current independent overview of every system, with pros and cons side by side.</dd></div>
+          <div><dt>Look for</dt><dd>The pros and cons list and the “For Beginners” section.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>US-centred, with affiliate links, and nothing on Indian availability or law. Use our India boxes above for those.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="goggles-body">Goggles and your body</h2>
+      <p>Goggles put one or two screens a few centimetres from your eyes. Before you spend ₹30,000 or more, answer three questions about your body.</p>
+
+      <h3 id="fit">1. Will they fit my eyes?</h3>
+      <p><a class="term" data-term="slim-goggles" href="../reference/glossary.html#term-slim-goggles">Slim goggles</a> have two screens that must match your <a class="term" data-term="ipd" href="../reference/glossary.html#term-ipd">IPD</a> (the gap between your pupils) and a focus dial (in <a class="term" data-term="dioptre" href="../reference/glossary.html#term-dioptre">dioptres</a>) that fixes short or long sight within a range. <a class="term" data-term="box-goggles" href="../reference/glossary.html#term-box-goggles">Box goggles</a> have one larger screen, need no IPD setting, and are the usual way to fly with glasses on; DJI’s N3 is made to be worn over glasses.<a class="cite" href="#src-43">[43]</a></p>
+      <p>The dial does <strong>not</strong> correct astigmatism. DJI says so plainly, and advises setting the dial slightly <em>weaker</em> than your glasses, never stronger.<a class="cite" href="#src-44">[44]</a> Your options: box goggles over your glasses, an optician cutting lenses for the maker’s supplied frames, or the maker’s own prescription lenses.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Fit by model, glasses, IPD, and a goggles buying guide</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Fit at a glance (maker figures, Nov 2026)</caption>
+            <thead><tr><th scope="col">Goggles</th><th scope="col">IPD range</th><th scope="col">Focus dial (dioptres)</th><th scope="col">Glasses inside?</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">DJI Goggles 3</th><td>56 to 72 mm</td><td>−6 to +2</td><td>No</td></tr>
+              <tr><th scope="row">DJI Goggles N3 (box)</th><td>none needed</td><td>none</td><td>Yes</td></tr>
+              <tr><th scope="row">Walksnail Goggles X</th><td>57 to 72 mm</td><td>+2 to −6</td><td>No</td></tr>
+              <tr><th scope="row">HDZero Goggle 2</th><td>58 to 72 mm</td><td>+4 to −7</td><td>No</td></tr>
+            </tbody>
+          </table></div>
+          <p>Figures are from the makers’ pages.<a class="cite" href="#src-45">[45]</a><a class="cite" href="#src-43">[43]</a><a class="cite" href="#src-37">[37]</a><a class="cite" href="#src-46">[46]</a></p>
+          <p>Maker lenses exist, for example CaddxFPV’s US$29.99 set for Walksnail box goggles; it needs your full prescription and takes weeks to arrive.<a class="cite" href="#src-47">[47]</a> No Indian retailer listing for goggle inserts was found, and an Indian optician service was not verified.<a class="cite" href="#src-39">[39]</a></p>
+          <p>IPD matters beyond comfort. In one study a poor IPD fit was the main driver of women’s higher sickness in a 20-minute VR test. Our estimate from US Army survey data (not Indian): a 58 to 72 mm range leaves roughly 15% of women and 5% of men outside it; a 56 to 72 mm range, about 6% and 2%.<a class="cite" href="#src-48">[48]</a></p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 20 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/fpv-goggles/" target="_blank" rel="noopener noreferrer">Best FPV Goggles in 2026: Beginner’s Guide to Analog and Digital FPV</a></p>
+        <p class="link-card__meta">Oscar Liang · 22 Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>A current guide to box versus binocular goggles, IPD and focus, including the Cobra SD and EV800D.</dd></div>
+          <div><dt>Look for</dt><dd>“Box Goggles vs Binocular Goggles” and “Leaving the Lenses Facing the Sun”.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>US prices and affiliate links. It is the same author as most of our other cards; a second voice on goggle fit is still wanted.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h3 id="sickness">2. Will I feel sick?</h3>
+      <p>Car sickness in reverse. In a car your body moves while your eyes (on a phone) say “still”. In FPV your body is still while your eyes say “flying”. That mismatch is <a class="term" data-term="motion-sickness" href="../reference/glossary.html#term-motion-sickness">motion sickness</a>: dizziness, sweating, headache, nausea. It is common. Across 46 VR experiments about 1 in 6 people (15.6% on average) dropped out because of it.<a class="cite" href="#src-49">[49]</a> FPV-specific rates are unknown.</p>
+      <p>The good news: you are the driver, not the passenger, and passengers get sicker than drivers.<a class="cite" href="#src-50">[50]</a> People also adapt with short, repeated sessions.<a class="cite" href="#src-51">[51]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The drone study behind “drivers get less sick”</summary>
+        <div class="deeper__body">
+          <p>In one drone study, 29% of 69 people watching recorded FPV footage felt moderately to severely sick, compared with none of 7 live pilots. It is a small, uncontrolled comparison: the 7 pilots were all men averaging 45, the viewers a different, younger group.<a class="cite" href="#src-52">[52]</a> On adapting: in one study most of the adaptation happened between day 1 and day 2.<a class="cite" href="#src-51">[51]</a></p>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Push through the nausea, or start gently by watching a friend’s flight in a second pair of goggles.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Sickness builds within a session and can linger for an hour or more, and watching is the worst case. Adaptation comes from repeated <em>short</em> sessions flying yourself, in a simulator, slowly; stop at the first symptom.<a class="cite" href="#src-51">[51]</a><a class="cite" href="#src-52">[52]</a><a class="cite" href="#src-50">[50]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="adapt">A gentle 2 to 4 week plan</h3>
+      <p>This plan is our own synthesis from the research, not a clinical trial. Move on after 2 to 3 symptom-free sessions. If symptoms clear within 10 to 15 minutes, repeat the step; if nausea, sweating or a headache lasts over an hour, go back a step and rest a day.<a class="cite" href="#src-51">[51]</a><a class="cite" href="#src-48">[48]</a></p>
+      <ol class="timeline">
+        <li><p class="timeline__when">Before buying · 5 min bouts</p><p>Simulator on a screen at goggle-like size, self-levelling mode, slow laps.</p></li>
+        <li><p class="timeline__when">Days 1–4 · 2–5 min</p><p>Seated; hover, slow lines, wide gentle turns; land early.</p></li>
+        <li><p class="timeline__when">Days 5–10 · 5–8 min</p><p>Smooth figure-eights; no flips or spins.</p></li>
+        <li><p class="timeline__when">Days 11–18 · 8–10 min</p><p>Faster forward flight, coordinated turns.</p></li>
+        <li><p class="timeline__when">Days 19–28 · up to 30 min, then a 15 min break</p><p>Add flips one at a time.</p></li>
+      </ol>
+      <p>Between bouts, take goggles off and look at the horizon for at least 10 minutes. With no symptoms at all you can finish in about two weeks. A wider picture makes sickness more likely; shrinking it helps some people adapt.<a class="cite" href="#src-50">[50]</a></p>
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Where to do these steps</span></p>
+        <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled. Until you hold a UIN, do every step in the simulator, wearing goggles if you have them. See <a href="#flying-today">Flying lawfully today</a>.</p>
+      </div>
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Before any goggle session</span></p>
+        <ul>
+          <li>Never fly on travel-sickness tablets. Promethazine, cinnarizine and hyoscine can cause drowsiness or blurred vision, and promethazine drowsiness can last up to about 12 hours.<a class="cite" href="#src-53">[53]</a></li>
+          <li>Not when tired, ill, hungover or after alcohol. Stop at the first symptom and do not drive until you feel fully normal.<a class="cite" href="#src-54">[54]</a></li>
+          <li>Goggles are not for children, and DJI advises asking a doctor first if you have a heart condition, are pregnant or have a psychiatric condition.<a class="cite" href="#src-55">[55]</a> About 1 in 4,000 people may have seizures triggered by flashing light or patterns.<a class="cite" href="#src-54">[54]</a></li>
+          <li>Never leave goggle lenses facing the sun, even switched off: the lenses focus sunlight onto the screens and DJI warns of irreversible damage.<a class="cite" href="#src-36">[36]</a></li>
+        </ul>
+      </div>
+
+      <h3 id="test-first">3. Test before you buy</h3>
+      <p>Digital goggles cost about ₹33,000–48,000 for DJI and ₹33,969 for Walksnail Goggles L in India, and DJI goggles cannot run simulators, so finding out you are sensitive after buying hurts. Cheap tests, best first:<a class="cite" href="#src-3">[3]</a><a class="cite" href="#src-39">[39]</a><a class="cite" href="#src-35">[35]</a></p>
+      <ul>
+        <li><strong>Try a friend’s goggles at a meet-up.</strong> The single best test of fit, focus, IPD and sickness.</li>
+        <li><strong>Fly a simulator</strong> on a laptop or TV at a goggle-like viewing angle. It is free to start. It tests tolerance of FPV-type motion, though it may underestimate real goggles.</li>
+        <li><strong>Buy cheap analog box goggles</strong> (about ₹11,000; the Aquila20 kit already includes VR04 goggles) to find out with real goggles at low risk.<a class="cite" href="#src-39">[39]</a></li>
+      </ul>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Heat, humidity and fogging</span></p>
+        <p>Goggle lenses fog whenever they are colder than the <a class="term" data-term="dew-point" href="../reference/glossary.html#term-dew-point">dew point</a> of the air around them. On a monsoon coast (30 °C, 85% humidity) the dew point is about 27 °C, so lenses brought out of an air-conditioned car at 22 °C fog at once.<a class="cite" href="#src-56">[56]</a> Fans and defog modes help. Fly early morning or evening, in shade. DJI rates its goggles for −10 to 40 °C and advises against humid conditions, so keep them in a dry case with desiccant in the monsoon.<a class="cite" href="#src-45">[45]</a><a class="cite" href="#src-55">[55]</a></p>
+      </div>
+
+
+      <h2 id="questions">Your questions, answered</h2>
+      <h3 id="q-cost">What does it cost, and how long to learn?</h3>
+      <p>Your seeing-and-controlling kit, at the prices above:</p>
+      <div class="table-wrap"><table class="table">
+        <caption>Radio plus goggles, not including the drone or its video unit (₹, 27 Nov 2026)</caption>
+        <thead><tr><th scope="col">Path</th><th scope="col">What</th><th scope="col" class="num">About ₹</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">This guide’s path</th><td>Pocket + cells; the Aquila20 FPV Kit (38,849) includes VR04 goggles</td><td class="num" data-value="47000">47,000 to 50,000, whoop included</td></tr>
+          <tr><th scope="row">Analog start</th><td>Pocket + cells (8,100–11,200) + EV800 (11,000–11,500) up to Cobra SD (27,489)</td><td class="num" data-value="19100">19,100 to 38,700</td></tr>
+          <tr><th scope="row">Digital, DJI (later)</th><td>Pocket + cells + DJI goggles (33,000–48,000)</td><td class="num" data-value="41000">41,000 to 59,000</td></tr>
+          <tr><th scope="row">Digital, Walksnail</th><td>Pocket + cells + Goggles L (33,969)</td><td class="num" data-value="42100">42,100 to 45,200</td></tr>
+        </tbody>
+      </table></div>
+      <p>The video transmitter or air unit goes on each drone, so it counts in the drone’s price (DJI O4 Pro ₹24,750–31,578). Full budgets: <a href="what-it-costs.html">What it costs in ₹</a>. Time: set-up and first bind are in <a href="first-flights-and-safety.html">First flights</a>; goggles take about 2 to 4 weeks of short sessions with the plan above; learning to fly is in <a href="learning-to-fly.html">Learning to fly</a>.</p>
+
+      <h3 id="q-basics">What basics should I read up on?</h3>
+      <p>Learn exactly these five; ignore the rest of radio theory for now:</p>
+      <ol class="steps">
+        <li><p class="steps__title">Decibels</p><p>+3 dB is double the power, +6 dB double the range.</p></li>
+        <li><p class="steps__title">Line of sight and terrain</p><p>Terrain, not distance, is what kills links.</p></li>
+        <li><p class="steps__title">RSSI and LQ</p><p>Watch RSSI; know your turn-back point.</p></li>
+        <li><p class="steps__title">Latency</p><p>Delay in milliseconds, and what it means at speed.</p></li>
+        <li><p class="steps__title">Your own eyes and body</p><p>IPD, focus, astigmatism and motion sickness.</p></li>
+      </ol>
+      <p>Volts, amps and energy are in <a href="power-and-batteries.html">Power and batteries</a>; aerodynamics in <a href="how-a-quad-flies.html">How a quadcopter flies</a>; what the flight controller does with a lost link in <a href="brains-and-flight-modes.html">The brain</a>.</p>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-radio">
+        <p class="quiz__kicker kicker">Quick check</p>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You double your control transmitter’s power from 100 mW to 200 mW, everything else equal. What happens to open-air range?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-1"> About 1.4 times further</label><p class="quiz__why">Right. Doubling power is +3 dB and every +6 dB doubles range, so +3 dB gives about 1.41 times.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-1"> Twice as far</label><p class="quiz__why">Tempting, but power spreads out as the signal travels. You would need four times the power (+6 dB) for twice the range.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-1"> No change at all</label><p class="quiz__why">Wrong: range rises, just slowly. That is why antennas and a clear path beat extra watts.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">On ELRS at 250 Hz your <a class="term" data-term="osd" href="../reference/glossary.html#term-osd">OSD</a> shows LQ 100% but RSSI −96 dBm. What do you do?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-2"> Keep flying out: LQ is perfect</label><p class="quiz__why">LQ stays near 100% right up to the cliff. It is the late warning light, not the fuel gauge.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-2"> Stop going further and head towards home</label><p class="quiz__why">Right. The limit is −108 dBm, so −96 is 12 dB above it: the amber zone (10 to 15 dB). Turn back before it turns red.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-2"> Cut the throttle and let the drone land itself</label><p class="quiz__why">There is no failsafe yet, and dropping is exactly what you want to avoid. Turn towards home and regain a clear line of sight instead.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Why do experienced pilots say you should choose goggles before the drone?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-3"> Goggles are the cheapest part, so they are easy to swap</label><p class="quiz__why">Backwards: digital goggles cost about ₹33,000 or more in India, more than many drones.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-3"> Goggles lock you to one video system and outlast several drones</label><p class="quiz__why">Right. DJI, Walksnail, HDZero and analog do not talk to each other, so the goggles decide which air units you can fly.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-3"> The camera sets picture quality, not the goggles</label><p class="quiz__why">Partly true, but the real reason is lock-in: DJI goggles cannot show analog or Walksnail video, so the goggles choose your system for years.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your digital picture is crisp as the drone drifts behind a ridge. What warning do you get before it fails?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-6"> Gradual snow, like analog</label><p class="quiz__why">That is analog’s gentle fade. Compressed digital hides errors until it cannot, so there is no slow snowy warning.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-6"> LQ drops first, so the radio will warn me</label><p class="quiz__why">LQ belongs to the control link, a different radio on a different frequency; it can read 100% while the video dies. And LQ itself warns late.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-6"> Almost none: it can block up or freeze suddenly</label><p class="quiz__why">Right. Compressed digital has a cliff, softened a little by re-sending lost data at the price of extra delay. Rising delay is your only hint, so keep a clear path to the drone.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You set up the analog video transmitter on your first build. Which setting is clearly lawful in India?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-7"> 25 mW on Raceband R5</label><p class="quiz__why">Right. R5 sits well inside 5725–5875 MHz, and 25 mW e.i.r.p. is the clearly lawful power.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-7"> 200 mW on R8, for more range</label><p class="quiz__why">Two problems: R8 lies outside India’s window, and 200 mW is far above 25 mW. And four times the power buys only about twice the range.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-7"> 25 mW on R1</label><p class="quiz__why">The power is right but the channel is not: R1 sits below 5725 MHz, outside the window. Use R4 to R6 (or A2–A7, B2–B7, F1–F7).</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You wear glasses with astigmatism. Which plan makes sense?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-4"> Try box goggles over your glasses, or get optician-cut lenses</label><p class="quiz__why">Right. Focus dials do not correct astigmatism; box goggles, optician lenses or maker lenses do.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-4"> Set the dial slightly stronger than your prescription</label><p class="quiz__why">DJI advises the opposite: start slightly weaker and never exceed your glasses’ power. And the dial cannot fix astigmatism anyway.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-4"> FPV is not possible for you</label><p class="quiz__why">Wrong. Glasses wearers fly FPV all the time using the options above.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">In your first goggle session you start to feel queasy after four minutes. What now?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-5"> Push through; you will adapt faster</label><p class="quiz__why">Sickness builds within a session and can linger for hours. Adaptation comes from repeated short sessions.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-radio-5"> Take a travel-sickness tablet and carry on</label><p class="quiz__why">Those tablets can cause drowsiness and blurred vision, which is dangerous when flying.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-radio-5"> Land, take the goggles off, rest, and shorten the next session</label><p class="quiz__why">Right. Stop at the first symptom, look at the horizon and build up gradually.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-radio">
+        <p class="flashcards__title kicker">Flashcards: use the ideas</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>+6 dB does what to range?</dt><dd>Doubles it in open air. Doubling power is only +3 dB: about 1.4 times the range.</dd></div>
+          <div class="flashcard"><dt>Why does video die before control?</dt><dd>5.8 GHz loses about 7.7 dB more than 2.4 GHz over the same path and is blocked more easily; in India it also runs at only 25 mW.</dd></div>
+          <div class="flashcard"><dt>RSSI or LQ: which warns early?</dt><dd>RSSI. It falls steadily like a fuel gauge; LQ stays near 100% and then collapses.</dd></div>
+          <div class="flashcard"><dt>Turn-now RSSI at 250 Hz?</dt><dd>−98 dBm (the −108 limit plus 10 dB). Start heading back at −93.</dd></div>
+          <div class="flashcard"><dt>Betaflight’s default failsafe?</dt><dd>Holds about 0.3 s, then Stage 1 centres the sticks and cuts throttle; 1.5 s after the last good signal, Stage 2 drops the quad.</dd></div>
+          <div class="flashcard"><dt>Why do goggles decide your system?</dt><dd>Each system talks only to its own goggles (DJI shows only DJI), and goggles outlast many drones.</dd></div>
+          <div class="flashcard"><dt>India’s clearly lawful video setting?</dt><dd>5725–5875 MHz at 25 mW e.i.r.p., on safe channels such as R4–R6. Control: 2.4 GHz only.</dd></div>
+          <div class="flashcard"><dt>What can’t a focus dial fix?</dt><dd>Astigmatism. Use box goggles over your glasses, or prescription lenses.</dd></div>
+          <div class="flashcard"><dt>First queasiness: what now?</dt><dd>Land, goggles off, look at the horizon, rest; make the next session shorter.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>A drone uses two radio links. Control is 2.4 GHz ELRS (the only lawful control band in India); video is 5.8 GHz, 25 mW in India, and dies first.</li>
+          <li>+6 dB doubles range, so doubling power gives only about 1.4 times. Terrain, antennas and your body cost far more than power can buy back.</li>
+          <li>Receivers fail suddenly. Watch RSSI: start back 15 dB above the limit (−93 dBm at 250 Hz), turn now at 10 dB (−98), and never trust LQ alone.</li>
+          <li>Buy an ELRS + EdgeTX radio once (Pocket, about ₹7,500–10,600; keep its ELRS on 3.x). Avoid FS-i6-type radios.</li>
+          <li>Goggles decide your video system. Your path: the VR04 analog goggles in the whoop kit now, DJI goggles (about ₹33,000–48,000) for the scenic build later.</li>
+          <li>Check fit and sickness before spending. Start gently, stop at the first symptom, and never fly on sedating tablets.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <div class="callout callout--legal" role="note" id="flying-today">
+          <p class="callout__title">Legal <span>Before you fly anything</span></p>
+          <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+        </div>
+        <ul>
+          <li><strong>Now, in the simulator:</strong> buy the Pocket (about ₹8,100 to ₹11,200 with two cells), keep its ELRS on 3.x and use it as a USB joystick. A screen is fine; goggles can wait (<a href="#test-first">test before you buy</a>).</li>
+          <li><strong>The whoop (Aquila20 FPV Kit, ₹38,849):</strong> its VR04 goggles are your first goggles. Bind its ELRS 3 receiver to your Pocket, set its video to 25 mW on B2–B7 before the first power-up, and test its failsafe props off. Indoors, range is never your problem; fit and sickness might be.</li>
+          <li><strong>Your first build (sub-250 g 3-inch analog):</strong> the same goggles carry over; VTX at 25 mW on a safe channel, never powered without its antenna.</li>
+          <li><strong>The scenic camera, later:</strong> a DJI O4 Pro (₹24,750–31,578) and DJI goggles (about ₹33,000–48,000) are your “buy once” decision; set CE mode. For where to take it, see the <a href="scenic-india.html">destination atlas</a>.</li>
+          <li><strong>Every flight, once you hold a UIN:</strong> 2.4 GHz at 250 Hz, 25 mW video, a spotter, and the turn-back numbers (−93 / −98 dBm) on a card in your bag: print one from the <a href="../reference/field-cards.html">field cards</a>.</li>
+        </ul>
+        <p>Next, learn what the flight controller does with all this in <a href="brains-and-flight-modes.html">The brain: flight controllers and flight modes</a>.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Indian Robo Store, “<a href="https://indianrobostore.com/product/radiomaster-pocket-24ghz-elrs-radio-controller-m2-for-fpv-drones-and-rc-charcoal" target="_blank" rel="noopener noreferrer">RadioMaster Pocket 2.4GHz ELRS Radio Controller (M2)</a>”, indianrobostore.com. ₹7,504 including GST, in stock, as recorded 27 Nov 2026.</li>
+          <li id="src-2">Zbotic, “<a href="https://zbotic.in/shop/brand/betafpv/" target="_blank" rel="noopener noreferrer">BetaFPV brand page</a>”, zbotic.in. Aquila20 FPV Kit ₹38,849 including GST, in stock, seen 27 Nov 2026 (a snapshot; stock changes).</li>
+          <li id="src-3">DJI FPV parts at Indian shops, prices including GST, 27 Nov 2026: TujoRC, “<a href="https://tujorc.com/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>” (₹24,750), “<a href="https://tujorc.com/product/dji-goggles-integra/" target="_blank" rel="noopener noreferrer">DJI Goggles Integra</a>” (₹40,999–42,999) and “<a href="https://tujorc.com/product/dji-goggles-2/" target="_blank" rel="noopener noreferrer">DJI Goggles 2</a>” (₹47,999); FPV Guru, “<a href="https://fpvguru.in/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>” (₹25,799); TujoRC search listings (DJI O4 Air Unit ₹14,999); Zbotic, “<a href="https://zbotic.in/shop/brand/dji/" target="_blank" rel="noopener noreferrer">DJI brand page</a>” (O4 ₹20,999, O4 Pro ₹31,578, Goggles N3 ₹38,986 on backorder); <a href="https://jetayugadgets.com/" target="_blank" rel="noopener noreferrer">Jetayu Gadgets</a> (DJI dealer; Goggles N3 ₹33,039). From this guide’s price research; listings change daily.</li>
+          <li id="src-4">DGCA, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Registration%20of%20Non-Type%20Certified%20UAS.pdf" target="_blank" rel="noopener noreferrer">Registration of Non-Type Certified (non-TC) UAS</a>” (undated notice; the file dates from 19 Nov 2025), with the matching banner on DGCA’s home page. Checked 27 Nov 2026.</li>
+          <li id="src-5">ExpressLRS project, “<a href="https://www.expresslrs.org/hardware/hardware-selection/" target="_blank" rel="noopener noreferrer">Hardware Selection</a>”, ExpressLRS documentation, 17 Dec 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-6">Oscar Liang, “<a href="https://oscarliang.com/fpv-system/" target="_blank" rel="noopener noreferrer">Which FPV System Should You Buy in 2026? Analog, DJI, HDZero, Walksnail, Ascent, Artlynk, OpenIPC</a>”, oscarliang.com, 22 Oct 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-7">Oscar Liang, “<a href="https://oscarliang.com/calculate-fpv-range/" target="_blank" rel="noopener noreferrer">Maximizing Range and Penetration: Understanding Decibels (dB) and Optimizing FPV Drone Setup</a>”, oscarliang.com, April 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-8">USAFA ECE 495 course site, “<a href="https://usafa-ece.github.io/ece-495-ew/_sources/block01/L02_FSPLCalculator_Demo.md" target="_blank" rel="noopener noreferrer">Demo: Free-Space Path Loss Calculator</a>”, US Air Force Academy, 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-9">Oscar Liang, “<a href="https://oscarliang.com/antenna-positioning/" target="_blank" rel="noopener noreferrer">Best Antenna Position &amp; Alignment for FPV Drone Transmitter and Receiver</a>”, oscarliang.com, 13 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-10">Oscar Liang, “<a href="https://oscarliang.com/video-transmitter/" target="_blank" rel="noopener noreferrer">Choosing the Best VTX (Video Transmitter) for FPV Drones: The Ultimate Beginner Guide</a>”, oscarliang.com, 6 May 2024. Accessed 15 Nov 2026. (Also: 25 mW can exceed 1 km with a good antenna setup.)</li>
+          <li id="src-11">Oscar Liang, “<a href="https://oscarliang.com/lq-rssi/" target="_blank" rel="noopener noreferrer">LQ, RSSI and SNR: RC Link Signal Indicators Explained for ExpressLRS and Crossfire</a>”, oscarliang.com, 30 May 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-12">Oscar Liang, “<a href="https://oscarliang.com/fpv-frequency/" target="_blank" rel="noopener noreferrer">FPV Frequency</a>”, oscarliang.com, undated (current). Accessed 15 Nov 2026.</li>
+          <li id="src-13">RF Essentials, “<a href="https://rfessentials.com/resources/rf-glossary/fresnel-zone/" target="_blank" rel="noopener noreferrer">Fresnel Zone</a>”, RF glossary, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-14">E. D. Cho, “<a href="https://people.ece.ubc.ca/~edc/7860/lectures/lec3.pdf" target="_blank" rel="noopener noreferrer">Fresnel Zones and Diffraction</a>”, lecture notes for ELEX 7860, University of British Columbia, 2013. Accessed 15 Nov 2026.</li>
+          <li id="src-15">ExpressLRS project, “<a href="https://www.expresslrs.org/info/signal-health/" target="_blank" rel="noopener noreferrer">Signal Health (RSSI and LQI)</a>”, ExpressLRS documentation, updated 12 Dec 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-16">M. Januszkiewicz, “<a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6211019/" target="_blank" rel="noopener noreferrer">Analysis of Human Body Shadowing Effect on Wireless Sensor Networks Operating in the 2.4 GHz Band</a>”, Sensors, 2018. Accessed 15 Nov 2026. (Sensor networks, not FPV.)</li>
+          <li id="src-17">Maarten Baert, “<a href="https://www.maartenbaert.be/antennas/polarization/" target="_blank" rel="noopener noreferrer">Antennas: Polarization</a>”, maartenbaert.be, February 2017. Accessed 15 Nov 2026.</li>
+          <li id="src-18">Pawel Spychalski (QuadMeUp), “<a href="https://quadmeup.pages.dev/antennas-power-loss-on-polarization-mismatch/" target="_blank" rel="noopener noreferrer">Antennas: power loss on polarization mismatch</a>”, QuadMeUp. Accessed 15 Nov 2026.</li>
+          <li id="src-19">ExpressLRS project, “<a href="https://www.expresslrs.org/quick-start/pre-1stflight/" target="_blank" rel="noopener noreferrer">Before First Flight</a>”, ExpressLRS documentation, 4 Apr 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-20">Betaflight project, “<a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe</a>”, Betaflight documentation. Accessed 27 Nov 2026.</li>
+          <li id="src-21">ExpressLRS project, “<a href="https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.1.0" target="_blank" rel="noopener noreferrer">ExpressLRS 4.1.0 release notes</a>”, GitHub, 17 Jul 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-22">Department of Telecommunications, “<a href="https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44bcd5f2d238.pdf" target="_blank" rel="noopener noreferrer">Sub-ordinate legislation administered by the WPC Wing</a>” (compilation including G.S.R. 45(E) of 28 Jan 2005 for 2.4 GHz, and G.S.R. 1047(E) and 1048(E) of 18 Oct 2018 for short-range devices and 5 GHz). Accessed 15 Nov 2026. Channel list: this guide’s legal research, summarised in <a href="indian-drone-law.html#radio">Indian drone law</a>.</li>
+          <li id="src-23">EdgeTX project, “<a href="https://edgetx.org/supportedradios/" target="_blank" rel="noopener noreferrer">Check Supported Radios</a>”, edgetx.org, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-24">Oscar Liang, “<a href="https://oscarliang.com/radio-transmitter/" target="_blank" rel="noopener noreferrer">Choosing the Best Radio Transmitter for Your FPV Drone: A Beginner’s Guide</a>”, oscarliang.com, 10 Aug 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-25">RadioMaster, “<a href="https://radiomasterrc.com/products/pocket-radio-controller-m2" target="_blank" rel="noopener noreferrer">Pocket Radio Controller (M2)</a>”, radiomasterrc.com (US$71.50; hall-effect gimbals; cells not included). Accessed 27 Nov 2026. The import floor of about ₹9,100 is our calculation with 30.98% duty and a 4.13% card fee, from the dossier “India prices, taxes and landed cost”.</li>
+          <li id="src-26">Robocraze, “<a href="https://robocraze.com/products/radiomaster-zorro-elrs-drone-controller-remote-2-4ghz-radio-transmitter-for-fpv-rc-drones" target="_blank" rel="noopener noreferrer">Radiomaster Zorro ELRS listing</a>”, robocraze.com. Price and stock seen 27 Nov 2026 (₹15,684, 12 left).</li>
+          <li id="src-27">Robocraze, “<a href="https://robocraze.com/products/radiomaster-boxer-portable-2-4ghz-elrs-drone-transmitter" target="_blank" rel="noopener noreferrer">Radiomaster Boxer ELRS listing</a>”, robocraze.com. Price and stock seen 27 Nov 2026 (₹24,482, 7 left).</li>
+          <li id="src-28">FlyRobo, “<a href="https://www.flyrobo.in/flysky_fs-i6_2.4g_6ch_afhds_rc_transmitter" target="_blank" rel="noopener noreferrer">FlySky FS-i6 listing</a>”, flyrobo.in. Price and stock seen 15 Nov 2026; could not be re-read on 27 Nov (page needs JavaScript).</li>
+          <li id="src-29">Robocraze, “<a href="https://robocraze.com/products/radiomaster-2-4ghz-pocket-elrs-radio-controller" target="_blank" rel="noopener noreferrer">RadioMaster Pocket ELRS listings (Transparent and Charcoal)</a>”, robocraze.com. ₹10,559 and cells ₹319 each seen 15 Nov 2026; on 27 Nov the Pocket showed ₹10,603 and “Sold out”.</li>
+          <li id="src-30">ExpressLRS project, “<a href="https://github.com/ExpressLRS/ExpressLRS/releases/tag/4.0.0" target="_blank" rel="noopener noreferrer">ExpressLRS 4.0.0 release notes</a>”, GitHub, 6 Feb 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-31">ExpressLRS project, “<a href="https://www.expresslrs.org/faq/" target="_blank" rel="noopener noreferrer">FAQ</a>”, ExpressLRS documentation. Accessed 15 Nov 2026.</li>
+          <li id="src-32">HDZero (Divimath), “<a href="https://www.hd-zero.com/technology" target="_blank" rel="noopener noreferrer">Technology</a>” and related pages (fixed low latency; novel digital transmission), hd-zero.com. Manufacturer claims. Accessed 15 Nov 2026.</li>
+          <li id="src-33">Oscar Liang, “<a href="https://oscarliang.com/fpv-system-latency/" target="_blank" rel="noopener noreferrer">FPV System Latency: Test Results and How to Measure It Yourself</a>”, oscarliang.com, 17 Oct 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-34">DJI, “<a href="https://www.dji.com/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series: Specs</a>”, dji.com (latency “as low as” 15 ms with Goggles 3 and 19 ms with Goggles N3; 5.8 GHz power “&lt;14 dBm (CE)”). Accessed 27 Nov 2026.</li>
+          <li id="src-35">DJI, “<a href="https://www.dji.com/support/product/goggles-3" target="_blank" rel="noopener noreferrer">Support for DJI Goggles 3 (FAQ)</a>”, dji.com. Accessed 15 Nov 2026.</li>
+          <li id="src-36">DJI, “<a href="https://www.dji.com/global/goggles-3/faq" target="_blank" rel="noopener noreferrer">DJI Goggles 3: FAQ</a>”, dji.com. Accessed 15 Nov 2026.</li>
+          <li id="src-37">CaddxFPV, “<a href="https://www.caddxfpv.com/products/walksnail-avatar-hd-goggles-x-only" target="_blank" rel="noopener noreferrer">Walksnail Avatar HD Goggles X Only</a>”, caddxfpv.com. Accessed 15 Nov 2026.</li>
+          <li id="src-38">HDZero (Divimath), “<a href="https://www.hd-zero.com/dealers" target="_blank" rel="noopener noreferrer">HDZero Authorized Dealers</a>”, hd-zero.com. Checked 15 Nov 2026.</li>
+          <li id="src-39">Robu.in (MACFOS Ltd), “<a href="https://robu.in/product-category/fpv-goggles/" target="_blank" rel="noopener noreferrer">FPV Goggles category and product pages</a>”, robu.in. Prices (including GST) and stock seen 27 Nov 2026 (Goggles L ₹33,969, Cobra SD ₹27,489, SKY04O Pro ₹58,849, EV800 ₹11,099).</li>
+          <li id="src-40">DJI, “<a href="https://www.dji.com/support/product/o4-air-unit" target="_blank" rel="noopener noreferrer">Support for DJI O4 Air Unit Series (specs and FAQ)</a>”, dji.com. Accessed 15 Nov 2026.</li>
+          <li id="src-41">Government of India, “<a href="https://eservices.dot.gov.in/sites/default/files/circular-notifications/new-telecom-Act-2023.pdf" target="_blank" rel="noopener noreferrer">The Telecommunications Act, 2023</a>” (No. 44 of 2023). Accessed 15 Nov 2026. With the Radio Equipment Possession Authorisation Rules, 2026 (G.S.R. 592(E), 8 Jul 2026), as summarised in the project dossier india-wireless-wpc (K15–K17), checked 27 Nov 2026.</li>
+          <li id="src-42">Robocraze, “<a href="https://robocraze.com/products/hglrc-zeus-800mw-smart-mounting-20-20-30-30-vtx" target="_blank" rel="noopener noreferrer">HGLRC Zeus 800mW Smart Mounting 20*20 / 30*30 VTX</a>”, robocraze.com. In stock (“Only 3 left”), seen 27 Nov 2026.</li>
+          <li id="src-43">DJI, “<a href="https://www.dji.com/global/goggles-n3/specs" target="_blank" rel="noopener noreferrer">DJI Goggles N3: Specs</a>”, dji.com. Accessed 15 Nov 2026.</li>
+          <li id="src-44">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Goggles_3/20240528/DJI_Goggles_3_User_Manual_EN.pdf" target="_blank" rel="noopener noreferrer">DJI Goggles 3 User Manual v1.0</a>”, May 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-45">DJI, “<a href="https://www.dji.com/global/goggles-3/specs" target="_blank" rel="noopener noreferrer">DJI Goggles 3: Specs</a>”, dji.com. Accessed 15 Nov 2026.</li>
+          <li id="src-46">HDZero (Divimath), “<a href="https://www.hd-zero.com/product-page/hdzero-goggle-2" target="_blank" rel="noopener noreferrer">HDZero Goggle 2</a>”, hd-zero.com. Accessed 15 Nov 2026.</li>
+          <li id="src-47">CaddxFPV, “<a href="https://www.caddxfpv.com/products/caddxfpv-customized-lenses" target="_blank" rel="noopener noreferrer">CaddxFPV Customized Lenses (includes frame)</a>”, with the Walksnail Goggles L and Ascent goggles pages, caddxfpv.com. Accessed 15 Nov 2026.</li>
+          <li id="src-48">K. Stanney, C. Fidopiastis, L. Foster, “<a href="https://doi.org/10.3389/frobt.2020.00004" target="_blank" rel="noopener noreferrer">Virtual Reality Is Sexist: But It Does Not Have to Be</a>”, Frontiers in Robotics and AI 7:4, 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-49">D. Saredakis et al., “<a href="https://doi.org/10.3389/fnhum.2020.00096" target="_blank" rel="noopener noreferrer">Factors Associated With Virtual Reality Sickness in Head-Mounted Displays: A Systematic Review and Meta-Analysis</a>”, Frontiers in Human Neuroscience 14:96, 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-50">S. Weech, S. Kenny, M. Barnett-Cowan, “<a href="https://doi.org/10.3389/fpsyg.2019.00158" target="_blank" rel="noopener noreferrer">Presence and Cybersickness in Virtual Reality Are Negatively Related: A Review</a>”, Frontiers in Psychology 10:158, 2019. Accessed 15 Nov 2026.</li>
+          <li id="src-51">N. Dużmańska, P. Strojny, A. Strojny, “<a href="https://doi.org/10.3389/fpsyg.2018.02132" target="_blank" rel="noopener noreferrer">Can Simulator Sickness Be Avoided? A Review on Temporal Aspects of Simulator Sickness</a>”, Frontiers in Psychology 9:2132, 2018. Accessed 15 Nov 2026.</li>
+          <li id="src-52">N. Smolyanskiy, M. Gonzalez-Franco, “<a href="https://doi.org/10.3389/frobt.2017.00011" target="_blank" rel="noopener noreferrer">Stereoscopic First Person View System for Drone Navigation</a>”, Frontiers in Robotics and AI 4:11, 2017. Accessed 15 Nov 2026.</li>
+          <li id="src-53">NHS, “<a href="https://www.nhs.uk/medicines/promethazine/" target="_blank" rel="noopener noreferrer">Promethazine</a>”, with the cinnarizine and hyoscine hydrobromide pages, nhs.uk. Accessed 15 Nov 2026.</li>
+          <li id="src-54">Meta Platforms, “<a href="https://www.meta.com/legal/quest/health-and-safety-warnings/quest-3s/" target="_blank" rel="noopener noreferrer">Health and Safety Warnings: Meta Quest 3S</a>” (India storefront), meta.com. Accessed 15 Nov 2026. (A VR headset, used here as a general reference.)</li>
+          <li id="src-55">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Goggles_N3/DJI_Goggles_N3_Safety_Guidelines_30L.pdf" target="_blank" rel="noopener noreferrer">DJI Goggles N3 Safety Guidelines v1.0</a>”, and the matching DJI Goggles 3 Safety Guidelines. Accessed 15 Nov 2026.</li>
+          <li id="src-56">US National Weather Service (El Paso), “<a href="https://www.weather.gov/media/epz/wxcalc/wetBulbTdFromRh.pdf" target="_blank" rel="noopener noreferrer">Wet-bulb Temperature and Dewpoint Temperature from Air Temperature and Relative Humidity</a>”, weather.gov. Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="radio-video-goggles/link-budget.model.js"></script>
+<script src="radio-video-goggles/link-budget.js"></script>
+</body>
+</html>

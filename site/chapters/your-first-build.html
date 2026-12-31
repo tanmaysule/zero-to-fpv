@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first build, step by step · Zero to FPV</title>
+<meta name="description" content="This guide’s default first build, a sub-250 g 3-inch analog quad: Indian parts and prices, the 250 g weight budget, soldering, wiring, a safe first power-up, Betaflight setup, and how many hours it really takes.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/your-first-build.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="your-first-build">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part F · Building your own</span><span aria-hidden="true">·</span><span>Chapter 15</span></p>
+        <h1>Your first build, step by step</h1>
+        <p class="lede">From a box of parts to a tested quad that weighs 250 g or less: this guide’s default first build, its parts in Indian shops, soldering, wiring, a safe first power-up, Betaflight setup, and how many hours it really takes.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 29 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Know the default first build, a sub-250 g 3-inch analog quad: its parts and prices in India, and what changes from a 5-inch.</li>
+            <li>Plan your own build’s hours and calendar weeks with a calculator.</li>
+            <li>See what connects to what on an all-in-one board, and why the receiver wires cross.</li>
+            <li>Run the first power-up safely: props off, multimeter first, battery through a smoke stopper set to 1 A.</li>
+            <li>Set it up in Betaflight, weigh it under 250 g, and know why it waits for a UIN before it flies.</li>
+          </ul>
+          <p class="learn__answers">Answers your question: “Should I build one myself? How long would it take me to build one?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture the moment you are working towards: goggles on, a ridge above a valley, and a drone you <em>made</em> lifting off in front of you. That moment feels different when you know every wire inside the machine. It also feels different when the thing will not even arm, and you do not know why.</p>
+      <p>This chapter walks you through the first build this guide recommends, a 3-inch quad of 250 g or less, from a box of parts to a quad wired, set up and tested on the bench. It assumes you have read <a href="should-you-build.html">Should you build?</a> Where the web has an excellent guide, we point you to it; where it does not, mostly the India side, we fill the gap.</p>
+
+      <h2 id="short-answer">Should you build one, and how long will it take?</h2>
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Short answer</p>
+        <p>Yes, build, after the simulator and some soldering practice. This guide’s default first build, a <strong>sub-250 g 3-inch analog quad (Build B)</strong>, takes about <strong>3–7 hours at the bench</strong> (time spent assembling and setting it up), plus debugging: allow a weekend. A first 5-inch takes about 8–20 hours. Either comes after 3–6 hours of soldering practice. In India that is about <strong>2–4 weeks</strong> on the calendar with parts in stock, or 3–11 weeks if some parts come by post. You can build it now; flying it waits for a registration number (UIN).</p>
+      </div>
+      <p>Building is a learning choice, not a way to save money. The hours depend mostly on how much soldering the build needs:</p>
+
+      <div class="table-wrap"><table class="table">
+        <caption>Bench hours for a first build: assembly plus setup and bench tests (our estimate from the research, for a first-timer who has practised soldering and follows a good written guide)</caption>
+        <thead><tr><th scope="col">Build</th><th scope="col" class="num">Solder joints</th><th scope="col" class="num">Bench hours</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Whoop, motors plug in</th><td class="num">0–2</td><td class="num">2–5 h</td></tr>
+          <tr><th scope="row">Whoop, motors soldered</th><td class="num">about 14</td><td class="num">3–7 h</td></tr>
+          <tr><th scope="row">3-inch on one board (Build B)</th><td class="num">12 small, plus leads</td><td class="num">3–7 h, fiddlier</td></tr>
+          <tr><th scope="row">5-inch, digital video</th><td class="num">about 20</td><td class="num">8–20 h</td></tr>
+          <tr><th scope="row">5-inch, analog video</th><td class="num">about 27</td><td class="num">8–20 h</td></tr>
+        </tbody>
+      </table></div>
+      <p>Add 0 to 10 hours or more for debugging. The fixes themselves are usually quick, but finding the fault can take days.<a class="cite" href="#src-1">[1]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“A first-timer builds a quad in an afternoon.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>One shop once claimed 2–3 hours for a first 5-inch (no longer on its page); an expert says a first build “may take hours, or even days”. Plan a weekend for Build B, after practice.<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-1">[1]</a></p></div>
+        </div>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Is building worth it? The evidence</summary>
+        <div class="deeper__body">
+          <p>One expert’s October 2026 comparison found a ready-to-fly-style 5-inch analog kit slightly cheaper ($236.99) than the parts for a branded build ($256.16).<a class="cite" href="#src-3">[3]</a> In India that shortcut is closed: a complete drone, however it is sold, may not be imported (since 9 February 2022).<a class="cite" href="#src-4">[4]</a> The “$100 build” is gone too: the cheapest 5-inch parts list abroad is now $170.66.<a class="cite" href="#src-3">[3]</a></p>
+          <p>People without an electronics background do learn to build. In a 2020 survey of 515 pilots, 147 (about 29%) had none, and every one of them had built at least one drone. The survey is self-selected, so it shows that beginners <em>can</em> learn, not how many give up.<a class="cite" href="#src-5">[5]</a> For scale, an expert assembled a tiny whoop with plug-in motors in about 23 minutes.<a class="cite" href="#src-6">[6]</a></p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article and video · Oct 2026</span></p>
+            <p class="link-card__title"><a href="https://www.fpvknowitall.com/betafpv-matrix-p1-whoop-build/" target="_blank" rel="noopener noreferrer">I Built a BetaFPV Matrix P1 Whoop. How Much Slower Is Digital?</a></p>
+            <p class="link-card__meta">Joshua Bardwell (FPV Know-It-All) · October 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>It shows how small a whoop build is, and the slips even an expert makes on a first build of a new kit.</dd></div>
+              <div><dt>Look for</dt><dd>The plug-in versus soldered motors trade-off, and the motor-rotation check he skipped.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>US shop links, and a whoop kit; in India this guide’s whoop is a ready-made kit and your build is Build B.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>Follow the path this guide is built around: the simulator now, then the Aquila20 whoop bought in India (indoors only, and only if you accept that indoor flying is legally unsettled), then Build B, built now and flown once it holds a UIN. Do not make a 5-inch your first-ever soldering job.</p>
+      </div>
+
+      <h2 id="default-build">The first build this guide recommends: a sub-250 g 3-inch</h2>
+      <p>This guide’s default first build is <strong>Build B, a 3-inch analog quad that weighs 250 g or less</strong> with its battery. Why it comes first:</p>
+      <ul>
+        <li><strong>The law favours it.</strong> At 250 g or less it is a <a class="term" data-term="nano-drone" href="../reference/glossary.html#term-nano-drone">nano</a> drone: no type certificate, pilot certificate or third-party insurance, and goggle flying is not prohibited. A 5-inch (about 550–576 g) is micro, where goggles alone fail the “model” line-of-sight condition (our reading).<a class="cite" href="#src-7">[7]</a></li>
+        <li><strong>It is cheap to crash and cheap to park.</strong> Its analog camera and video transmitter cost about ₹5,400 (a DJI O4 Pro alone is ₹24,750), it uses the whoop kit’s analog goggles, and all its parts come to about ₹31,000–32,000 while registration is shut.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-10">[10]</a></li>
+      </ul>
+      <p>The price: it is fiddlier than a 5-inch (small pads, one board, a tight weight budget), and analog footage is low-resolution; the sharp scenic camera comes later, as Build A.</p>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Build now, fly later</span></p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India’s Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has “temporarily suspended” registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA’s drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+      <p>Build B stays nano only while its maximum all-up weight, battery and anything it carries included, is 250 g or less (Rule 5); above that, up to 2 kg, it is micro.<a class="cite" href="#src-7">[7]</a></p>
+
+      <h3 id="parts">Build B, part by part</h3>
+      <p><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span></p>
+      <div class="table-wrap"><table class="table">
+        <caption>Build B parts in Indian shops (₹ including GST; read on 27 Nov 2026 unless marked; stock changes daily)</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col">Pick, shop and stock</th><th scope="col" class="num">₹</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Frame</th><td>HSKRC 3-inch 140 mm (32 g). Robu, in stock. Its stack and motor holes are not stated: confirm 25.5 mm (or 20×20) and 9×9 mm before buying, or import one frame on its own.<a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-12">[12]</a></td><td class="num">1,261</td></tr>
+          <tr><th scope="row">Motors ×4</th><td>RCINPOWER GTS V3 1404 3850 KV. FPV Guru, “2 in stock”.<a class="cite" href="#src-13">[13]</a></td><td class="num">7,145</td></tr>
+          <tr><th scope="row">Flight controller and ESCs</th><td>SpeedyBee F405 AIO V2 35A, one board, 3–6S. TujoRC, in stock. Discontinued by its maker but still sold.<a class="cite" href="#src-14">[14]</a><a class="cite" href="#src-15">[15]</a></td><td class="num">9,499</td></tr>
+          <tr><th scope="row">Camera</th><td>Analog 1200 TVL, 2.1 mm lens (generic, Robocraze) or Caddx Ant (FPV Guru), 15 Nov. Must fit the 19 mm mount.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-16">[16]</a></td><td class="num">1,543–1,845</td></tr>
+          <tr><th scope="row">Video transmitter</th><td>HGLRC Zeus 800 mW, <strong>set to 25 mW</strong>, plus a small 5.8 GHz antenna (about ₹200, our estimate). Robocraze, “only 3 left”.<a class="cite" href="#src-9">[9]</a></td><td class="num">3,843</td></tr>
+          <tr><th scope="row">Receiver</th><td>SpeedyBee Nano, 2.4 GHz ExpressLRS. TujoRC, 15 Nov.<a class="cite" href="#src-17">[17]</a></td><td class="num">1,399</td></tr>
+          <tr><th scope="row">Props ×3 sets</th><td>3-inch tri-blade. None found in Indian shops on 27 Nov: <strong>import them on their own</strong>.<a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-19">[19]</a></td><td class="num">about 600–900</td></tr>
+          <tr><th scope="row">Batteries ×2</th><td>Tattu R-Line V5 4S 850 mAh, XT30 plug, 100 g each. TujoRC, in stock.<a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-21">[21]</a></td><td class="num">4,598</td></tr>
+          <tr><th scope="row">Small parts</th><td>XT30 lead, capacitor, battery strap, screws, heat-shrink (our estimate).</td><td class="num">about 700</td></tr>
+          <tr><th scope="row">Total</th><td>Parts only</td><td class="num"><strong>about 31,000–32,000</strong></td></tr>
+        </tbody>
+      </table></div>
+      <p>Add tools (₹5,900–9,650) and a 4S charger (₹3,399–5,499; it needs a LiHV mode only for LiHV packs): about <strong>₹40,000–47,000</strong> for this step, plus a LiPo bag. The whole analog path, radio, simulator and whoop kit included, is about ₹88,000–1.02 lakh (<a href="what-it-costs.html">What it costs in ₹</a>).</p>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Buy here, import that</span></p>
+        <p>Buy the LiPos in India: makers such as BetaFPV and RadioMaster won’t post LiPos to India.<a class="cite" href="#src-22">[22]</a><a class="cite" href="#src-23">[23]</a> Import only what Indian shops lack (3-inch props, and a frame if the HSKRC does not fit), as <em>single parts, not a set</em>: a complete drone, assembled, part-built or as a complete kit, may not be imported, at any weight.<a class="cite" href="#src-4">[4]</a> The rules are below and in <a href="buying-and-importing.html">Buying in India, importing, and what a friend can bring</a>.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Importing single parts: the rules</summary>
+        <div class="deeper__body">
+          <p>The ban on complete drones dates from 9 February 2022 and has no weight exception. Single parts are “Free” to import, and duty applies. A full matched set of parts in one parcel may be treated as a knocked-down drone (this is unsettled), so never order frame, motors, board and video together from one foreign shop.<a class="cite" href="#src-4">[4]</a> Courier and postal imports need one ID that shows both your identity and address (Aadhaar, passport, PAN or voter ID), and a courier parcel not cleared within 30 days of arrival can be sold or disposed of after a notice.<a class="cite" href="#src-24">[24]</a><a class="cite" href="#src-25">[25]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Money <span>Fit-checks we could not do</span></p>
+        <p>Before ordering, check the frame’s stack and motor holes, the camera’s width (19 mm mount), the Zeus’s 20×20 mount and antenna connector, and the Zeus’s input voltage (<a href="#wiring-video">the voltage trap</a>).</p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · Oct 2025</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/best-3inch-micro-fpv-drone/" target="_blank" rel="noopener noreferrer">Which 3-Inch Micro FPV Drone with DJI O4 Should I Buy?</a></p>
+        <p class="link-card__meta">Oscar Liang · 10 October 2025</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The clearest guide to the 3-inch class: why 1404 motors suit cruising, which motor speed (KV) suits 4S, and real weights.<a class="cite" href="#src-26">[26]</a></dd></div>
+          <div><dt>Look for</dt><dd>How close ready-made 3-inch quads sit to 250 g with a battery.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Ready-made quads with DJI video, not a build; US shops and affiliate links.</dd></div>
+        </dl>
+      </article>
+
+      <h3 id="weight-budget">The weight budget: the battery decides the class</h3>
+      <p>Nano means 250 g or less <a class="term" data-term="all-up-weight" href="../reference/glossary.html#term-all-up-weight">all-up weight</a>: the whole quad with its battery. On a 5-inch nobody notices 10 g; here 10 g can change your legal class. Our estimate for Build B:</p>
+      <div class="table-wrap"><table class="table">
+        <caption>Build B weight budget in grams (makers’ and shops’ figures; “est.” marks our estimates)</caption>
+        <thead><tr><th scope="col">Part</th><th scope="col" class="num">Grams</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Frame</th><td class="num">32</td></tr>
+          <tr><th scope="row">Motors ×4</th><td class="num">36</td></tr>
+          <tr><th scope="row">All-in-one board</th><td class="num">13.6</td></tr>
+          <tr><th scope="row">Camera, VTX and antenna</th><td class="num">about 11 (est.)</td></tr>
+          <tr><th scope="row">Receiver, one set of props, leads, XT30, capacitor, strap, screws</th><td class="num">about 21 (est.)</td></tr>
+          <tr><th scope="row">Dry weight</th><td class="num"><strong>about 114</strong></td></tr>
+          <tr><th scope="row">With a Tattu 4S 850 (100 g)</th><td class="num"><strong>about 214</strong> (205–225)</td></tr>
+          <tr><th scope="row">With a lighter 4S 680 LiHV (64.2 g)</th><td class="num">about 178</td></tr>
+        </tbody>
+      </table></div>
+      <p>That leaves a margin of roughly 25–45 g.<a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-27">[27]</a> Our estimates are good to about ±10 g, so <strong>weigh, don’t add up</strong>, on a kitchen scale that reads to 1 g. Every extra (a GPS, an ND filter, a bigger antenna) eats the margin.</p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“My 3-inch is sub-250 because its frame is light.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>The battery decides. A well-known 3-inch weighs about 245 g on a 67 g pack and about 278 g on a 100 g 4S 850: micro.<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-21">[21]</a> Fly only packs that keep <em>your</em> quad at 250 g or less.</p></div>
+        </div>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> One quad, two classes? And why not Li-ion?</summary>
+        <div class="deeper__body">
+          <p>The Rules speak of <em>maximum</em> all-up weight.<a class="cite" href="#src-7">[7]</a> How DGCA would treat a quad that is nano on one pack and micro on another is not settled in anything we found, so the safe course is to own and fly only packs that keep it under 250 g. A 4S Li-ion pack, which promises long flights, weighs about 214 g on its own: Build B would become a micro drone of about 330 g, and its small 1404 motors are the wrong match for that weight.</p>
+        </div>
+      </details>
+
+      <h3 id="what-differs">What changes from a 5-inch build</h3>
+      <ul>
+        <li><strong>One <a class="term" data-term="aio" href="../reference/glossary.html#term-aio">all-in-one (AIO)</a> board</strong> instead of a two-board stack: fewer joints, but its small motor pads lift if heated too long, and one burnt motor driver means a whole new board.<a class="cite" href="#src-29">[29]</a></li>
+        <li><strong>An <a class="term" data-term="xt30" href="../reference/glossary.html#term-xt30">XT30</a> battery lead and 4S packs</strong> (16.8 V full), not XT60 and 6S (25.2 V).</li>
+        <li><strong>A fine-tip iron</strong> for the small pads, alongside a mains iron for the battery lead.</li>
+        <li><strong>A smoke stopper set to 1 A</strong> for the first power-up, rated for 4S.</li>
+        <li><strong>A weigh-in</strong> (250 g or less), and <strong>the video transmitter at 25 mW</strong> on a lawful channel before any power-up.</li>
+      </ul>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Later: Build A, the digital scenic camera</summary>
+        <div class="deeper__body">
+          <p>Build A swaps the analog camera and VTX for a DJI O4 Air Unit Pro (32 g, records 4K to its own card) and flies on a 4S 680 mAh LiHV pack, for about 217 g (209–229 g).<a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-27">[27]</a> Its parts cost about ₹53,000–55,000, and it needs DJI goggles at about ₹33,000–48,000; the motors, receiver and tools can move across from Build B. On a 100 g Tattu 850 it would weigh about 253 g: micro. Only the O4 Pro takes 4S battery voltage; the lighter O4 and O4 Wide accept at most 13.2 V.<a class="cite" href="#src-30">[30]</a> Set DJI units to CE mode (25 mW at 5.8 GHz); an unactivated O4 is capped at 20 mW with locked menus, and unofficial “unlock” files for DJI goggles may not be legal in India, so do not apply them.<a class="cite" href="#src-31">[31]</a> Go digital once Build B holds a UIN and flies the <a href="learning-to-fly.html">Learning to fly</a> checks cleanly, and before your first scenic trip.</p>
+        </div>
+      </details>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The 5-inch alternative</summary>
+        <div class="deeper__body">
+          <p><strong>This is the documented alternative, not the default.</strong> A 5-inch is easier to build (big pads, the best-documented builds), every part was in Indian stock in November 2026, and it copes better with wind and altitude. But at about 550–576 g it is a micro drone. The Rules require third-party insurance for micro drones (Rule 44); we found no enforcement against hobbyists. Goggles alone fail the “model” line-of-sight condition, and goggles with a spotter is legally unsettled.<a class="cite" href="#src-7">[7]</a> Registration is blocked for both sizes alike. Consider it if 3-inch frames or props stay unobtainable for weeks.</p>
+          <div class="table-wrap"><table class="table">
+            <caption>5-inch analog parts (₹ including GST, read 15 Nov 2026)</caption>
+            <thead><tr><th scope="col">Part</th><th scope="col" class="num">₹</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">TBS Source One V6 frame</th><td class="num">3,999<a class="cite" href="#src-32">[32]</a></td></tr>
+              <tr><th scope="row">GEPRC Taker F405 60A V2 stack</th><td class="num">7,499<a class="cite" href="#src-33">[33]</a></td></tr>
+              <tr><th scope="row">iFlight XING-E Pro 2207 1800 KV motors ×4</th><td class="num">6,300</td></tr>
+              <tr><th scope="row">Zeus VTX, analog camera, ELRS receiver (as Build B)</th><td class="num">6,741</td></tr>
+              <tr><th scope="row">Tattu R-Line 6S 1200 mAh battery</th><td class="num">3,999<a class="cite" href="#src-34">[34]</a></td></tr>
+              <tr><th scope="row">Props, antenna, strap, capacitor, XT60, wire</th><td class="num">about 1,300</td></tr>
+              <tr><th scope="row">Total, one battery</th><td class="num"><strong>about 29,800</strong></td></tr>
+            </tbody>
+          </table></div>
+          <p>With a second battery and spare props it is about ₹34,500; a digital 5-inch with an O4 Air Unit Pro and two packs is about ₹57,200.<a class="cite" href="#src-10">[10]</a> All-in, with radio, goggles, charger, tools and simulator, we estimate about ₹59,000–74,000 for analog and ₹1.16–1.33 lakh for digital.</p>
+          <p><strong>What is different:</strong> a stack (a separate flight controller and 4-in-1 ESC joined by a short cable) instead of one board; an <a class="term" data-term="xt60" href="../reference/glossary.html#term-xt60">XT60</a> lead on <a class="term" data-term="awg" href="../reference/glossary.html#term-awg">14 AWG</a> wire, about 9–10 cm long in one expert’s build; a 35 V, 1,000 µF capacitor for 6S; a smoke stopper at 2 A; a mains iron (a fine tip struggles on its big pads); and 8–20 hours at the bench.<a class="cite" href="#src-1">[1]</a> The steps below work for it too: where they say XT30, 4S and 1 A, read XT60, 6S and 2 A.</p>
+          <p>Full parts lists, weights and fit-checks are in the research library’s <a href="../library/reference-builds-2026.html">Reference builds, November 2026</a> (there the 5-inch analog is called Build A and the digital Build B).</p>
+        </div>
+      </details>
+
+      <h2 id="how-long">How long, really? Try your own plan</h2>
+      <p>Chapter 14’s planner added up rupees. This one shows what stretches the calendar: your weekly hours, imports, and one faulty part. Change one thing at a time.</p>
+
+      <figure class="widget" id="build-planner" aria-labelledby="build-planner-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="build-planner-title">Build-time planner: hours at the bench and weeks on the calendar</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: this guide’s default first build, a sub-250 g 3-inch on an all-in-one board, needs about 3 to 7 hours at the bench plus debugging (allow a weekend); a first 5-inch about 8 to 20 hours; both after 3 to 6 hours of soldering practice. With everything in stock in India that is about 2 to 4 calendar weeks; with parts imported by post, 3 to 11 weeks. Flying waits for a UIN.</p>
+        <figcaption>Try: switch “Where the parts come from” from Indian shops to post, then drop your weekly hours from 6 to 3. The wait for parts hides your soldering practice, but a thin weekly schedule stretches everything else. It starts at 6 hours a week, the lower end of the research’s 6–9; the chart shows the longest case.</figcaption>
+      </figure>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Where the weeks come from</summary>
+        <div class="deeper__body">
+          <p>The model is simple. The calendar is the wait for parts (during which you practise soldering), then customs and ID checks for imports, then your bench hours divided by the hours you spare each week, then small fixes.</p>
+          <div class="table-wrap"><table class="table">
+            <caption>Calendar weeks to a finished quad (our model; customs time is an assumption)</caption>
+            <thead><tr><th scope="col">Where the parts come from</th><th scope="col" class="num">Weeks</th><th scope="col">What dominates</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Indian shops, in stock</th><td class="num">about 2–4</td><td>Same-day dispatch before 3 pm at one large retailer; allow about 1–7 days for delivery (our estimate)<a class="cite" href="#src-35">[35]</a></td></tr>
+              <tr><th scope="row">Single parts by express import</th><td class="num">about 2–7.5</td><td>Stores quote 5–10 days; one pauses express to India<a class="cite" href="#src-22">[22]</a><a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-23">[23]</a></td></tr>
+              <tr><th scope="row">Single parts by postal import</th><td class="num">about 3–11</td><td>Stores quote 10–35 working days<a class="cite" href="#src-22">[22]</a><a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-23">[23]</a></td></tr>
+            </tbody>
+          </table></div>
+          <p>A part that turns out faulty adds about a week if you can replace it from Indian stock, 1½ to 3½ weeks by express and 2 to 8½ weeks by post, plus any customs hold.</p>
+        </div>
+      </details>
+
+      <h2 id="stages">The build in stages</h2>
+      <p>Every first build follows the same arc. Each stage has one job; do not move on until it is done.</p>
+      <ol class="steps">
+        <li><p class="steps__title">Stage 0: Tools and soldering practice</p><p>Practise on scrap while the parts are on their way.</p></li>
+        <li><p class="steps__title">Stage 1: Test, plan and dry-fit</p><p>Plug the <a class="term" data-term="flight-controller" href="../reference/glossary.html#term-flight-controller">flight controller</a> board into a computer by USB, with a real data cable, <em>before</em> soldering anything, so a dead board shows up early.<a class="cite" href="#src-1">[1]</a> Lay the parts on the frame to judge wire lengths.</p></li>
+        <li><p class="steps__title">Stage 2: Power wiring</p><p>XT30 lead and capacitor on the battery pads: the biggest joints.</p></li>
+        <li><p class="steps__title">Stage 3: Motors and signal wires</p><p>Twelve small motor joints, then receiver, camera and video wires.</p></li>
+        <li><p class="steps__title">Stage 4: Inspect and test for shorts</p><p>Look, then the multimeter. No battery yet.</p></li>
+        <li><p class="steps__title">Stage 5: First power-up</p><p>Props off, smoke stopper at 1 A.</p></li>
+        <li><p class="steps__title">Stage 6: Configure and bench-test</p><p>Betaflight, radio, motors, failsafe, video at 25 mW. Props still off.</p></li>
+        <li><p class="steps__title">Stage 7: Weigh it, and write to DGCA</p><p>250 g or less with its pack; then ask about registration.</p></li>
+        <li><p class="steps__title">Stage 8: First hover, once it holds a UIN</p><p>Props on, low and short, in a green zone.</p></li>
+      </ol>
+
+      <h2 id="tools">Tools, and a safe bench</h2>
+      <p>A first-build toolkit costs about ₹5,900 (bare minimum) to ₹9,650 (recommended) from in-stock Indian listings.<a class="cite" href="#src-37">[37]</a><a class="cite" href="#src-38">[38]</a><a class="cite" href="#src-39">[39]</a> For Build B you need: a temperature-controlled mains <a class="term" data-term="soldering-iron" href="../reference/glossary.html#term-soldering-iron">soldering iron</a> for the battery lead, a fine-tip iron for the small pads, leaded rosin-core solder, <a class="term" data-term="flux" href="../reference/glossary.html#term-flux">flux</a> and wick, a <a class="term" data-term="multimeter" href="../reference/glossary.html#term-multimeter">multimeter</a>, a <a class="term" data-term="smoke-stopper" href="../reference/glossary.html#term-smoke-stopper">smoke stopper</a> with an XT30 lead, small hex drivers and tweezers, and a 1 g scale. The one item you must not skimp on is the iron. Full priced kit: <a href="should-you-build.html#toolkit">chapter 14</a>.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The tool list, with prices and what to look for</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Essential tools and what to look for (₹ prices from shops’ own listings, November 2026)</caption>
+            <thead><tr><th scope="col">Tool, and what to look for</th><th scope="col" class="num">Example price</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Soldering iron (mains): temperature-controlled, 60 W or more, reaches at least 400 °C, swappable tips<a class="cite" href="#src-40">[40]</a></th><td class="num">₹2,150 (a mains iron rated 220 V, up to 65 W)<a class="cite" href="#src-38">[38]</a></td></tr>
+              <tr><th scope="row">Fine-tip iron, for 3-inch and smaller: a small tip for small board pads; struggles on big joints; needs a USB-C charger of 100 W or more<a class="cite" href="#src-41">[41]</a></th><td class="num">₹1,999 (Miniware TS21)<a class="cite" href="#src-42">[42]</a></td></tr>
+              <tr><th scope="row">Solder: 63/37 or 60/40 leaded, rosin-core, 0.6–0.8 mm<a class="cite" href="#src-40">[40]</a></th><td class="num">₹358 for 50 g<a class="cite" href="#src-37">[37]</a></td></tr>
+              <tr><th scope="row">Flux pen, copper wick for removing solder, brass tip cleaner</th><td class="num">₹164 flux pen; ₹15–28 wick<a class="cite" href="#src-37">[37]</a></td></tr>
+              <tr><th scope="row">Multimeter: a continuity buzzer and DC volts</th><td class="num">₹834<a class="cite" href="#src-43">[43]</a></td></tr>
+              <tr><th scope="row">Smoke stopper: electronic trip, with XT60 and XT30 leads (Build B uses XT30)</th><td class="num">₹1,399<a class="cite" href="#src-39">[39]</a></td></tr>
+              <tr><th scope="row">Hex drivers (1.5, 2.0 and 2.5 mm), flush cutters, fine tweezers, heat-shrink</th><td class="num">₹1,999 for a hex-driver set; ₹200–300 each for small tools<a class="cite" href="#src-44">[44]</a><a class="cite" href="#src-37">[37]</a></td></tr>
+              <tr><th scope="row">1 g scale, to weigh Build B with its pack</th><td class="num">price not checked</td></tr>
+            </tbody>
+          </table></div>
+          <p>FPV-branded portable irons cost about 1.7 to 1.9 times their US price here (₹6,499–7,402 on 27 Nov 2026, against about ₹3,900 at about ₹93 per US$, before US tax, shipping and import costs).<a class="cite" href="#src-45">[45]</a><a class="cite" href="#src-35">[35]</a><a class="cite" href="#src-46">[46]</a> The small TS21 is the exception worth buying for Build B, but its tiny tip needed so long on a big XT60 pad that the pad overheated, so keep the mains iron for battery leads.<a class="cite" href="#src-41">[41]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Do not buy the cheapest iron</span></p>
+        <p>The cheapest irons in the Indian shops we checked are plain, unregulated 25–35 W models at ₹89–434. They cannot heat battery pads properly.<a class="cite" href="#src-37">[37]</a><a class="cite" href="#src-40">[40]</a> A temperature-controlled mains iron at about ₹2,150 is the best value we found. Check it is rated for Indian mains (220–230 V); a 110–120 V iron must never be plugged in here.<a class="cite" href="#src-38">[38]</a></p>
+      </div>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Fumes, heat and your hands</span></p>
+        <p>Most soldering smoke is burning flux, and the UK Health and Safety Executive names flux fume a top cause of occupational asthma.<a class="cite" href="#src-47">[47]</a> Solder by an open window with a fan pulling the fume away from your face, never in a closed air-conditioned room. Wash your hands afterwards, keep food off the bench, and rest the iron in its stand.</p>
+      </div>
+
+      <h2 id="soldering">Learn to solder before you touch the flight controller</h2>
+      <p>Soldering melts a metal that acts as glue and conductor, so a wire and a copper pad become one piece. A good joint is smooth, slightly concave and wets both wire and pad; visible strands mean too little solder. Judge shape and wetting, not shine alone.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-48">[48]</a></p>
+      <h3 id="solder-method">The method</h3>
+      <ol class="steps">
+        <li><p class="steps__title">Prepare</p><p>Secure the board and mask nearby parts with Kapton or masking tape, because hot solder can spit.<a class="cite" href="#src-48">[48]</a></p></li>
+        <li><p class="steps__title">Strip and <a class="term" data-term="tinning" href="../reference/glossary.html#term-tinning">tin</a> the wire</p><p>Strip only about 2 mm for motor wires, twist the strands and coat the end with solder.<a class="cite" href="#src-1">[1]</a></p></li>
+        <li><p class="steps__title">Tin the pad</p><p>Add flux and a small dome of solder.</p></li>
+        <li><p class="steps__title">Join</p><p>Lay the wire on the pad and heat both until they flow together. Remove the iron and hold the wire perfectly still until the solder sets.</p></li>
+        <li><p class="steps__title">Inspect</p><p>Use a magnifier, give a gentle tug, and look for <a class="term" data-term="solder-bridge" href="../reference/glossary.html#term-solder-bridge">bridges</a> to the next pad.</p></li>
+      </ol>
+      <p><strong>Big pads and small pads need opposite habits.</strong> The battery pads are joined to large copper areas that pull heat away: they need a broad tip, an iron at full power and plenty of flux. The small motor and signal pads on an all-in-one board need a quick touch with a fine tip. Held too long, they lift off the board, and low heat makes this worse, because the iron must stay on longer.<a class="cite" href="#src-49">[49]</a><a class="cite" href="#src-48">[48]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“If the solder will not melt, turn the temperature up.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Heat <em>delivery</em> matters more than the number on the display. Clean the tip, add flux and use enough power first. Low heat held for long can lift pads, and so can over-heating.<a class="cite" href="#src-49">[49]</a><a class="cite" href="#src-48">[48]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="practice">A three-session practice plan</h3>
+      <p>Every guide says to learn on scrap, never on the real board; none says for how long, so this plan is our proposal.</p>
+      <ol class="steps">
+        <li><p class="steps__title">Session 1 (1–2 h): basics</p><p>Tin wires and pads, then join thin signal wire to pads.</p></li>
+        <li><p class="steps__title">Session 2 (1–2 h): small pads and rework</p><p>Quick joints with the fine tip onto small pads, then motor wire, then removing solder with wick.</p></li>
+        <li><p class="steps__title">Session 3 (1–2 h): big joints</p><p>Solder a battery plug (XT30 or XT60) onto thick wire (a spare XT60 pair costs about ₹29), and make one joint onto a large copper area.<a class="cite" href="#src-37">[37]</a></p></li>
+      </ol>
+      <p><strong>Ready when:</strong> ten joints in a row pass the five-step inspection with no lifted pad, and battery-size joints flow within a few seconds. The gate is our estimate.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go watch this <span class="badge">Video · 50 min</span></p>
+        <p class="link-card__title"><a href="https://www.youtube.com/watch?v=GoPT69y98pY" target="_blank" rel="noopener noreferrer">Most FPV pilots need to watch this soldering tutorial</a></p>
+        <p class="link-card__meta">Joshua Bardwell · Published November 2021</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Close-up footage of iron choice, flux, tip care, wire prep and good versus bad joints, which is hard to put in words.<a class="cite" href="#src-50">[50]</a></dd></div>
+          <div><dt>Look for</dt><dd>How the solder flows onto both surfaces at once, and how clean and bright the tip stays.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Product picks are dated and links are US-based; the technique is not dated.</dd></div>
+        </dl>
+      </article>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The common joint faults, at a glance</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Joint faults: look, cause and fix</caption>
+            <thead><tr><th scope="col">Fault</th><th scope="col">Looks like</th><th scope="col">Fix</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><a class="term" data-term="cold-joint" href="../reference/glossary.html#term-cold-joint">Cold joint</a></th><td>Grainy, dull, lumpy</td><td>Reheat with flux and a bigger tip or more power</td></tr>
+              <tr><th scope="row">Disturbed joint</th><td>Frosted, crystalline</td><td>Reheat and hold still while it sets</td></tr>
+              <tr><th scope="row">Solder bridge</th><td>Two pads joined</td><td>Add flux, then use wick</td></tr>
+              <tr><th scope="row">Solder-starved</th><td>Wire strands visible</td><td>Add solder until they are covered</td></tr>
+              <tr><th scope="row">Lifted pad</th><td>Copper torn from the board</td><td>Stop. Prevention is a quick, hot-enough joint</td></tr>
+            </tbody>
+          </table></div>
+          <p>The advised iron temperature is a real disagreement between sources, from about 320 °C to 450 °C for battery pads. They agree on the principle: a powerful iron with a good, clean tip can work cooler. If solder will not flow, fix the tip, flux or power before turning the temperature up.<a class="cite" href="#src-49">[49]</a><a class="cite" href="#src-48">[48]</a></p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Guide · photos</span></p>
+            <p class="link-card__title"><a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems" target="_blank" rel="noopener noreferrer">Adafruit Guide to Excellent Soldering: Common Problems</a></p>
+            <p class="link-card__meta">Adafruit · guide edited May 2024</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>A clear photo of every fault in the table above.<a class="cite" href="#src-51">[51]</a></dd></div>
+              <div><dt>Look for</dt><dd>How a cold joint and a disturbed joint differ from a good one.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>General electronics, not FPV: drone battery pads need more heat than its examples.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h2 id="wiring">The wiring map: what connects to what</h2>
+      <p>Build B is a short list of parts joined by a few kinds of wire, much less scary as a diagram. One word first: an <a class="term" data-term="aio" href="../reference/glossary.html#term-aio">AIO</a> (all-in-one) board puts the flight controller (the brain) and four <a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESCs</a> (motor drivers) on one board. Bigger quads usually use a <a class="term" data-term="stack" href="../reference/glossary.html#term-stack">stack</a> of two boards. AIOs mean fewer joints and suit small quads.<a class="cite" href="#src-29">[29]</a></p>
+
+      <figure class="figure" id="fig-wiring">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 560" role="img" aria-labelledby="fig-wiring-t fig-wiring-d">
+            <title id="fig-wiring-t">Wiring map of Build B, a 3-inch quad on an all-in-one board</title>
+            <desc id="fig-wiring-d">Seen from above, front at the top. The camera at the front sends video to the all-in-one board in the middle. Four motors at the corners each connect to the board with three wires. Below the board, the receiver’s transmit and receive wires cross over to the board’s receive and transmit pads, and the video transmitter takes video and a control wire from the board. At the bottom, the 4S battery connects through an XT30 lead to the board’s battery pads, with a capacitor across them.</desc>
+            <text x="200" y="20" text-anchor="middle" class="t-muted">Front</text>
+            <!-- camera -->
+            <rect x="150" y="30" width="100" height="40" rx="8" class="f-paper s-ink" stroke-width="2"/>
+            <text x="200" y="56" text-anchor="middle" class="t-bold">Camera</text>
+            <path d="M200 70 V150" class="s-signal w-3"/>
+            <text x="208" y="116" class="t-muted">video</text>
+            <!-- motors, three wires each -->
+            <path d="M84 118 L130 158 M84 124 L130 164 M84 130 L130 170" class="s-accent w-2"/>
+            <path d="M316 118 L270 158 M316 124 L270 164 M316 130 L270 170" class="s-accent w-2"/>
+            <path d="M84 282 L130 242 M84 288 L130 248 M84 294 L130 254" class="s-accent w-2"/>
+            <path d="M316 282 L270 242 M316 288 L270 248 M316 294 L270 254" class="s-accent w-2"/>
+            <circle cx="60" cy="110" r="28" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="340" cy="110" r="28" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="60" cy="300" r="28" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="340" cy="300" r="28" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="60" y="116" text-anchor="middle" class="t-bold">M4</text>
+            <text x="340" y="116" text-anchor="middle" class="t-bold">M2</text>
+            <text x="60" y="306" text-anchor="middle" class="t-bold">M3</text>
+            <text x="340" y="306" text-anchor="middle" class="t-bold">M1</text>
+            <text x="10" y="200" class="t-muted">3 wires</text>
+            <text x="10" y="220" class="t-muted">each</text>
+            <!-- the all-in-one board -->
+            <rect x="130" y="150" width="140" height="120" rx="8" class="f-soft s-ink" stroke-width="2"/>
+            <text x="200" y="202" text-anchor="middle" class="t-bold">AIO board</text>
+            <text x="200" y="226" text-anchor="middle">FC + 4 ESCs</text>
+            <!-- receiver: TX and RX cross -->
+            <path d="M232 270 L314 380" class="s-accent w-3"/>
+            <path d="M256 270 L290 380" class="s-accent w-3"/>
+            <text x="228" y="292" text-anchor="end" class="t-accent">RX</text>
+            <text x="262" y="292" class="t-accent">TX</text>
+            <text x="284" y="374" text-anchor="end" class="t-accent">RX</text>
+            <text x="320" y="374" class="t-accent">TX</text>
+            <rect x="250" y="380" width="135" height="56" rx="8" class="f-paper s-ink" stroke-width="2"/>
+            <text x="317" y="404" text-anchor="middle" class="t-bold">Receiver</text>
+            <text x="317" y="426" text-anchor="middle">ELRS 2.4 GHz</text>
+            <!-- video transmitter -->
+            <path d="M168 270 L110 380" class="s-signal w-3"/>
+            <text x="146" y="330" class="t-muted">video + UART</text>
+            <path d="M30 380 V354" class="s-ink w-2"/>
+            <circle cx="30" cy="349" r="5" class="f-none s-ink" stroke-width="2"/>
+            <rect x="15" y="380" width="135" height="56" rx="8" class="f-paper s-ink" stroke-width="2"/>
+            <text x="82" y="404" text-anchor="middle" class="t-bold">VTX</text>
+            <text x="82" y="426" text-anchor="middle">set to 25 mW</text>
+            <!-- battery, XT30 lead, capacitor -->
+            <path d="M165 518 H200 V270" class="s-power w-3" fill="none"/>
+            <rect x="215" y="450" width="20" height="34" rx="5" class="f-none s-warn" stroke-width="2"/>
+            <path d="M200 458 H215 M200 476 H215" class="s-warn w-2"/>
+            <text x="243" y="466" class="t-muted">Capacitor</text>
+            <text x="243" y="486" class="t-muted">stripe to −</text>
+            <rect x="15" y="490" width="150" height="56" rx="8" class="f-paper s-power" stroke-width="2"/>
+            <text x="90" y="514" text-anchor="middle" class="t-bold">4S LiPo</text>
+            <text x="90" y="536" text-anchor="middle">XT30 plug</text>
+            <text x="208" y="540" class="t-muted">XT30 lead</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Build B from above, front at the top. The thick line is power, with the capacitor across the battery pads. Each motor takes three wires. The receiver’s TX and RX cross to the board’s RX and TX on one UART (plus 5 V and ground). The camera feeds the board, which adds the on-screen display; the VTX sends that picture to your goggles.</figcaption>
+      </figure>
+
+      <h3 id="wiring-power">Power: lead and capacitor</h3>
+      <p>The XT30 battery lead is soldered to the board’s battery pads, plus and minus the right way round. A low-ESR <a class="term" data-term="low-esr-capacitor" href="../reference/glossary.html#term-low-esr-capacitor">capacitor</a> goes across the <em>same</em> pads with the shortest possible legs. It soaks up electrical spikes from the motors, and the closer it sits, the cleaner the <a class="term" data-term="gyro" href="../reference/glossary.html#term-gyro">gyro</a> signal.<a class="cite" href="#src-52">[52]</a><a class="cite" href="#src-53">[53]</a> Its voltage rating should be 1.5 to 2 times the full pack voltage: 25 V or 35 V for 4S.<a class="cite" href="#src-52">[52]</a> The stripe marks the negative leg; a capacitor soldered backwards can fail violently. Heat-shrink the legs.<a class="cite" href="#src-52">[52]</a> Route the lead out at the rear, away from the props.<a class="cite" href="#src-28">[28]</a></p>
+      <h3 id="wiring-motors">Motors: order does not matter</h3>
+      <p>Each motor’s three wires go to its three pads on the board: quick joints with the fine tip. Which wire goes to which pad does not matter, because the direction is fixed later in software. Tape the wires to the arms so the propellers cannot cut them.<a class="cite" href="#src-1">[1]</a></p>
+      <h3 id="wiring-receiver">The receiver: cross the wires</h3>
+      <p>The receiver and the flight controller talk over a pair of wires called a <a class="term" data-term="uart" href="../reference/glossary.html#term-uart">UART</a>: one carries data out (TX), one carries it in (RX). Like two people on a phone, one’s <em>speaking</em> must go to the other’s <em>listening</em>. So the receiver’s TX goes to the board’s RX, and the receiver’s RX to its TX, both on the <em>same</em> UART number. Power is 5 V (or 4.5 V) and ground. A UART serves one device for one job.<a class="cite" href="#src-54">[54]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Connect TX to TX and RX to RX, so the labels match.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Cross them: the receiver’s TX to the board’s RX, and vice versa, on the same UART. Also avoid the pad your board maker labels for <a class="term" data-term="sbus" href="../reference/glossary.html#term-sbus">SBUS</a> (an older receiver type): on some boards it holds an ExpressLRS receiver in its firmware-update mode (solid light), so it never connects.<a class="cite" href="#src-54">[54]</a></p></div>
+        </div>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 10 min</span></p>
+        <p class="link-card__title"><a href="https://www.expresslrs.org/quick-start/receivers/wiring-up/" target="_blank" rel="noopener noreferrer">Receiver Wiring</a></p>
+        <p class="link-card__meta">ExpressLRS documentation · live page, read 27 Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The official diagrams of the TX-to-RX crossover, kept current by the people who make the firmware.</dd></div>
+          <div><dt>Look for</dt><dd>The crossover picture, and what the receiver’s light patterns mean.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>It assumes basic terms such as UART and pad.</dd></div>
+        </dl>
+      </article>
+
+      <h3 id="wiring-video">Video, and the voltage trap</h3>
+      <p>Every device needs a voltage inside its rated range: 3.3 V for the board’s own brain, 5 V for receivers and cameras, and for video transmitters whatever their maker says.<a class="cite" href="#src-1">[1]</a> On Build B the analog camera takes 5 V, ground and a video wire to the board’s camera pad. The <a class="term" data-term="vtx" href="../reference/glossary.html#term-vtx">VTX</a> takes the video from the board, and its control wire goes to a UART so Betaflight can set its channel and power.<a class="cite" href="#src-55">[55]</a></p>
+      <p><strong>Read the VTX’s own specification before wiring its power.</strong> We could not find the HGLRC Zeus’s rated input voltage, and the SpeedyBee board has no 9 V supply (an external 5/9 V module comes with it).<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-15">[15]</a> Use the 5 V pad, that module or battery voltage only as the VTX’s sheet allows. Fit the video antenna before any power-up, and keep the receiver antenna’s tip away from carbon fibre, the battery and power wires.<a class="cite" href="#src-1">[1]</a></p>
+
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Never power a VTX without its antenna</span></p>
+        <p>A video transmitter with no antenna can destroy its own amplifier within seconds. Fit the antenna first, or turn the power right down (<a class="term" data-term="pit-mode" href="../reference/glossary.html#term-pit-mode">pit mode</a>). It also overheats quickly on the bench: use a desk fan and keep tests short.<a class="cite" href="#src-56">[56]</a><a class="cite" href="#src-57">[57]</a></p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · long, 2026</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/how-to-build-fpv-drone/" target="_blank" rel="noopener noreferrer">How to Build an FPV Drone Tutorial (DJI O4 Pro Air Unit)</a></p>
+        <p class="link-card__meta">Oscar Liang · first published by 2025, revised for the O4 Pro in 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The best current step-by-step build, with photos. Most steps carry over to Build B.</dd></div>
+          <div><dt>Look for</dt><dd>The order he solders in, and the continuity check. Keep it open beside your parts.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>A 5-inch with XT60 and DJI video; affiliate links, no ₹ prices; says “Configurator” for Betaflight’s App.</dd></div>
+        </dl>
+      </article>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Volts: packs, capacitors and DJI air units</summary>
+        <div class="deeper__body">
+          <p>Each LiPo cell is 4.2 V when full, so voltage is cells times 4.2: 3S is 12.6 V, 4S is 16.8 V, 6S is 25.2 V. A capacitor’s voltage rating should be 1.5 to 2 times the full pack voltage, so 4S takes 25 V or 35 V, and 6S takes 35 V or 50 V.<a class="cite" href="#src-52">[52]</a></p>
+          <p>Digital air units are the classic voltage trap. The DJI O4 Air Unit Pro accepts 7.4–26.4 V, so 4S or 6S battery voltage is fine. The two lighter O4 units accept only 3.7–13.2 V and must <em>not</em> be connected to 4S (16.8 V) or 6S battery voltage: power them from a regulated 9–12 V pad.<a class="cite" href="#src-30">[30]</a> If you control the quad with ExpressLRS and use DJI’s plug-in cable, remove its SBUS wire, which can clash with the receiver.<a class="cite" href="#src-1">[1]</a> For the sums behind packs and energy, see <a href="power-and-batteries.html">Power: electricity, batteries and flight time</a>.</p>
+        </div>
+      </details>
+
+      <h2 id="power-up">The first power-up: props off, smoke stopper on</h2>
+      <p>A fixed routine makes this scary moment safe. A short circuit, a wrong direct connection between plus and minus, can make parts smoke in a second; the routine finds it <em>before</em> a battery can.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-58">[58]</a> On an all-in-one board one burnt motor driver means a new board.</p>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Propellers stay off</span></p>
+        <p>Take every propeller off for all bench tests: first power-up, motor tests, receiver checks and failsafe tests. A motor that starts by accident with a propeller on can cut you badly.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-59">[59]</a></p>
+      </div>
+
+      <h3 id="before-battery">Before any battery</h3>
+      <ol class="steps">
+        <li><p class="steps__title">Inspect every joint under magnification</p><p>Clean flux residue off with isopropyl alcohol. Look for bridges between neighbouring pads.<a class="cite" href="#src-49">[49]</a></p></li>
+        <li><p class="steps__title">Check for shorts with the multimeter</p><p>Set it to continuity mode and touch the plus and minus of the XT30, or the board’s battery pads. A short beep that stops after a second or two is the capacitor charging, which is normal. A <em>continuous</em> beep means a short: do not connect a battery.<a class="cite" href="#src-60">[60]</a></p></li>
+        <li><p class="steps__title">Spin each motor by hand</p><p>A motor that coasts freely is fine. One that stops almost at once, as if held back, may have shorted pads. A multimeter can mislead here because motor windings measure under 100 milliohms.<a class="cite" href="#src-61">[61]</a></p></li>
+        <li><p class="steps__title">Check the motor screws</p><p>Screws that are too long touch the windings and short the motor. Use the ones supplied with the motor.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-56">[56]</a></p></li>
+        <li><p class="steps__title">Check antennas and propellers</p><p>Video antenna on, receiver not yet shrink-wrapped (you need to see its light), all propellers off.</p></li>
+      </ol>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“A smoke stopper makes the first power-up foolproof.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>It only <em>limits</em> the current. A wrongly wired part can still be damaged by the small current that flows, so check continuity first.<a class="cite" href="#src-62">[62]</a><a class="cite" href="#src-60">[60]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="smoke-stopper">The first battery, through a smoke stopper</h3>
+      <p>A <a class="term" data-term="smoke-stopper" href="../reference/glossary.html#term-smoke-stopper">smoke stopper</a> sits between battery and quad and cuts the power if the current is too high: if you missed a short, it cuts the current before much heat builds up.<a class="cite" href="#src-63">[63]</a> For Build B use an electronic one rated for 4S, such as the VIFLY ShortSaver 2 (₹1,399, with an XT30 lead), set to <strong>1 A</strong>: its setting for 3-inch quads and smaller, enough if the video transmitter is not too power-hungry. A 5-inch uses 2 A. Use a small pack: the rush of current that fills the capacitor when a big pack is plugged in can cause false trips.<a class="cite" href="#src-63">[63]</a><a class="cite" href="#src-39">[39]</a> (The home-made 12 V bulb kind is for 3S packs only; see below.)</p>
+
+      <ol class="steps">
+        <li><p class="steps__title">Connect the battery through the stopper</p><p>Hold the plug, not the quad, and be ready to unplug.</p></li>
+        <li><p class="steps__title">Watch and listen</p><p>The ESCs should play their start-up tones, and an ExpressLRS receiver should blink slowly while it waits for your radio. If its light stays dark, unplug and recheck the wiring.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-54">[54]</a></p></li>
+        <li><p class="steps__title">Unplug at the first smell, smoke or heat</p><p>A switch on the stopper makes this quick.<a class="cite" href="#src-63">[63]</a></p></li>
+        <li><p class="steps__title">Measure the 5 V output</p><p>Use the multimeter (and on the external 5/9 V module, if you use it) before you connect the video transmitter.<a class="cite" href="#src-60">[60]</a></p></li>
+      </ol>
+      <p>Printable version: the first power-up card in <a href="../reference/field-cards.html#first-power-up">Field cards</a>.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Why not a home-made bulb stopper on 4S?</summary>
+        <div class="deeper__body">
+          <p>A 12 V car bulb in series limits the current to roughly its watts divided by the battery’s volts: a 27 W bulb on a 3S pack at 12.6 V allows about 2.1 A, and if there is a short the bulb glows brightly instead of the board burning. But the bulb is a 12 V part, meant for testing with a 3S pack; a full 4S pack is 16.8 V. So for Build B use an electronic stopper rated for the voltage, or test the board from a 3S pack.<a class="cite" href="#src-62">[62]</a></p>
+        </div>
+      </details>
+
+      <h2 id="configure">Setting it up in Betaflight, props still off</h2>
+      <p>Now the quad becomes <em>yours</em>. <a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a> is the flight software on almost every FPV quad. You set it up from the Betaflight App on a computer, or on an Android phone through Betaflight’s native Android app (a phone browser offers only Bluetooth, and there is no iPhone app).<a class="cite" href="#src-64">[64]</a> Older tutorials’ screenshots will not match: versions became dates in 2025.<a class="cite" href="#src-65">[65]</a> A 3-inch may also need small fixes, such as a current-sensor scale or switching the on-screen display to analog.<a class="cite" href="#src-28">[28]</a></p>
+
+      <div class="callout callout--asof" role="note">
+        <p class="callout__title">As of 27 Nov 2026 <span>Firmware versions</span></p>
+        <p>Latest Betaflight 2026.6.2 (16 Sep 2026); ExpressLRS 4.1.0 (17 Jul 2026), and 3.6.4 (8 Jun 2026) for the 3.x line this guide uses.<a class="cite" href="#src-65">[65]</a><a class="cite" href="#src-66">[66]</a> In App 2026.6.1 and later, accelerometer calibration is in the Sensors tab, not Setup.<a class="cite" href="#src-59">[59]</a> If your tutorial and your screen disagree, trust the official setup guide for your version.</p>
+      </div>
+
+      <div class="checklist" data-component="checklist" id="check-config">
+        <p class="checklist__title">Betaflight and radio checklist (props off)</p>
+        <ul>
+          <li><label><input type="checkbox"> <span>Connect the board by USB and <strong>save a backup</strong> before changing anything</span></label></li>
+          <li><label><input type="checkbox"> Calibrate the accelerometer on a level surface</label></li>
+          <li><label><input type="checkbox"> Tilt the quad: the 3D model must tilt the same way (this proves Betaflight knows how the board is mounted)</label></li>
+          <li><label><input type="checkbox"> <span>Ports tab: switch on <em>Serial RX</em> for the UART (wire pair) your receiver is soldered to. Receiver tab: <em>Serial</em>, protocol <a class="term" data-term="crsf" href="../reference/glossary.html#term-crsf">CRSF</a> (the language ExpressLRS receivers speak)</span></label></li>
+          <li><label><input type="checkbox"> Bind the receiver and check each stick moves the right bar (about 1000 to 2000, centre 1500)</label></li>
+          <li><label><input type="checkbox"> Modes: ARM on a two-position switch (AUX1, your radio’s first extra switch channel), ANGLE on another</label></li>
+          <li><label><input type="checkbox"> <span>Motors tab: choose <a class="term" data-term="dshot" href="../reference/glossary.html#term-dshot">DShot</a>300 or DShot600 (the digital signal the board sends its ESCs), then check each motor’s number and direction with the slider kept low</span></label></li>
+          <li><label><input type="checkbox"> Battery warning set (defaults: 3.50 V per cell warning, 3.30 V critical)</label></li>
+          <li><label><input type="checkbox"> OSD shows arming warnings, cell voltage and link quality</label></li>
+          <li><label><input type="checkbox"> Video transmitter at 25 mW on a lawful channel (for example B2–B7 or R4–R6), and ExpressLRS on 2.4 GHz</label></li>
+          <li><label><input type="checkbox"> Failsafe tested on the bench, then the battery unplugged and plugged in again</label></li>
+        </ul>
+      </div>
+      <p>Most of these steps come from the Betaflight Setup Guide and the ExpressLRS “Before First Flight” page.<a class="cite" href="#src-59">[59]</a><a class="cite" href="#src-67">[67]</a> The ones that trip beginners up are below.</p>
+
+      <h3 id="motor-direction">Motor order and direction: fix it in software</h3>
+      <p>On a standard quad, motors spin in alternating directions, so their sideways twists cancel. With Betaflight’s default layout, motor 1 (rear right) turns clockwise, 2 (front right) counter-clockwise, 3 (rear left) counter-clockwise and 4 (front left) clockwise (Figure 2). In the Motors tab, spin each motor slowly (below about 1,100), reorder the numbers if needed, and fix a wrong direction with the direction tool, not by resoldering.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-68">[68]</a> A quad that flips over on take-off is usually one of four things: a propeller on the wrong motor, a wrong motor direction, wrong motor order, or board alignment.<a class="cite" href="#src-56">[56]</a><a class="cite" href="#src-69">[69]</a></p>
+
+      <figure class="figure" id="fig-motor-order">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 330" role="img" aria-labelledby="fig-motor-order-t fig-motor-order-d">
+            <title id="fig-motor-order-t">Betaflight’s default motor numbers and spin directions</title>
+            <desc id="fig-motor-order-d">A quad seen from above, front at the top. Motor 4, front left, spins clockwise. Motor 2, front right, spins counter-clockwise. Motor 3, rear left, spins counter-clockwise. Motor 1, rear right, spins clockwise. Diagonal motors spin the same way.</desc>
+            <defs><marker id="fig-motor-order-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-accent"/></marker></defs>
+            <text x="200" y="22" text-anchor="middle" class="t-muted">Front</text>
+            <path d="M100 90 L300 270 M300 90 L100 270" class="s-muted w-3"/>
+            <rect x="170" y="155" width="60" height="50" rx="6" class="f-soft s-ink" stroke-width="2"/>
+            <circle cx="100" cy="90" r="34" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="300" cy="90" r="34" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="100" cy="270" r="34" class="f-accent-soft s-accent" stroke-width="2"/>
+            <circle cx="300" cy="270" r="34" class="f-accent-soft s-accent" stroke-width="2"/>
+            <path d="M60.2 67 A46 46 0 0 1 139.8 67" class="s-accent w-2 f-none" marker-end="url(#fig-motor-order-arrow)"/>
+            <path d="M339.8 67 A46 46 0 0 0 260.2 67" class="s-accent w-2 f-none" marker-end="url(#fig-motor-order-arrow)"/>
+            <path d="M60.2 293 A46 46 0 0 0 139.8 293" class="s-accent w-2 f-none" marker-end="url(#fig-motor-order-arrow)"/>
+            <path d="M339.8 293 A46 46 0 0 1 260.2 293" class="s-accent w-2 f-none" marker-end="url(#fig-motor-order-arrow)"/>
+            <text x="100" y="88" text-anchor="middle" class="t-bold">M4</text>
+            <text x="100" y="108" text-anchor="middle">CW</text>
+            <text x="300" y="88" text-anchor="middle" class="t-bold">M2</text>
+            <text x="300" y="108" text-anchor="middle">CCW</text>
+            <text x="100" y="268" text-anchor="middle" class="t-bold">M3</text>
+            <text x="100" y="288" text-anchor="middle">CCW</text>
+            <text x="300" y="268" text-anchor="middle" class="t-bold">M1</text>
+            <text x="300" y="288" text-anchor="middle">CW</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> Betaflight’s default, seen from above: diagonal motors spin the same way, so their sideways twists cancel. CW is clockwise, CCW counter-clockwise; each propeller must match its motor’s direction.</figcaption>
+      </figure>
+
+      <h3 id="bind">Binding the radio</h3>
+      <p><em>Binding</em> pairs your radio with your receiver. With <a class="term" data-term="elrs" href="../reference/glossary.html#term-elrs">ExpressLRS</a>, the easiest way is a <a class="term" data-term="bind-phrase" href="../reference/glossary.html#term-bind-phrase">binding phrase</a>: the same phrase set on both devices. It is not a password; it only stops your link colliding with another pilot’s, so use a unique one of at least 8 letters or numbers.<a class="cite" href="#src-70">[70]</a> Chapter 13 covers <a href="first-flights-and-safety.html#match-versions">binding and versions</a> step by step.</p>
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Version numbers must match</span></p>
+        <p>The first number of the ExpressLRS version must match on radio and receiver: a version 4 radio cannot talk to a version 3 receiver, and the other way round.<a class="cite" href="#src-70">[70]</a><a class="cite" href="#src-66">[66]</a> Most current whoops and kit radios ship on 3.x (BetaFPV 3.5.6; the Aquila20 kit’s receiver runs ELRS 3). Keep every device on 3.x until all can move together: flash (install new firmware on) your build’s receiver with 3.x, 3.6.4 being the latest, to match your Pocket.</p>
+      </div>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Other ways to bind, and ready-made quads</summary>
+        <div class="deeper__body">
+          <p>Without a phrase, put the receiver in bind mode (three quick power cycles, the Bind button in Betaflight’s Receiver tab, or about 1.5 seconds on the receiver’s button) and press Bind in the radio’s ExpressLRS menu. A “C” at the top right of that screen means connected.<a class="cite" href="#src-70">[70]</a></p>
+          <p>On a ready-made quad, record the versions first and do not flash blindly: Indian listings rarely state the version, and Betaflight itself advises connecting and inspecting before flashing a ready-made drone, because flashing wipes the maker’s settings.<a class="cite" href="#src-71">[71]</a></p>
+        </div>
+      </details>
+
+      <h3 id="arming-flags">When it will not arm</h3>
+      <p>A quad that refuses to arm is rarely broken. Betaflight has safety blocks (<a class="term" data-term="arming-flag" href="../reference/glossary.html#term-arming-flag">arming-disabled flags</a>) and tells you which one is active, in the <a class="term" data-term="osd" href="../reference/glossary.html#term-osd">OSD</a> on-screen display, on the app’s Setup tab, or by typing <code>status</code> in the CLI.<a class="cite" href="#src-72">[72]</a> Chapter 13 lists <a href="first-flights-and-safety.html#arming-flags">the common ones and their fixes</a>.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The arming blocks you will meet on day one</summary>
+        <div class="deeper__body">
+          <div class="table-wrap"><table class="table">
+            <caption>Common arming blocks (Betaflight 2026.6; check your version’s docs)</caption>
+            <thead><tr><th scope="col">Flag</th><th scope="col">Meaning</th><th scope="col">Fix</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">MSP</th><td>The app is connected</td><td>Press Disconnect; unplugging USB alone does not clear it</td></tr>
+              <tr><th scope="row">THROTTLE</th><td>Throttle is above its minimum</td><td>Lower the stick; check the radio sends about 1000 with the stick fully down</td></tr>
+              <tr><th scope="row">ANGLE</th><td>Quad tilted more than 25°</td><td>Put it level</td></tr>
+              <tr><th scope="row">BOOTGRACE</th><td>Less than 5 s since power-up</td><td>Wait</td></tr>
+              <tr><th scope="row">RXLOSS</th><td>No valid receiver signal</td><td>Check binding, wiring, protocol and version match</td></tr>
+              <tr><th scope="row">NO_ACC_CAL, MOTOR_PROTO</th><td>Typical on a fresh setup</td><td>Calibrate the accelerometer; choose a DShot protocol</td></tr>
+              <tr><th scope="row">ARM_SWITCH / NOT_DISARMED</th><td>Arm switch was already on</td><td>Switch it off, then on</td></tr>
+            </tbody>
+          </table></div>
+          <p>The numbers behind the arming beeps changed in 2025 and 2026, and the official table is out of date, so read the OSD text rather than counting beeps.<a class="cite" href="#src-65">[65]</a></p>
+        </div>
+      </details>
+
+      <h3 id="failsafe">Test failsafe on the bench</h3>
+      <p><a class="term" data-term="failsafe" href="../reference/glossary.html#term-failsafe">Failsafe</a> is what the quad does if the radio link is lost. Betaflight’s default: it holds your last commands for about 0.3 s; Stage 1 then centres the sticks and cuts throttle to minimum; 1.5 s after the last good signal, Stage 2 (Drop) stops the motors and the quad falls. GPS Rescue does nothing unless you set it up.<a class="cite" href="#src-73">[73]</a> Never assume it works: run the props-off test in <a href="first-flights-and-safety.html#failsafe">chapter 13</a> before the first hover, and repeat it after any receiver, firmware or radio change.<a class="cite" href="#src-73">[73]</a></p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The bench failsafe and tilt tests</summary>
+        <div class="deeper__body">
+          <ol class="steps">
+            <li><p class="steps__title">Props off, battery in, radio on</p><p>Wait more than 5 seconds after power-up, and make sure the app is disconnected.</p></li>
+            <li><p class="steps__title">Arm and add some throttle</p><p>About a quarter. If throttle was at zero for 10 seconds, the quad just disarms and the test proves nothing.</p></li>
+            <li><p class="steps__title">Turn the radio off</p><p>Switching off the radio’s transmitter module is the recommended method.</p></li>
+            <li><p class="steps__title">Expect the motors to stop within a couple of seconds</p><p>Then bring the radio back with the arm switch still on: the quad must <em>not</em> restart.</p></li>
+            <li><p class="steps__title">Unplug the battery and plug it in again</p><p>Do this before flying, and repeat the test after any receiver, firmware or radio change.<a class="cite" href="#src-73">[73]</a></p></li>
+          </ol>
+          <p>Finish with the official tilt test: in ANGLE mode at about 30% throttle, props off, tilt the quad and confirm the motors on the lowered side speed up.<a class="cite" href="#src-59">[59]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>India’s radio settings come first</span></p>
+        <p>Set these before any power-up, whatever the factory default or a foreign tutorial says. <strong>Control link: 2.4 GHz only</strong>; ExpressLRS 900 MHz (915, 868 and IN866) and Crossfire are not lawful in India, and since 23 Jun 2026 even owning them needs an authorisation a hobbyist cannot get (<a href="indian-drone-law.html#radio">Indian drone law</a>), so never buy them. <strong>Video: 5725–5875 MHz at 25 mW e.i.r.p.</strong> is the clearly lawful setting for every system, and e.i.r.p. includes antenna gain.<a class="cite" href="#src-74">[74]</a> Analog channels: use A2–A7, B2–B7, F1–F7 or R4–R6. Never use R1, R2, R7, R8, F8 or band E, and avoid the edge channels R3, A1, A8, B1 and B8. Do not “unlock” a VTX to reach more channels or power.<a class="cite" href="#src-59">[59]</a> DJI settings for Build A: see its box above. See <a href="radio-video-goggles.html">Radio, video and goggles</a> and <a href="indian-drone-law.html">Indian drone law</a>.</p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 20 min</span></p>
+        <p class="link-card__title"><a href="https://betaflight.com/docs/wiki/getting-started/setup-guide" target="_blank" rel="noopener noreferrer">Setup Guide</a></p>
+        <p class="link-card__meta">Betaflight documentation · current (cites App 2026.6.1)</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The official order of operations and final props-off checks; the one page that always matches the software.</dd></div>
+          <div><dt>Look for</dt><dd>The “Final Testing and Safety” part: sticks, arm and disarm, and the tilt test.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Terse. No India settings (ignore its tip to “unlock” a VTX) and no ExpressLRS 3-versus-4 warning.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="weigh-in">Weigh it, then write to DGCA</h2>
+      <p>Put the finished quad on a 1 g scale with its propellers and the pack you will fly strapped on (not plugged in). It must read <strong>250 g or less</strong>; expect about 214 g with a Tattu 850.</p>
+      <p>Then write to <strong>drone.dgca@gov.in</strong>: say it is a nano drone you built yourself, give its weight, and ask whether it qualifies for registration under DGCA’s email route for locally manufactured nano drones. Keep the reply. A quad you build in India counts as made in India, but that route’s form is written for companies, and whether it accepts an individual’s home build is uncertain.<a class="cite" href="#src-75">[75]</a> Do not fly until you hold a UIN.</p>
+
+      <h2 id="first-hover">The first hover, once it holds a UIN</h2>
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Not yet</span></p>
+        <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled. Everything in this section waits until your quad holds a UIN.</p>
+      </div>
+      <p>The first hover verifies the aircraft; it does not teach FPV. Do two: a shake-down hover in <a class="term" data-term="angle-mode" href="../reference/glossary.html#term-angle-mode">ANGLE mode</a> watching the drone directly, low and slow, then a seated goggles hover with a spotter.<a class="cite" href="#src-76">[76]</a> Fly in a green zone, map checked that day, with the landowner’s permission and the drone in sight. For a nano like Build B goggle flying is not prohibited, but a spotter is still the default. If it flips on take-off, re-check props, motor direction, order and alignment. Step by step: <a href="first-flights-and-safety.html#first-hover">chapter 13</a>.</p>
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Heat and a laptop</span></p>
+        <p>You need a computer for most setup jobs (or an Android phone for Betaflight alone): borrow a laptop if you have none. Video transmitters overheat when idling on the ground, so in an Indian summer keep bench sessions short and use a fan.<a class="cite" href="#src-31">[31]</a></p>
+      </div>
+
+      <h2 id="mistakes">The mistakes that sink first builds</h2>
+      <p>A UK repair shop’s tally of about 200 repairs blames four errors (cold joints, reversed motor direction, loose battery straps and props on the wrong motor) for roughly 70% of “my drone won’t fly” repairs, most fixable in minutes once found. They are its own unaudited estimates, but every source we read agrees.<a class="cite" href="#src-56">[56]</a> Tick these off before the first power-up:</p>
+      <div class="checklist" data-component="checklist" id="check-mistakes">
+        <p class="checklist__title">Before power-up: the common first-build mistakes</p>
+        <ul>
+          <li><label><input type="checkbox"> Battery-pad joints made with a temperature-controlled iron, flux, and a tug test</label></li>
+          <li><label><input type="checkbox"> Small motor pads joined quickly, none lifted</label></li>
+          <li><label><input type="checkbox"> Receiver TX and RX crossed, on the right UART (traced against the diagram)</label></li>
+          <li><label><input type="checkbox"> Motor direction checked props-off in the Motors tab; each propeller matches its motor</label></li>
+          <li><label><input type="checkbox"> Video antenna fitted (or pit mode) before any power</label></li>
+          <li><label><input type="checkbox"> Motor screws are the ones supplied with the motor</label></li>
+          <li><label><input type="checkbox"> Board on rubber grommets, nylon nuts only hand-tight</label></li>
+          <li><label><input type="checkbox"> No antenna wire pinched between frame plates</label></li>
+          <li><label><input type="checkbox"> Capacitor fitted at the pads, short legs, stripe to minus</label></li>
+          <li><label><input type="checkbox"> Battery strap tight</label></li>
+          <li><label><input type="checkbox"> Flight controller tested by USB before any soldering</label></li>
+          <li><label><input type="checkbox"> Weighs 250 g or less with the pack you will fly</label></li>
+        </ul>
+      </div>
+      <p>India adds three: a ₹89–434 unregulated iron, planning to import LiPos, and a build weekend planned around an out-of-stock part.<a class="cite" href="#src-56">[56]</a><a class="cite" href="#src-37">[37]</a><a class="cite" href="#src-22">[22]</a> Parts at Indian shops sell out: on 27 November 2026 several Build B parts had two or three units left.<a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-9">[9]</a></p>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-build">
+        <p class="quiz__kicker kicker">Quick check</p>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You test across the XT30 terminals in continuity mode and hear one short beep that stops after a second. What does it mean?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-1"> The capacitor is charging, which is normal.</label><p class="quiz__why">Right. The empty capacitor briefly draws current to fill up, then the current stops and so does the beep.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-1"> There is a short circuit, so do not connect a battery.</label><p class="quiz__why">Tempting, because a beep means “connected”. But a real short keeps beeping continuously. A beep that stops is not one.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-1"> The ESC is faulty and must be replaced.</label><p class="quiz__why">A healthy board beeps briefly because its capacitor charges; only a continuous beep means trouble.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">In the Motors tab (props off), one motor spins the wrong way. What is the best fix?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-2"> Reverse its direction in Betaflight.</label><p class="quiz__why">Right. Direction is set in software, so wire order on the pads never has to be right.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-2"> Resolder two of its three wires.</label><p class="quiz__why">This does work, which is why people suggest it, but it risks lifting the small pads and costs time that a two-click software change avoids.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-2"> Swap its propeller for the other type and carry on.</label><p class="quiz__why">The propeller would then push air the right way, but Betaflight still expects that motor to turn the other way, so yaw control is wrong and the quad can spin or flip. Fix the direction first, then fit the matching prop.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Months later, with a UIN, props on, you arm and the quad flips the instant it lifts. What do you check first, props off?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-3"> Prop placement, motor direction and order in the Motors tab, then board alignment.</label><p class="quiz__why">Right. These four cause almost every flip on take-off, and all of them can be checked on the bench.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-3"> Raise the PID gains.</label><p class="quiz__why">Tuning cannot fix a quad whose motors or props are wrong: it is pushing the wrong way, not too gently.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-3"> Fit a bigger capacitor.</label><p class="quiz__why">A capacitor cleans power noise; it does not change which way the quad pushes.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You build Build B from parts in stock at Indian shops. Which total time is most realistic, from ordering to a finished, bench-tested quad?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-4"> About 2 to 4 weeks, spread over several sessions.</label><p class="quiz__why">Right. Parts in stock arrive in days, practice fits into the wait, and the bench work is about 3 to 7 hours plus debugging. (Flying it waits for a UIN.)</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-4"> One afternoon.</label><p class="quiz__why">A shop once claimed 2–3 hours for someone who already solders well, but that was a best case and left out setup and testing.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-4"> About 3 to 11 weeks.</label><p class="quiz__why">That is the range if parts come by post from abroad, mostly waiting. With parts in stock in India it is much shorter.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Later you build Build A with an O4 Wide air unit, which accepts 3.7–13.2 V, on a 4S quad. Where do you power it?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-5"> From a regulated board pad inside that range, such as 9 V or 12 V.</label><p class="quiz__why">Right. Every device must get a voltage inside its rated range, and a regulated pad stays steady as the pack drains.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-5"> Straight from the battery pads.</label><p class="quiz__why">A full 4S pack is 16.8 V, well over the 13.2 V limit: this is the classic way to destroy one.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-5"> Anywhere; it regulates itself.</label><p class="quiz__why">Only the O4 Pro accepts battery voltage (7.4–26.4 V); the lighter units do not.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your finished Build B weighs 114 g without a battery. Which pack keeps it a nano drone?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-6"> A 100 g 4S 850 mAh LiPo, for about 214 g.</label><p class="quiz__why">Right. 214 g is under 250 g with a margin for estimate errors. Still weigh it to be sure.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-6"> A 214 g 4S Li-ion pack, for long flights.</label><p class="quiz__why">That makes about 328 g: a micro drone, and the wrong weight for small 1404 motors.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-6"> Any pack: the class depends on the frame.</label><p class="quiz__why">The class is set by all-up weight, battery included, so the pack decides.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-build">
+        <p class="flashcards__title kicker">Flashcards: on the bench</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>Continuous beep across the battery pads?</dt><dd>A short circuit. Do not connect a battery; find it first.</dd></div>
+          <div class="flashcard"><dt>A short beep that stops?</dt><dd>The capacitor charging. Normal.</dd></div>
+          <div class="flashcard"><dt>The receiver’s TX goes to?</dt><dd>The flight controller’s RX, on the same UART (and its RX to TX).</dd></div>
+          <div class="flashcard"><dt>A motor spins the wrong way?</dt><dd>Reverse it in Betaflight’s Motors tab. No resoldering.</dd></div>
+          <div class="flashcard"><dt>Tinning</dt><dd>Coating a wire end or pad with solder first, so the joint forms quickly.</dd></div>
+          <div class="flashcard"><dt>Cold joint</dt><dd>Dull, grainy, lumpy. Reheat with flux and more heat delivery.</dd></div>
+          <div class="flashcard"><dt>Pit mode, and why on the bench?</dt><dd>Video power cut to a minimum: less heat, no interference, and safer if the antenna is off.</dd></div>
+          <div class="flashcard"><dt>What decides nano or micro?</dt><dd>All-up weight with the battery: 250 g or less is nano.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>The default first build is a sub-250 g 3-inch analog quad (Build B): about 3–7 hours at the bench plus debugging, after 3–6 hours of soldering practice (a first 5-inch: 8–20 hours). In India that is 2 to 4 weeks with parts in stock, up to 11 with imports.</li>
+          <li>Build B’s parts cost about ₹31,000–32,000 (a 5-inch about ₹30,000) before radio, goggles and tools. Buy in India; import only missing single parts, such as 3-inch props.</li>
+          <li>Soldering is the main skill: a temperature-controlled iron (about ₹2,150), a fine-tip iron for small pads, practice on scrap, an open window.</li>
+          <li>The battery decides the class: weigh the finished quad with its pack. 250 g or less keeps it nano.</li>
+          <li>The first power-up is a ritual: inspect, continuity-test, props off, battery through a smoke stopper at 1 A. Cross the receiver’s TX and RX, keep ExpressLRS on 3.x, fix motor direction in software.</li>
+          <li>Test failsafe on the bench and set the video to 25 mW on a lawful channel. Then wait: as of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <p><strong>If unsure, do this:</strong> keep flying the simulator to the drill gates and do three soldering practice sessions. Buy the whoop, the BetaFPV Aquila20 FPV Kit (₹38,849 at Zbotic, in stock 27 Nov 2026), only if you accept that indoor flying is legally unsettled. If an Air65 II or Air75 II, its 1S packs, a 1S charger and analog goggles are all in stock in India when you buy, get that set instead. Then buy and build Build B. Your next month:</p>
+        <ol class="timeline">
+          <li><p class="timeline__when">Weeks 1–2</p><p>Keep flying the simulator to the gates in <a href="learning-to-fly.html">Learning to fly</a>. Buy the tools (₹5,900–9,650, plus the fine-tip iron) and do the three practice sessions.</p></li>
+          <li><p class="timeline__when">Week 2</p><p>Read <a href="indian-drone-law.html">Indian drone law</a>. Do the fit-checks, then order Build B from Indian stock; import only what is missing, one part per parcel, and buy the batteries in India.</p></li>
+          <li><p class="timeline__when">Week 3</p><p>Test the flight controller by USB the day it arrives; practise small pads while the props travel.</p></li>
+          <li><p class="timeline__when">Weeks 3–4</p><p>Build in 2–4 sessions, then the power-up ritual, the Betaflight checklist, the weigh-in and your email to DGCA, with Oscar Liang’s guide open beside your parts.</p></li>
+          <li><p class="timeline__when">Then</p><p>Check DGCA’s drone page on the first of every month. Once your quad holds a UIN: the two hovers in <a href="first-flights-and-safety.html">chapter 13</a>, then <a href="scenic-flying.html">Scenic flying</a>, with first trips below about 2,000 m. Browse the <a href="scenic-india.html">destination atlas</a> for places, and pack the <a href="../reference/field-cards.html">field cards</a>.</p></li>
+        </ol>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Oscar Liang, “<a href="https://oscarliang.com/how-to-build-fpv-drone/" target="_blank" rel="noopener noreferrer">How to Build an FPV Drone Tutorial (DJI O4 Pro Air Unit)</a>”, oscarliang.com, revised 2026 (reader comments since May 2025). Accessed 27 Nov 2026.</li>
+          <li id="src-2">Unmanned Tech (UK retailer), “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-build-5-inch-fpv-freestyle-drone-guide" target="_blank" rel="noopener noreferrer">How to Build a 5-Inch FPV Freestyle Drone</a>”, Apr 2026. Accessed 27 Nov 2026. A shop’s own claim; the 2–3 h wording was not found when re-read on 27 Nov 2026.</li>
+          <li id="src-3">Oscar Liang, “<a href="https://oscarliang.com/cheapest-fpv-drone-build/" target="_blank" rel="noopener noreferrer">The Cheapest 5" FPV Drone Build in 2026</a>”, Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-4">DGFT, “<a href="https://content.dgft.gov.in/Website/dgftprod/7d5fd1eb-ad39-4c99-b760-014223657469/Eng-Notification%2054%20dated%209%20Feb%202022%20ITC(HS)%202022%20_with%20Annexures.pdf" target="_blank" rel="noopener noreferrer">Notification 54/2015-20: ITC (HS) 2022 import policy, with annexures</a>”, 9 Feb 2022 (Policy Condition 03: drones in CBU, SKD or CKD form prohibited; components free). Accessed 15 Nov 2026.</li>
+          <li id="src-5">Tezza, Laesker, Caprio and Andujar, “<a href="https://ceur-ws.org/Vol-2617/paper6.pdf" target="_blank" rel="noopener noreferrer">Let’s Fly! An Analysis of Flying FPV Drones Through an Online Survey</a>”, CEUR-WS Vol-2617, 2020. Accessed 27 Nov 2026. A self-selected online survey.</li>
+          <li id="src-6">Joshua Bardwell (FPV Know-It-All), “<a href="https://www.fpvknowitall.com/betafpv-matrix-p1-whoop-build/" target="_blank" rel="noopener noreferrer">I Built a BetaFPV Matrix P1 Whoop. How Much Slower Is Digital?</a>”, Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-7">Ministry of Civil Aviation, “<a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">The Drone Rules, 2021</a>” (G.S.R. 589(E)), 2021: Rules 3, 5, 13, 14, 36 and 44. Accessed 15 Nov 2026.</li>
+          <li id="src-8">Robocraze, “<a href="https://robocraze.com/products/1200tvl-cmos-fpv-camera-with-2-1mm-lens-for-rc-drones-and-multicopters" target="_blank" rel="noopener noreferrer">1200TVL CMOS FPV Camera, 2.1 mm lens</a>”, product page. ₹1,543 as read 15 Nov 2026.</li>
+          <li id="src-9">Robocraze, “<a href="https://robocraze.com/products/hglrc-zeus-800mw-smart-mounting-20-20-30-30-vtx" target="_blank" rel="noopener noreferrer">HGLRC Zeus 800 mW VTX</a>”, product page. ₹3,843, “only 3 left”, 27 Nov 2026. No input voltage given.</li>
+          <li id="src-10">TujoRC, “<a href="https://tujorc.com/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>”, product page. ₹24,750, “only 2 left”, 27 Nov 2026.</li>
+          <li id="src-11">Robu.in, <a href="https://robu.in/?s=3+inch+frame&post_type=product" target="_blank" rel="noopener noreferrer">search results for “3 inch frame”</a>. HSKRC 3-inch 140 mm ₹1,261, in stock; other light 3-inch frames out of stock. Read 27 Nov 2026.</li>
+          <li id="src-12">Zbotic, “<a href="https://zbotic.in/product/hskrc-3-inch-140mm-carbon-fiber-racing-frame/" target="_blank" rel="noopener noreferrer">HSKRC 3 Inch 140mm Carbon Fiber Racing Frame</a>”, product page (specifications: 32 g, 3 mm arms, 19 mm camera mount; hole patterns not stated). Accessed 27 Nov 2026.</li>
+          <li id="src-13">FPV Guru, “<a href="https://fpvguru.in/product/rcinpower-gts-v3-1404-plus-3850kv-fpv-drone-motor/" target="_blank" rel="noopener noreferrer">RCINPOWER GTS V3 1404 Plus 3850KV FPV Drone Motor</a>”, product page. ₹7,145 for a set of 4, “2 in stock”, 27 Nov 2026.</li>
+          <li id="src-14">TujoRC, “<a href="https://tujorc.com/product/speedybee-f405-aio-v2-35-bluejay-25-5x25-5-3-6s-flight-controller/" target="_blank" rel="noopener noreferrer">SpeedyBee F405 AIO V2 35A Bluejay 25.5×25.5 3–6S</a>”, product page. ₹9,499, in stock, 27 Nov 2026.</li>
+          <li id="src-15">SpeedyBee, “<a href="https://www.speedybee.com/speedybee-f405-aio-40a-bluejay-25-5x25-5-3-6s-flight-controller/" target="_blank" rel="noopener noreferrer">SpeedyBee F405 AIO 40A Bluejay 25.5×25.5 3–6S</a>”, maker’s page: no on-board 9 V supply (external 5/9 V module included); 13.6 g; marked “Discontinued”, as is the V2. Accessed 27 Nov 2026.</li>
+          <li id="src-16">FPV Guru, <a href="https://fpvguru.in/?s=analog+camera&post_type=product" target="_blank" rel="noopener noreferrer">search results for “analog camera”</a>. Caddx Ant 1200 TVL ₹1,845, read 15 Nov 2026.</li>
+          <li id="src-17">TujoRC, <a href="https://tujorc.com/?s=elrs+receiver&post_type=product" target="_blank" rel="noopener noreferrer">search results for “elrs receiver”</a>. SpeedyBee Nano 2.4G ExpressLRS receiver ₹1,399, read 15 Nov 2026.</li>
+          <li id="src-18">TujoRC, <a href="https://tujorc.com/?s=1505&post_type=product" target="_blank" rel="noopener noreferrer">product searches for 3-inch motors, frames and props</a>. Props listed only for 5-inch quads, whoops and the Avata 2. Read 27 Nov 2026.</li>
+          <li id="src-19">FPV Guru, <a href="https://fpvguru.in/?s=1404&post_type=product" target="_blank" rel="noopener noreferrer">product searches for “1404”, “1505” and “3 inch propeller”</a>. No 3-inch open props found. Read 27 Nov 2026.</li>
+          <li id="src-20">TujoRC, “<a href="https://tujorc.com/product/tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-pack-with-xt30u-f-plug/" target="_blank" rel="noopener noreferrer">Tattu R-Line Version 5.0 850 mAh 4S 150C, XT30</a>”, product page. ₹2,299, in stock, 27 Nov 2026.</li>
+          <li id="src-21">Rotor Village, “<a href="https://rotorvillage.ca/tattu-r-line-v5-0-850mah-4s-150c-xt30/" target="_blank" rel="noopener noreferrer">Tattu R-Line V5.0 850 mAh 4S 150C XT30</a>”, product page (weight 100 g). Accessed 27 Nov 2026.</li>
+          <li id="src-22">BetaFPV, “<a href="https://betafpv.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer">Shipping Policy</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-23">RadioMaster, “<a href="https://www.radiomasterrc.com/pages/shipping-delivery" target="_blank" rel="noopener noreferrer">Shipping &amp; Delivery</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-24">Chennai Customs, “<a href="https://chennaicustoms.gov.in/wp-content/uploads/2025/10/FAQs-on-Import-through-Postal-Mode.pdf" target="_blank" rel="noopener noreferrer">FAQs on Imports through Postal Mode</a>”, Oct 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-25">CBIC Tax Information Portal, “<a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/customs/regulations/courier_imports_and_export_regulations_2010/active/regulation5_v1.00.html" target="_blank" rel="noopener noreferrer">Courier Imports and Exports (Electronic Declaration and Processing) Regulations, 2010</a>”, regulation 5. Accessed 27 Nov 2026.</li>
+          <li id="src-26">Oscar Liang, “<a href="https://oscarliang.com/best-3inch-micro-fpv-drone/" target="_blank" rel="noopener noreferrer">Which 3-Inch Micro FPV Drone with DJI O4 Should I Buy?</a>”, 10 Oct 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-27">BetaFPV, “<a href="https://betafpv.com/products/lava-ii-4s-battery" target="_blank" rel="noopener noreferrer">LAVA II 4S Battery</a>”, product page (LiHV; 680 mAh pack 64.2 g; XT30). Accessed 27 Nov 2026.</li>
+          <li id="src-28">Oscar Liang, “<a href="https://oscarliang.com/deepspace-seeker3/" target="_blank" rel="noopener noreferrer">Review: DeepSpace Seeker3 3-Inch FPV Drone</a>”, Nov 2025, updated Oct 2026. Accessed 27 Nov 2026. 178 g without battery; rear-mounted XT30; setup quirks.</li>
+          <li id="src-29">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/aio-vs-stack-flight-controllers-pros-and-cons" target="_blank" rel="noopener noreferrer">AIO vs Stack Flight Controllers: Pros and Cons</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-30">DJI, “<a href="https://www.dji.com/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series: Specs</a>”, product specifications. Accessed 15 Nov 2026.</li>
+          <li id="src-31">DJI, “<a href="https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/o4-air-unit/UM/DJI_O4_Air_Unit_Series_User_Manual_v1.0_en.pdf" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series User Manual</a>”, v1.0, Jun 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-32">TujoRC, “<a href="https://tujorc.com/product/tbs-source-one-v6-5inch-fpv-drone-frame-kit/" target="_blank" rel="noopener noreferrer">TBS Source One V6 5inch FPV Drone Frame Kit</a>”, product page. ₹3,999, in stock, 27 Nov 2026.</li>
+          <li id="src-33">FPV Guru, “<a href="https://fpvguru.in/product/geprc-taker-f405-bls-60a-v2-stack/" target="_blank" rel="noopener noreferrer">GEPRC Taker F405 BLS 60A V2 Stack</a>”, product page. ₹7,499 as read 15 Nov 2026.</li>
+          <li id="src-34">TujoRC, “<a href="https://tujorc.com/product/tattu-r-line-version-5-0-1200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/" target="_blank" rel="noopener noreferrer">Tattu R-Line 5.0 1200 mAh 6S</a>”, product page. ₹3,999, in stock, 27 Nov 2026.</li>
+          <li id="src-35">Robocraze, “<a href="https://robocraze.com/products/hglrc-rc2-electric-soldering-iron" target="_blank" rel="noopener noreferrer">HGLRC RC2 Electric Soldering Iron</a>”, product page with shipping policy. Accessed 27 Nov 2026 (₹7,402). The delivery-time line was no longer on the page on 27 Nov 2026; same-day dispatch before 3 pm is still stated.</li>
+          <li id="src-36">iFlight, “<a href="https://shop.iflight.com/help-center-shipping.html" target="_blank" rel="noopener noreferrer">Shipping Tips (Help Centre)</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-37">Robocraze, <a href="https://robocraze.com/collections/soldering-irons" target="_blank" rel="noopener noreferrer">robocraze.com/collections/soldering-irons</a> (soldering irons and consumables), catalogue pages. Prices as read 15 Nov 2026; re-read 27 Nov 2026.</li>
+          <li id="src-38">ThinkRobotics, <a href="https://thinkrobotics.com/products/947-soldering-iron-kit" target="_blank" rel="noopener noreferrer">thinkrobotics.com/products/947-soldering-iron-kit</a> (Yihua 908D iron kit: AC 220 V, heating core up to 65 W), product page. ₹2,149.99 as read 27 Nov 2026.</li>
+          <li id="src-39">TujoRC, “<a href="https://tujorc.com/product/vifly-shortsaver-2-smart-smoke-stopper-xt60-xt30/" target="_blank" rel="noopener noreferrer">VIFLY ShortSaver 2 smart smoke stopper</a>” (XT60 and XT30 leads), product page. ₹1,399, in stock, 27 Nov 2026.</li>
+          <li id="src-40">Oscar Liang, “<a href="https://oscarliang.com/soldering-iron-buyers-guide/" target="_blank" rel="noopener noreferrer">Soldering Tools 101: A Comprehensive Buyer’s Guide for FPV Drone Pilots</a>”, 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-41">Oscar Liang, “<a href="https://oscarliang.com/miniware-ts21-soldering-iron/" target="_blank" rel="noopener noreferrer">Review: Miniware TS21 Soldering Iron</a>”, Sep 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-42">TujoRC, “<a href="https://tujorc.com/product/ts21-precision-soldering-iron/" target="_blank" rel="noopener noreferrer">Miniware TS21 precision soldering iron</a>”, product page. ₹1,999, in stock, 27 Nov 2026.</li>
+          <li id="src-43">Quartz Components, “<a href="https://quartzcomponents.com/products/uni-t-ut33d-digital-palm-size-multi-meter" target="_blank" rel="noopener noreferrer">UNI-T UT33D+ Digital Palm Size Multimeter</a>”, product page. Price as read 15 Nov 2026.</li>
+          <li id="src-44">TujoRC, “<a href="https://tujorc.com/product/flyfishrc-hex-screw-driver-titanium-wrench-tools-kit/" target="_blank" rel="noopener noreferrer">FlyFishRC hex screwdriver and wrench tool kit</a>”, product page. Price as read 15 Nov 2026.</li>
+          <li id="src-45">TujoRC, “<a href="https://tujorc.com/product/hglrc-rc2-soldering-iron/" target="_blank" rel="noopener noreferrer">HGLRC RC2 soldering iron</a>”, product page. ₹6,499 as read 27 Nov 2026.</li>
+          <li id="src-46">RaceDayQuads (US), “<a href="https://www.racedayquads.com/products/sequre-si012-soldering-iron-choose-version" target="_blank" rel="noopener noreferrer">Sequre SI012 Soldering Iron</a>”, product page. Price as read 15 Nov 2026.</li>
+          <li id="src-47">UK Health and Safety Executive, “<a href="https://www.hse.gov.uk/asthma/solderers.htm" target="_blank" rel="noopener noreferrer">Solderer (Asthma: your trade)</a>”, last reviewed 2024. Accessed 15 Nov 2026. Workplace guidance, not hobby- or India-specific.</li>
+          <li id="src-48">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-solder-fpv-drone-components-beginner-guide" target="_blank" rel="noopener noreferrer">How to Solder FPV Drone Components (beginner guide)</a>”, Apr 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-49">Oscar Liang, “<a href="https://oscarliang.com/soldering-guide/" target="_blank" rel="noopener noreferrer">A Beginner’s Guide to Soldering for FPV Drones</a>”, 2023, updated 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-50">Joshua Bardwell, “<a href="https://www.youtube.com/watch?v=GoPT69y98pY" target="_blank" rel="noopener noreferrer">Most FPV pilots need to watch this soldering tutorial</a>”, YouTube, Nov 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-51">Adafruit, “<a href="https://learn.adafruit.com/adafruit-guide-excellent-soldering/common-problems" target="_blank" rel="noopener noreferrer">Adafruit Guide to Excellent Soldering: Common Problems</a>”, guide edited May 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-52">Oscar Liang, “<a href="https://oscarliang.com/capacitors-mini-quad/" target="_blank" rel="noopener noreferrer">Why Capacitors Are Important For FPV Drones</a>”, Feb 2026, updated Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-53">SpeedyBee support, “<a href="https://speedybee.zendesk.com/hc/en-us/articles/22722846255131-The-Impact-of-Capacitor-Wire-Length-on-Gyroscopes" target="_blank" rel="noopener noreferrer">The Impact of Capacitor Wire Length on Gyroscopes</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-54">ExpressLRS documentation, “<a href="https://www.expresslrs.org/quick-start/receivers/wiring-up/" target="_blank" rel="noopener noreferrer">Receiver Wiring</a>”. Live page, accessed 27 Nov 2026.</li>
+          <li id="src-55">Oscar Liang, “<a href="https://oscarliang.com/how-to-build-fpv-drone-analog/" target="_blank" rel="noopener noreferrer">How to Build an FPV Drone Tutorial (Analog FPV System)</a>”, 2024, updated Aug 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-56">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-drone-build-mistakes-common-errors-after-200-repairs" target="_blank" rel="noopener noreferrer">After 200 Repairs, These Are the FPV Build Mistakes We See Every Week</a>”, May 2026. Accessed 15 Nov 2026. A shop’s own tally of about 200 repairs; percentages are unaudited.</li>
+          <li id="src-57">BetaFPV, “<a href="https://betafpv.com/products/matrix-1s-brushless-flight-controller" target="_blank" rel="noopener noreferrer">Matrix 1S Brushless Flight Controller (5IN1)</a>”, product page. Accessed 15 Nov 2026.</li>
+          <li id="src-58">Oscar Liang, “<a href="https://oscarliang.com/things-to-do-after-building-mini-quad/" target="_blank" rel="noopener noreferrer">15 Things You Must Do After Building a Mini Quad</a>”, 2018, updated 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-59">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/getting-started/setup-guide" target="_blank" rel="noopener noreferrer">Setup Guide</a>”. Live page (cites App 2026.6.1), accessed 27 Nov 2026. Its tip to “unlock” a VTX does not apply in India.</li>
+          <li id="src-60">Oscar Liang, “<a href="https://oscarliang.com/multimeter-fpv/" target="_blank" rel="noopener noreferrer">How to Use a Multimeter to Test Your FPV Drone</a>”, Sep 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-61">Oscar Liang, “<a href="https://oscarliang.com/check-esc-motor-pads-short/" target="_blank" rel="noopener noreferrer">How to Check If ESC Motor Pads are Short-Circuited</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-62">Oscar Liang, “<a href="https://oscarliang.com/smoke-stopper/" target="_blank" rel="noopener noreferrer">Build a Smoke Stopper for Mini Quad and Drones</a>”, 2018. Accessed 15 Nov 2026. The bulb is a 12 V part: test with a 3S pack.</li>
+          <li id="src-63">Oscar Liang, “<a href="https://oscarliang.com/vifly-short-saver-2/" target="_blank" rel="noopener noreferrer">Review: Vifly Short Saver V2</a>”, 2021, updated Nov 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-64">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/app" target="_blank" rel="noopener noreferrer">Betaflight App</a>”. Live page, accessed 27 Nov 2026.</li>
+          <li id="src-65">Betaflight on GitHub, “<a href="https://github.com/betaflight/betaflight/releases" target="_blank" rel="noopener noreferrer">Betaflight firmware releases and tags</a>”. Releases list, accessed 15 Nov 2026.</li>
+          <li id="src-66">ExpressLRS on GitHub, “<a href="https://github.com/ExpressLRS/ExpressLRS/releases" target="_blank" rel="noopener noreferrer">ExpressLRS releases</a>”: 4.1.0 (17 Jul 2026, latest) and 3.6.4 (8 Jun 2026). Releases list, accessed 27 Nov 2026.</li>
+          <li id="src-67">ExpressLRS documentation, “<a href="https://www.expresslrs.org/quick-start/pre-1stflight/" target="_blank" rel="noopener noreferrer">Before First Flight</a>”, Apr 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-68">Oscar Liang, “<a href="https://oscarliang.com/betaflight-firmware-setup/" target="_blank" rel="noopener noreferrer">How to Setup Betaflight on Your FPV Drone for the First Flight: Beginners Masterclass</a>”, Nov 2025 (for Betaflight 2025.12). Accessed 15 Nov 2026. Some tab names have since moved.</li>
+          <li id="src-69">Oscar Liang, “<a href="https://oscarliang.com/quad-flip-over-issue-fix/" target="_blank" rel="noopener noreferrer">How to Fix FPV Drone Flips Over Taking Off Issues</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-70">ExpressLRS documentation, “<a href="https://www.expresslrs.org/quick-start/binding/" target="_blank" rel="noopener noreferrer">Binding ExpressLRS</a>”. Live page, accessed 27 Nov 2026.</li>
+          <li id="src-71">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/getting-started/firmware-installation" target="_blank" rel="noopener noreferrer">Firmware Installation</a>”. Live page, accessed 15 Nov 2026.</li>
+          <li id="src-72">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/guides/current/Arming-Sequence-And-Safety" target="_blank" rel="noopener noreferrer">Arming Sequence &amp; Safety</a>”. Live page; its flag table lags the 2025–2026 releases. Accessed 15 Nov 2026.</li>
+          <li id="src-73">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe</a>”. Live page (4.5 defaults, unchanged in 2026.6), accessed 27 Nov 2026.</li>
+          <li id="src-74">Department of Telecommunications, “<a href="https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44bcd5f2d238.pdf" target="_blank" rel="noopener noreferrer">Compilation of WPC licence-exemption rules</a>” (G.S.R. 45(E), 1047(E) and 1048(E): 2.4 GHz and 5725–5875 MHz limits). Accessed 15 Nov 2026.</li>
+          <li id="src-75">DGCA, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Registration%20of%20Non-Type%20Certified%20UAS.pdf" target="_blank" rel="noopener noreferrer">Registration of Non-Type Certified (non-TC) UAS</a>”, notice (undated; file dated 19 Nov 2025). Suspension “until further notice”; email route for locally manufactured nano and model drones. Accessed 27 Nov 2026.</li>
+          <li id="src-76">Oscar Liang, “<a href="https://oscarliang.com/learn-flying-fpv-multirotors/" target="_blank" rel="noopener noreferrer">Learn How to Fly FPV Drones: Tips and Practice</a>”, May 2020. Accessed 15 Nov 2026. Dated, but the advice is stable.</li>
+        </ol>
+      </section>
+
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="your-first-build/your-first-build.model.js"></script>
+<script src="your-first-build/your-first-build.js"></script>
+</body>
+</html>

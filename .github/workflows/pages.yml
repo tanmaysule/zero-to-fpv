@@ -1,0 +1,60 @@
+# Publishes the guide (the site/ folder) to GitHub Pages on every push to main.
+# One-time setup on GitHub: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Publish guide to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel a deployment that is already running.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Check site (links, exact-case paths, required attributes)
+        run: node tools/check-site.js
+      - name: Unit tests (interactive models and core utilities)
+        run: node tools/test.js
+
+  deploy:
+    needs: check
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # The offline file list carries a hash of every published file, so rebuild it from exactly what is
+      # being published (a checked-in copy may be a commit or two behind).
+      - name: Build the offline file list (site/assets/data/offline-manifest.js)
+        run: node tools/build-offline.js
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+      - name: Upload the site folder
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

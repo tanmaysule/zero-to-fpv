@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a quadcopter flies · Zero to FPV</title>
+<meta name="description" content="Thrust, tilt and the control loop: how four fixed propellers steer a drone, and what’s inside one.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/how-a-quad-flies.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="how-a-quad-flies">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part B · How an FPV drone works</span><span aria-hidden="true">·</span><span>Chapter 3</span></p>
+        <h1>How a quadcopter flies</h1>
+        <p class="lede">Thrust, tilt and the control loop: how four fixed propellers steer a drone, and what’s inside one.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 24 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Explain how a drone with four fixed propellers climbs, turns and moves sideways.</li>
+            <li>Use thrust-to-weight to judge whether a drone is sluggish, calm or twitchy.</li>
+            <li>Describe the control loop that keeps a quad upright, name the three chains inside an FPV drone, and say what each does when it fails.</li>
+            <li>Decide which basics to study first, and recognise motor and propeller codes such as 2207 and 5×4.3×3.</li>
+          </ul>
+          <p class="learn__answers">Answers your question: “What basics do I need to read up on and understand?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture it: sunrise on a ridge, goggles on, the world reduced to the video in front of your eyes. You push the right stick forward and the horizon tilts, the grass below starts to rush past, and you are suddenly <em>moving</em>. Nothing on the drone turned like a car’s wheel or a boat’s rudder. So what did it do?</p>
+      <p>The answer is surprising, and it is the first thing worth understanding properly: <strong>an FPV drone has no steering</strong>. It has four propellers bolted rigidly to a frame, and a tiny computer that changes how fast each one spins, thousands of times every second. This chapter explains how that is enough to climb, turn and fly, what the main parts inside the drone do, and how much of all this you actually need to learn before you start. It answers your question: <em>“What basics do I need to read up on and understand: aerodynamics, voltage, energy?”</em></p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Short answer</p>
+        <p>No, you do not need to study aerodynamics or electronics before you start. One picture (tilt and thrust, below) is all the aerodynamics you need for year one. Learn three things deeply: what each part of the drone does when it fails, LiPo safety, and the law. A few things, such as voltage and flight modes, you need at a working level; the rest you can know by name. The full list is at <a href="#what-to-learn">the end of this chapter</a>.</p>
+      </div>
+
+      <h2 id="nothing-steers">Four fixed propellers, and nothing else</h2>
+      <p>Look at any quadcopter and you will find four motors, each spinning a <a class="term" data-term="propeller" href="../reference/glossary.html#term-propeller">propeller</a>. The propellers do not swivel and nothing on the frame bends or flaps like an aeroplane’s tail. Every one of them pushes air downwards, and thrust always points along the frame’s own “up” direction.<a class="cite" href="#src-1">[1]</a> The whole trick of flying is to change <em>how hard each corner pushes</em>.</p>
+      <p>Why does pushing air down hold a drone up? Newton’s third law: when something pushes on another thing, the second pushes back equally.<a class="cite" href="#src-2">[2]</a> The propeller pushes air down; the air pushes the propeller, and so the whole drone, up. Hovering simply means those two forces are balanced: the total upward push equals the drone’s weight.<a class="cite" href="#src-1">[1]</a></p>
+
+      <h3 id="four-controls">Four controls from one trick</h3>
+      <p>A pilot has four controls: throttle, and three rotations called <a class="term" data-term="yaw-pitch-roll" href="../reference/glossary.html#term-yaw-pitch-roll">pitch, roll and yaw</a>. <em>Pitch</em> tips the nose up or down, <em>roll</em> banks left or right, and <em>yaw</em> turns the nose left or right while staying flat, like a compass needle. On a <a class="term" data-term="stick-mode" href="../reference/glossary.html#term-stick-mode">Mode 2</a> radio the left stick is throttle and yaw, and the right stick is pitch and roll (<a href="learning-to-fly.html#angle-or-acro">Learning to fly</a> shows the sticks).</p>
+      <p>Each control is made by speeding some motors up and slowing others down. In Figure 1, the front of the drone is at the top and the four propellers are drawn as circles.</p>
+
+      <figure class="figure" id="fig-mix">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 250" role="img" aria-labelledby="fig-mix-t fig-mix-d">
+            <title id="fig-mix-t">A quadcopter seen from above with two clockwise and two counter-clockwise propellers</title>
+            <desc id="fig-mix-d">Four propellers in an X shape. The front-left and back-right propellers spin one way, the front-right and back-left spin the other way. An arrow marks the front.</desc>
+            <defs><marker id="fig-mix-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-journey"/></marker></defs>
+            <path d="M120 70 L280 190 M280 70 L120 190" class="s-ink w-3"/>
+            <rect x="178" y="108" width="44" height="34" rx="6" class="f-paper s-ink w-2"/>
+            <text x="200" y="130" text-anchor="middle" class="t-small">brain</text>
+            <circle cx="105" cy="68" r="40" class="f-accent-soft s-accent w-2"/>
+            <circle cx="295" cy="68" r="40" class="f-soft s-muted w-2"/>
+            <circle cx="105" cy="192" r="40" class="f-soft s-muted w-2"/>
+            <circle cx="295" cy="192" r="40" class="f-accent-soft s-accent w-2"/>
+            <text x="105" y="78" text-anchor="middle" class="t-bold">↻</text>
+            <text x="295" y="78" text-anchor="middle" class="t-bold">↺</text>
+            <text x="105" y="202" text-anchor="middle" class="t-bold">↺</text>
+            <text x="295" y="202" text-anchor="middle" class="t-bold">↻</text>
+            <text x="105" y="18" text-anchor="middle" class="t-small t-muted">front left</text>
+            <text x="295" y="18" text-anchor="middle" class="t-small t-muted">front right</text>
+            <text x="105" y="244" text-anchor="middle" class="t-small t-muted">back left</text>
+            <text x="295" y="244" text-anchor="middle" class="t-small t-muted">back right</text>
+            <path d="M200 104 V 46" class="s-journey w-3" marker-end="url(#fig-mix-arrow)"/>
+            <text x="200" y="34" text-anchor="middle" class="t-small t-journey">front</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Top view. Propellers on one diagonal spin clockwise (↻), the other diagonal counter-clockwise (↺). Which diagonal is which depends on the frame and firmware settings, so always check in the setup software rather than assume.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>What the four motors do for each control</caption>
+          <thead><tr><th scope="col">You want to…</th><th scope="col">The motors do…</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Climb or descend</th><td>All four speed up or slow down together</td><td>Total thrust rises above, or falls below, the weight</td></tr>
+            <tr><th scope="row">Pitch nose down</th><td>The back pair spins faster than the front pair</td><td>The frame rotates forward; thrust leans forward</td></tr>
+            <tr><th scope="row">Roll to the left</th><td>The right pair spins faster than the left pair</td><td>The frame banks left; thrust leans left</td></tr>
+            <tr><th scope="row">Yaw (turn on the spot)</th><td>One diagonal speeds up, the other slows down</td><td>The frame twists about its vertical axis; total thrust stays the same</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Yaw deserves a closer look, because it works differently from the other three. A spinning propeller pushes air one way and, by the same third law, the air pushes back on the motor with a twisting force called <a class="term" data-term="reaction-torque" href="../reference/glossary.html#term-reaction-torque">reaction torque</a>. If all four propellers spun the same way, those twists would add up and the drone would spin round. With two clockwise and two counter-clockwise, they cancel in hover.<a class="cite" href="#src-2">[2]</a> To yaw, the flight controller speeds up one diagonal and slows the other: the total lift is unchanged but the twists no longer cancel. Because yaw relies on this small difference, it is the weakest of the four controls, which is why a quad turns on the spot more slowly than it tilts. It is also why tiny ducted <a class="term" data-term="tiny-whoop" href="../reference/glossary.html#term-tiny-whoop">whoops</a> need stronger yaw settings than bigger quads.<a class="cite" href="#src-3">[3]</a></p>
+
+      <h2 id="tilt-and-go">Tilt is how you go anywhere</h2>
+      <p>Here is the idea that makes everything else click. The thrust points along the frame’s up axis. If the frame is level, all of it lifts. <strong>If the frame tilts, some of the thrust points sideways, and that sideways part pushes the drone along.</strong> To fly forward you tilt the nose down; the drone then accelerates forward. The throttle and the tilt together decide where you go.</p>
+      <p>This has three consequences every beginner meets in the first week.</p>
+      <ul>
+        <li><strong>A tilted drone sinks unless you add throttle.</strong> Only the upward part of the thrust holds the drone up, and it shrinks as you tilt. To keep your height at a tilt of 30° you need about 15% more thrust than hovering; at 60° you need double.</li>
+        <li><strong>It keeps sliding after you level out.</strong> Once moving, the drone has <a class="term" data-term="momentum" href="../reference/glossary.html#term-momentum">momentum</a>. Levelling the frame only removes the sideways push; the air’s drag slowly slows you down. To stop quickly you must tilt the other way. This is why braking distance grows rapidly with speed.<a class="cite" href="#src-2">[2]</a></li>
+        <li><strong>There is a limit to how far you can lean.</strong> At full throttle, you can only tilt so far before there is no longer enough upward push left to hold your height. The stronger the drone, the further it can lean, and the harder it can push sideways.</li>
+      </ul>
+
+      <h3 id="tilt-explorer">Try it: tilt, thrust and sideways push</h3>
+      <p>First, the one number that sums up a drone’s muscle: its <a class="term" data-term="thrust-to-weight" href="../reference/glossary.html#term-thrust-to-weight">thrust-to-weight ratio</a> (TWR). It is the total maximum thrust of all four motors divided by the drone’s total weight, in the same units. A drone with a TWR of 5 can, in theory, lift five times its own weight.</p>
+      <p><strong>Worked example.</strong> A 5-inch freestyle drone weighs 650 g with its battery. Its four motors together make about 3,500 g of thrust at full throttle. TWR = 3,500 ÷ 650 = 5.4. (The weight and thrust are illustrative, in the range of the freestyle class.)</p>
+      <p>Now the explorer. Slide the tilt and watch the thrust arrow split into an upward part (which must match the weight) and a sideways part (which pushes the drone). Then change the thrust-to-weight ratio.</p>
+
+      <figure class="widget" id="tilt-widget" aria-labelledby="tilt-widget-title">
+        <div class="widget__head"><p class="kicker">Interactive</p><p class="widget__title" id="tilt-widget-title">Tilt, thrust and sideways push</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: to hold its height at a tilt, a drone needs thrust equal to its weight divided by the cosine of the tilt angle. That is 1.15 times its weight at 30°, 1.41 times at 45° and 2 times at 60°. The sideways push is about 5.7 m/s² at 30° and 9.8 m/s² at 45°. A drone whose thrust is only twice its weight cannot hold height beyond 60°.</p>
+        <figcaption>Try: (1) set thrust-to-weight to 2 and tilt to 60°: the throttle readout hits 100% and no further tilt is possible. (2) Set it to 8: you can lean to about 83° and the sideways push is huge. (3) Compare what a 5:1 drone needs at 30° with what it needs hovering. The model assumes thrust points along the frame’s up axis, no air drag, and thrust that rises in a straight line with throttle.</figcaption>
+      </figure>
+
+      <p>For scale: 9.8 m/s² is one “g”, the push you feel from gravity. A drone leaning at 45° and holding its height accelerates sideways at about one g: from standing to 10 m/s (36 km/h) in about a second, before drag. That is why even a modest FPV drone feels so quick.</p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> The tilt maths, with a table</summary>
+        <div class="deeper__body">
+          <p>Let <em>T</em> be the total thrust, <em>W</em> the weight, <em>θ</em> the tilt from level and <em>g</em> = 9.81 m/s².</p>
+          <ol>
+            <li>Upward part of the thrust: <em>T</em> cos <em>θ</em>. Sideways part: <em>T</em> sin <em>θ</em>.</li>
+            <li>Holding height means <em>T</em> cos <em>θ</em> = <em>W</em>, so <em>T</em> = <em>W</em> / cos <em>θ</em>. At 30° that is 1 / 0.866 = 1.155.</li>
+            <li>The sideways acceleration is then <em>T</em> sin <em>θ</em> / <em>m</em> = <em>g</em> tan <em>θ</em>. At 30°: 9.81 × 0.577 = 5.7 m/s².</li>
+            <li>With thrust-to-weight ratio <em>R</em>, the steepest tilt that holds height is cos <em>θ</em> = 1 / <em>R</em>, and the sideways acceleration there is <em>g</em> √(<em>R</em>² − 1). For <em>R</em> = 8: θ = 82.8° and 77.9 m/s², nearly eight g.</li>
+          </ol>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Tilt, thrust needed and sideways push, holding height (our arithmetic from the formulas above)</caption>
+              <thead><tr><th scope="col">Tilt</th><th scope="col" class="num">Thrust needed (× weight)</th><th scope="col" class="num">Sideways push (m/s²)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">0° (level)</th><td class="num">1.00</td><td class="num">0</td></tr>
+                <tr><th scope="row">15°</th><td class="num">1.04</td><td class="num">2.6</td></tr>
+                <tr><th scope="row">30°</th><td class="num">1.15</td><td class="num">5.7</td></tr>
+                <tr><th scope="row">45°</th><td class="num">1.41</td><td class="num">9.8</td></tr>
+                <tr><th scope="row">60°</th><td class="num">2.00</td><td class="num">17.0</td></tr>
+                <tr><th scope="row">75°</th><td class="num">3.86</td><td class="num">36.6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Top speed is not set by tilt alone: it is reached when air drag balances the sideways push. We derived this ourselves; we did not find a measured top-speed formula in a source.</p>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>If I let go of the sticks (or centre them), the drone stops where it is.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>A moving drone keeps moving. Centring the sticks only levels the frame; drag slows it gradually, or you tilt the other way to brake.</p></div>
+        </div>
+      </div>
+
+      <h2 id="how-much-power">How much thrust is enough?</h2>
+      <p>Thrust-to-weight tells you how a drone will feel. These are rough bands, not a standard:</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Thrust-to-weight ratio by use (rule of thumb, one expert source; as of Nov 2026)</caption>
+          <thead><tr><th scope="col">Use</th><th scope="col">TWR</th><th scope="col">What it feels like</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Barely flies</th><td>2 : 1 (the minimum)</td><td>Sluggish; hovers at around half throttle</td></tr>
+            <tr><th scope="row">Slow, smooth video</th><td>3–4 : 1 or more</td><td>Docile, with room for a camera</td></tr>
+            <tr><th scope="row">Freestyle</th><td>5 : 1 or more</td><td>Powerful; the throttle needs respect</td></tr>
+            <tr><th scope="row">Racing</th><td>10 : 1 to 14 : 1 is not uncommon</td><td>Extremely twitchy</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These figures come from Oscar Liang’s motor guide,<a class="cite" href="#src-4">[4]</a> a well-regarded FPV expert, not from a standard.</p>
+
+      <h3 id="hover-throttle">Where does “hover” sit on the throttle?</h3>
+      <p>If thrust were exactly proportional to throttle, you would hover at 1 ÷ TWR of full throttle: 20% for a 5:1 drone and 50% for a 2:1 drone. Real motors and propellers are not that tidy, so this is only a first guess. The right way is to hover and read the throttle from the on-screen display (the <a class="term" data-term="osd" href="../reference/glossary.html#term-osd">OSD</a>). A powerful 5-inch quad hovers at about 20–25% throttle; in one measured example, a freestyle drone sank at 24% and climbed at 26%.<a class="cite" href="#src-5">[5]</a> That is why a strong drone feels “touchy” on the throttle: a small stick movement covers a large slice of the thrust.</p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>Hover is at half throttle.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Only on a weak 2:1 drone. Hover sits near 1 ÷ TWR of throttle, about 20–25% on a powerful 5-inch quad: measure yours.<a class="cite" href="#src-5">[5]</a></p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>Do not chase the highest TWR. More power means more agility but also harder, twitchier control, especially for a beginner.<a class="cite" href="#src-4">[4]</a> Whatever you fly, learn it in a simulator first; <a href="learning-to-fly.html">Learning to fly</a> explains how.</p>
+      </div>
+
+      <h2 id="control-loop">Why a quad cannot fly itself, and what does it for you</h2>
+      <p>Here is a surprise: left alone, a quadcopter is <em>unstable</em>. Think of balancing a broom upright on your palm. Your eyes watch it start to fall and your hand moves under it, again and again, before it tips over. A quad is like the broom, but it tips in a fraction of a second. No human could correct that fast, so a small computer, the <a class="term" data-term="flight-controller" href="../reference/glossary.html#term-flight-controller">flight controller</a>, does it for you.</p>
+
+      <h3 id="sense-compare-correct">Sense, compare, correct</h3>
+      <p>The flight controller runs one loop, over and over, thousands of times per second:<a class="cite" href="#src-6">[6]</a></p>
+      <ol class="steps">
+        <li><p class="steps__title">Sense</p><p>A <a class="term" data-term="gyro" href="../reference/glossary.html#term-gyro">gyroscope</a> measures how fast the drone is rotating, in degrees per second, around each axis.</p></li>
+        <li><p class="steps__title">Compare</p><p>The wanted rotation rate, set by your stick, is called the <a class="term" data-term="setpoint" href="../reference/glossary.html#term-setpoint">setpoint</a>. The error is simply the setpoint minus what the gyro reads.<a class="cite" href="#src-3">[3]</a></p></li>
+        <li><p class="steps__title">Correct</p><p>A <a class="term" data-term="pid" href="../reference/glossary.html#term-pid">PID controller</a> turns that error into a correction, and a <a class="term" data-term="mixer" href="../reference/glossary.html#term-mixer">mixer</a> splits it into four motor speeds. The motors change, the drone rotates, and the gyro measures the result.</p></li>
+      </ol>
+
+      <figure class="figure" id="fig-loop">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 230" role="img" aria-labelledby="fig-loop-t fig-loop-d">
+            <title id="fig-loop-t">The control loop: stick, compare, PID, mixer, motors, quad, gyro, and back to compare</title>
+            <desc id="fig-loop-d">Seven boxes in a loop. Your stick sets the wanted rotation rate. It is compared with the gyro reading, a PID controller turns the difference into a correction, a mixer splits it into four motor speeds, the motors turn the drone, and the gyro measures how it turned, feeding back to the comparison.</desc>
+            <defs><marker id="fig-loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-ink"/></marker></defs>
+            <g class="s-ink w-2">
+              <rect x="5" y="30" width="84" height="56" rx="8" class="f-accent-soft s-accent"/>
+              <rect x="107" y="30" width="84" height="56" rx="8" class="f-soft"/>
+              <rect x="209" y="30" width="84" height="56" rx="8" class="f-soft"/>
+              <rect x="311" y="30" width="84" height="56" rx="8" class="f-soft"/>
+              <rect x="311" y="140" width="84" height="56" rx="8" class="f-soft"/>
+              <rect x="209" y="140" width="84" height="56" rx="8" class="f-soft"/>
+              <rect x="107" y="140" width="84" height="56" rx="8" class="f-soft"/>
+            </g>
+            <g class="s-ink w-2 f-none">
+              <path d="M90 58 H 104" marker-end="url(#fig-loop-arrow)"/>
+              <path d="M192 58 H 206" marker-end="url(#fig-loop-arrow)"/>
+              <path d="M294 58 H 308" marker-end="url(#fig-loop-arrow)"/>
+              <path d="M353 88 V 137" marker-end="url(#fig-loop-arrow)"/>
+              <path d="M309 168 H 296" marker-end="url(#fig-loop-arrow)"/>
+              <path d="M207 168 H 194" marker-end="url(#fig-loop-arrow)"/>
+              <path d="M149 138 V 89" marker-end="url(#fig-loop-arrow)"/>
+            </g>
+            <g text-anchor="middle" class="t-small">
+              <text x="47" y="55" class="t-bold">Your stick</text><text x="47" y="73">wanted spin</text>
+              <text x="149" y="55" class="t-bold">Compare</text><text x="149" y="73">wanted − gyro</text>
+              <text x="251" y="55" class="t-bold">PID</text><text x="251" y="73">decides fix</text>
+              <text x="353" y="55" class="t-bold">Mixer</text><text x="353" y="73">splits to 4</text>
+              <text x="353" y="165" class="t-bold">Motors</text><text x="353" y="183">and props</text>
+              <text x="251" y="165" class="t-bold">The quad</text><text x="251" y="183">rotates</text>
+              <text x="149" y="165" class="t-bold">Gyro</text><text x="149" y="183">measures</text>
+              <text x="200" y="14" class="t-muted">repeats thousands of times a second</text>
+              <text x="200" y="222" class="t-muted">the loop closes: gyro feeds back to “compare”</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> The control loop in Rate (Acro) mode. You only ever say “rotate this fast”; the loop makes it happen and keeps correcting. Betaflight’s own diagram has more boxes (smoothing, feedforward) but the same shape.<a class="cite" href="#src-6">[6]</a></figcaption>
+      </figure>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Loop speed and filter delay</summary>
+        <div class="deeper__body">
+          <p>How fast is “thousands of times a second”? A loop speed of 8 kHz means one pass every 125 microseconds (millionths of a second); 4 kHz is 250 µs, 2 kHz is 500 µs.<a class="cite" href="#src-7">[7]</a> That source dates from about 2019. Current Betaflight runs the loop at the gyro’s own rate by default, and that rate depends on the gyro chip (we have not verified it chip by chip).</p>
+          <p>More important than the loop itself is delay in the filters that clean up the gyro signal: a common setting can add about 4.8 milliseconds, nearly forty times the loop period.<a class="cite" href="#src-7">[7]</a> Cleaner signals cost a little reaction time.</p>
+        </div>
+      </details>
+
+      <h3 id="pid">PID: learn the name, skip the tuning</h3>
+      <p>The part that turns the error into a correction is a <em>PID controller</em>. Its three dials come pre-set: Betaflight, the most common flight software, ships with presets that give a good starting point within seconds,<a class="cite" href="#src-8">[8]</a> so in year one you only need its name.</p>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Note <span>Fix the mechanics first</span></p>
+        <p>What <em>does</em> matter early: bent propellers, loose screws and worn motors create vibration that the gyro reads as noise, causing wobbles and hot motors that no tuning can fix. Fix the mechanics first.<a class="cite" href="#src-9">[9]</a></p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> P, I and D in plain words</summary>
+        <div class="deeper__body">
+          <p>The three parts of a PID controller are easily remembered as <em>present, past, future</em>.<a class="cite" href="#src-3">[3]</a> Picture a driver approaching a stop line:</p>
+          <ul>
+            <li><strong>P (present):</strong> push in proportion to the error right now. Like braking harder the closer you get to a stop line.</li>
+            <li><strong>D (future):</strong> ease off when you are closing fast, so you do not overshoot. Like a shock absorber.</li>
+            <li><strong>I (past):</strong> add up small steady errors and cancel them. Like holding the wheel slightly into a crosswind until the drift stops.</li>
+          </ul>
+          <p>Where the car analogy breaks: a car has one slow loop; a quad has three coupled loops, one per axis, running at kilohertz speeds with noisy sensors. D works on how quickly the error changes, so it also amplifies noise, which is why “just add more D” backfires.<a class="cite" href="#src-10">[10]</a></p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go watch this <span class="badge">Video · 12 min</span></p>
+            <p class="link-card__title"><a href="https://www.mathworks.com/videos/understanding-pid-control-part-1-what-is-pid-control--1527089264373.html" target="_blank" rel="noopener noreferrer">What Is PID Control? | Understanding PID Control, Part 1</a></p>
+            <p class="link-card__meta">Brian Douglas, MathWorks · 31 May 2018 · 11:41</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The clearest no-maths picture we found of past, present and future error.<a class="cite" href="#src-11">[11]</a></dd></div>
+              <div><dt>Look for</dt><dd>Why a controller needs all three parts, not just one.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Generic engineering examples, not drones, and the page links to MathWorks products. You do not need it to fly.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h3 id="acro-vs-angle">Two ways your stick can talk to the loop</h3>
+      <p>The same loop supports two flavours of control, and they feel very different. Full detail is in <a href="brains-and-flight-modes.html">The brain: flight controllers and flight modes</a>; here is the core idea.</p>
+      <div class="table-wrap">
+        <table class="table table--compare">
+          <caption>What your stick means in each mode</caption>
+          <thead><tr><th scope="col">Mode</th><th scope="col">Stick means…</th><th scope="col">Centred stick</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="term" data-term="acro-mode" href="../reference/glossary.html#term-acro-mode">Acro (Rate)</a></th><td>How fast to rotate</td><td>The drone stays at whatever angle it has; it does not level itself</td></tr>
+            <tr><th scope="row"><a class="term" data-term="angle-mode" href="../reference/glossary.html#term-angle-mode">Angle</a></th><td>What angle to lean at</td><td>The drone levels itself (it also uses the <a class="term" data-term="accelerometer" href="../reference/glossary.html#term-accelerometer">accelerometer</a>, which senses which way is down)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Many beginners find Angle gentler at first (Oscar Liang likens it to training wheels),<a class="cite" href="#src-12">[12]</a> and it is a sensible starting point on a tiny drone, especially in a tight indoor space, because the drone levels itself when you centre the sticks.<a class="cite" href="#src-13">[13]</a> The Aquila20 whoop this guide recommends starts in an altitude-hold mode before its no-assist mode. But Angle teaches a different skill, and he argues that too long in self-levelling modes builds habits that do not carry over to real FPV flying.<a class="cite" href="#src-12">[12]</a> (Whether you may fly that whoop today, and where: see <a href="#flying-today">Flying lawfully today</a>.)</p>
+
+      <h2 id="air-and-ground">What the air does to your drone</h2>
+      <p>You will meet three small effects of air within your first few flights. None needs maths; they just save you a surprise.</p>
+      <ul>
+        <li><strong><a class="term" data-term="ground-effect" href="../reference/glossary.html#term-ground-effect">Ground effect</a>.</strong> Near the ground the downward air hits the surface and spreads out, so the last few centimetres before landing feel bouncy and less predictable.<a class="cite" href="#src-14">[14]</a></li>
+        <li><strong><a class="term" data-term="propwash" href="../reference/glossary.html#term-propwash">Propwash</a>.</strong> Drop fast and then punch the throttle, and the drone flies into its own disturbed air and wobbles. Ease into forward motion instead of stopping dead in the air.<a class="cite" href="#src-15">[15]</a></li>
+        <li><strong>Falling straight down.</strong> Do not drop straight down hard: come down with some forward speed or a gentler sink, and keep your hand on the throttle.<a class="cite" href="#src-16">[16]</a></li>
+      </ul>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> What the research says about air near drones</summary>
+        <div class="deeper__body">
+          <p><strong>Ground effect.</strong> Researchers at the German Aerospace Center have filmed the air under quadcopters with soap bubbles and high-speed cameras, including close to the ground, where the downward air spreads out and creates extra swirls.<a class="cite" href="#src-14">[14]</a> They give no height at which the effect starts, so neither do we.</p>
+          <p><strong>Propwash.</strong> The advice above comes from pilots’ experience in a community forum thread from 2017, not from measurements.<a class="cite" href="#src-15">[15]</a> It is still how pilots describe the problem.</p>
+          <p><strong>Falling into your own downwash.</strong> Helicopters can lose lift if they descend fast and nearly vertically into their own downwash (the “vortex ring state”), and one simulation write-up says small drones can too.<a class="cite" href="#src-16">[16]</a> Whether that exact effect happens on small quads is disputed, so we claim no mechanism. The advice is the same either way.</p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Interactive article · long</span></p>
+            <p class="link-card__title"><a href="https://ciechanow.ski/airfoil/" target="_blank" rel="noopener noreferrer">Airfoil</a></p>
+            <p class="link-card__meta">Bartosz Ciechanowski · 27 Feb 2024</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The best interactive picture of how air flows around a wing-shaped surface, which is what each propeller blade is.<a class="cite" href="#src-17">[17]</a></dd></div>
+              <div><dt>Look for</dt><dd>The moving-air demonstrations; they build real feel for why shape and angle matter. Skim: you do not need all of it.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>It is about wings, not propellers or drones, and it is very long (over 14,000 words). Not needed to start flying.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h2 id="three-chains">Inside the drone: three chains</h2>
+      <p>Now that you know what the loop does, here is what it is made of. An FPV drone is <strong>three separate systems sharing one frame</strong>. Each has its own parts and its own way of failing, and thinking of them as chains makes the whole machine much less confusing.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-18">[18]</a></p>
+
+      <figure class="figure" id="fig-chains">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 270" role="img" aria-labelledby="fig-chains-t fig-chains-d">
+            <title id="fig-chains-t">The three chains inside an FPV drone: control, video and power</title>
+            <desc id="fig-chains-d">Three rows. Control: radio, receiver, flight controller, speed controllers and motors. Video: camera, video transmitter, goggles, with on-screen information added by the flight controller. Power: battery feeding the motors through the speed controllers and the small electronics through regulators.</desc>
+            <defs>
+              <marker id="fig-chains-a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-signal"/></marker>
+              <marker id="fig-chains-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-air"/></marker>
+              <marker id="fig-chains-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-power"/></marker>
+            </defs>
+            <text x="4" y="14" class="t-bold t-small">1. Control: your hands to the propellers</text>
+            <g class="s-signal w-2 f-paper">
+              <rect x="4" y="22" width="80" height="44" rx="7"/><rect x="104" y="22" width="80" height="44" rx="7"/>
+              <rect x="204" y="22" width="90" height="44" rx="7"/><rect x="314" y="22" width="82" height="44" rx="7"/>
+            </g>
+            <g class="s-signal w-2 f-none">
+              <path d="M85 44 H 101" marker-end="url(#fig-chains-a1)"/><path d="M185 44 H 201" marker-end="url(#fig-chains-a1)"/><path d="M295 44 H 311" marker-end="url(#fig-chains-a1)"/>
+            </g>
+            <g text-anchor="middle" class="t-small">
+              <text x="44" y="48">Radio</text><text x="144" y="48">Receiver</text><text x="249" y="42">Flight</text><text x="249" y="58">controller</text><text x="355" y="42">ESCs and</text><text x="355" y="58">motors</text>
+            </g>
+            <text x="4" y="98" class="t-bold t-small">2. Video: the drone’s eyes to yours</text>
+            <g class="s-air w-2 f-paper">
+              <rect x="4" y="106" width="80" height="44" rx="7"/><rect x="104" y="106" width="80" height="44" rx="7"/><rect x="204" y="106" width="90" height="44" rx="7"/>
+            </g>
+            <g class="s-air w-2 f-none">
+              <path d="M85 128 H 101" marker-end="url(#fig-chains-a2)"/><path d="M185 128 H 201" marker-end="url(#fig-chains-a2)"/>
+            </g>
+            <g text-anchor="middle" class="t-small">
+              <text x="44" y="132">Camera</text><text x="144" y="132">VTX</text><text x="249" y="132">Goggles</text>
+            </g>
+            <text x="304" y="124" class="t-small t-muted">OSD info</text><text x="304" y="140" class="t-small t-muted">from the FC</text>
+            <text x="4" y="182" class="t-bold t-small">3. Power: one battery feeds everything</text>
+            <g class="s-power w-2 f-paper">
+              <rect x="4" y="190" width="80" height="44" rx="7"/><rect x="134" y="190" width="100" height="44" rx="7"/><rect x="284" y="190" width="112" height="44" rx="7"/>
+            </g>
+            <g class="s-power w-3 f-none">
+              <path d="M85 212 H 131" marker-end="url(#fig-chains-a3)"/><path d="M235 212 H 281" marker-end="url(#fig-chains-a3)"/>
+            </g>
+            <g text-anchor="middle" class="t-small">
+              <text x="44" y="216">Battery</text><text x="184" y="210">ESCs, then</text><text x="184" y="226">motors</text><text x="340" y="210">Regulators</text><text x="340" y="226">FC, RX, VTX</text>
+            </g>
+            <text x="200" y="260" text-anchor="middle" class="t-small t-muted">thick arrows: most energy goes to the motors</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 3.</strong> Three chains, three colours. FC is the flight controller, RX the receiver, VTX the video transmitter. <a href="radio-video-goggles.html">Chapter 5</a> covers radio and video; <a href="power-and-batteries.html">chapter 4</a> covers the battery.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>The parts in one line each</caption>
+          <thead><tr><th scope="col">Chain</th><th scope="col">Part</th><th scope="col">Its job</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Control</th><td>Transmitter (radio)</td><td>Turns stick positions into digital values and sends them by radio</td></tr>
+            <tr><th scope="row">Control</th><td><a class="term" data-term="receiver" href="../reference/glossary.html#term-receiver">Receiver</a></td><td>Catches those packets and passes them to the flight controller</td></tr>
+            <tr><th scope="row">Control</th><td>Flight controller</td><td>Runs the loop above and decides each motor’s speed</td></tr>
+            <tr><th scope="row">Control and power</th><td><a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESCs</a>, motors, propellers</td><td>Turn the controller’s commands, and battery power, into thrust</td></tr>
+            <tr><th scope="row">Video</th><td>Camera, <a class="term" data-term="vtx" href="../reference/glossary.html#term-vtx">VTX</a>, goggles</td><td>Capture the picture, broadcast it, and show it to you</td></tr>
+            <tr><th scope="row">Power</th><td>Battery and regulators</td><td>Store the energy; step the voltage down for the small electronics</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="when-chains-fail">What happens when a chain fails</h3>
+      <p>This is the part worth learning well, because it is where real drones are lost.</p>
+      <ul>
+        <li><strong>Control link lost.</strong> The flight controller notices within about 100 milliseconds. By default Betaflight then holds your last commands for about 0.3 s. Stage 1 centres the sticks and cuts throttle to minimum, and 1.5 s after the last good signal Stage 2 (Drop) begins: the motors stop and the quad falls. You can choose Landing mode instead, or <a class="term" data-term="gps-rescue" href="../reference/glossary.html#term-gps-rescue">GPS Rescue</a> with a GPS fitted, but GPS Rescue does nothing unless you set it up.<a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-20">[20]</a> <a href="first-flights-and-safety.html#failsafe">First flights and safety</a> draws the timeline.</li>
+        <li><strong>Video lost.</strong> A basic analog or digital FPV drone has no built-in recovery. The control link may still be fine, but you are flying blind.<a class="cite" href="#src-20">[20]</a> Climb gently and turn back towards where the picture was last good (<a href="radio-video-goggles.html">chapter 5</a> explains why).</li>
+        <li><strong>Power lost or low.</strong> Everything stops. Cheap packs can sag in voltage under load.<a class="cite" href="#src-18">[18]</a> <a href="power-and-batteries.html">Chapter 4</a> covers this.</li>
+      </ul>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>If the radio link drops, the drone will come home by itself.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Only if a return-home feature is set up and a GPS fix and home point exist. The default Betaflight failsafe (Stage 2, Drop) stops the motors 1.5 s after the last good signal and the drone falls. GPS Rescue does nothing unless you set it up.<a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-20">[20]</a></p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Test failsafe with the propellers off</span></p>
+        <p>Betaflight says failsafe must be tuned and bench-tested before you fly.<a class="cite" href="#src-19">[19]</a> Always take the propellers off whenever the battery is connected on the workbench: older ESC firmware has even had a bug that could start motors unexpectedly.<a class="cite" href="#src-21">[21]</a> <a href="brains-and-flight-modes.html">Chapter 6</a> covers arming and failsafe settings.</p>
+      </div>
+
+      <p><strong>Packaging changes who does the thinking.</strong> On a build-it-yourself or bind-and-fly drone, almost everything above is yours to choose, wire and set up. A ready-made DJI-style drone such as the Avata 2 automates stabilising, positioning and return-to-home behind an app, which hides failures from you. In India it is not an option anyway: as of 27 Nov 2026, Indian dealers sell DJI drones only to authorised entities (defence, R&amp;D, government, education), private import is banned and there is no DJI service centre (see <a href="buying-and-importing.html">Buying and importing</a>). Even DJI’s return-home is conditional: for the Avata 2, DJI says it starts after the signal has been lost for 3.5 seconds, and that the aircraft has no obstacle avoidance.<a class="cite" href="#src-22">[22]</a><a class="cite" href="#src-23">[23]</a></p>
+
+      <h3 id="latency">A word on delay</h3>
+      <p>Between your thumb and the propeller there is a chain of small delays, adding up to tens of milliseconds. At a beginner’s few metres per second, 10 ms of delay is a few centimetres of travel, so <a class="term" data-term="latency" href="../reference/glossary.html#term-latency">latency</a> matters far less in year one than racing videos suggest.<a class="cite" href="#src-24">[24]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The delay between thumb and propeller</summary>
+        <div class="deeper__body">
+          <p>One expert’s ballpark figures: radio system 5–25 ms, flight controller 1–5 ms, and a 5-inch motor can take 50 ms or more to reach full speed.<a class="cite" href="#src-24">[24]</a> These are one source’s ranges, not laboratory measurements. Video adds about 10–20 ms on analog; digital systems about 14–44 ms, and ArtLynk about 65 ms in one test (as of Nov 2026; <a href="radio-video-goggles.html">chapter 5</a> has the measurements).</p>
+          <p>Does it matter? Distance = speed × time. At 45 m/s, a racing speed, 10 ms of delay is 0.45 m of travel; at 3 m/s it is 3 cm.<a class="cite" href="#src-24">[24]</a></p>
+        </div>
+      </details>
+
+      <h2 id="matching-trio">Motors, propellers and ESCs: a one-minute overview</h2>
+      <p>Every bit of lift comes from one trio working together: the <a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESC</a> (electronic speed controller) takes battery power and switches it into the three wires of a <a class="term" data-term="brushless-motor" href="../reference/glossary.html#term-brushless-motor">brushless motor</a> thousands of times a second; the motor spins the propeller; the propeller throws air down.<a class="cite" href="#src-25">[25]</a> Three choices must agree: the motor, the propeller and the battery voltage. Match them and the drone is smooth and cool; mismatch them and you get hot motors, short flights or burnt parts.<a class="cite" href="#src-4">[4]</a> You will meet three codes:</p>
+      <ul>
+        <li><strong>2207</strong> on a motor: a <a class="term" data-term="stator" href="../reference/glossary.html#term-stator">stator</a> 22 mm wide and 7 mm tall.<a class="cite" href="#src-4">[4]</a></li>
+        <li><strong><a class="term" data-term="kv" href="../reference/glossary.html#term-kv">KV</a></strong>: revolutions per minute per volt, with no propeller on. It is not a quality score.<a class="cite" href="#src-4">[4]</a> A 65 mm tiny whoop uses motors as small as 0702, at 23,000–30,000 KV on one cell.<a class="cite" href="#src-26">[26]</a></li>
+        <li><strong>5×4.3×3</strong> on a propeller: diameter × <a class="term" data-term="prop-pitch" href="../reference/glossary.html#term-prop-pitch">pitch</a> × blades, so 5 inches across, 4.3 inches of pitch, three blades.<a class="cite" href="#src-27">[27]</a></li>
+      </ul>
+      <p>You will choose these parts only when you build; <a href="should-you-build.html">Should you build?</a> and <a href="your-first-build.html">Your first build</a> walk you through it. Heat and thin mountain air both cost thrust; see <a href="scenic-flying.html#thin-air">Thin air</a>.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Reading motor, propeller and ESC specs</summary>
+        <div class="deeper__body">
+          <p><strong>Reading a motor: 2207 and KV.</strong> Inside a motor, the fixed stator has copper coils; around it a spinning “bell” carries magnets. The ESC pulses the coils in sequence and the bell turns.<a class="cite" href="#src-4">[4]</a> A bigger stator gives more torque (twisting strength) but weighs more. A 2,300 KV motor on 12.6 V (a full 3-cell pack) would spin about 29,000 rpm unloaded; with a propeller it spins much slower. A higher KV on the same propeller draws more current and runs hotter.<a class="cite" href="#src-4">[4]</a></p>
+          <p>The right KV falls as battery voltage or propeller size rises. For a 5-inch drone, an expert’s typical ranges are about 2,300–2,800 KV on a 4-cell battery or 1,600–2,100 KV on a 6-cell battery.<a class="cite" href="#src-4">[4]</a> Think of KV and propeller pitch like bicycle gears: a big propeller on a high-KV motor is a hard gear your legs cannot turn, so the motor overheats.<a class="cite" href="#src-4">[4]</a></p>
+          <p><strong>Reading a propeller: 5×4.3×3.</strong> The trade-offs, all from the same guide:<a class="cite" href="#src-27">[27]</a></p>
+          <ul>
+            <li><strong>Bigger is more efficient, but slower to respond.</strong> A large paddle moving slowly beats a small paddle moving fast, but it has more inertia, so its speed changes more slowly and it needs a stronger, heavier motor.</li>
+            <li><strong>Lower pitch is smoother.</strong> It loads the motor less and changes speed faster. Higher pitch moves more air per turn and suits higher forward speed, but draws more current and heats the motor.</li>
+            <li><strong>More blades add thrust, and also drag, weight and motor load.</strong> Two blades suit long range; three are standard for freestyle at 5 inches and below.</li>
+            <li><strong>Direction matters.</strong> Two propellers spin each way. Fitting the wrong one, or one upside down, can stop take-off or flip the drone.</li>
+          </ul>
+          <p><strong>Thrust tables: useful, but not a promise.</strong> Makers publish tables of thrust, current and efficiency per propeller. Use them to check three things: that four times the maximum thrust is well above your weight; that the full-throttle current fits your ESC and battery; and which choice is most efficient near hover. Example: 600 g all-up weight with each motor making 1,000 g at full throttle gives 4,000 ÷ 600 = 6.7:1, enough for freestyle; hover needs only about 150 g per motor.<a class="cite" href="#src-4">[4]</a> The caveat: these are measured on a stand in still air. In flight, moving air changes how the blades bite, and propellers can make substantially less thrust than on the stand, so choose propellers by flying them. They are cheap.<a class="cite" href="#src-27">[27]</a></p>
+          <p><strong>ESCs: the amp rating is a ceiling.</strong> Most builds use a <strong>4-in-1 ESC</strong>, one board holding four ESCs, usually stacked under the flight controller. The ESC’s amp rating is a limit, not what the motors will draw: a board rated 60 A per motor can handle 240 A in total, while about 100 A total is already heavy for a 5-inch drone.<a class="cite" href="#src-25">[25]</a> Also check the ESC supports your battery’s cell count; some are limited to 4 cells.<a class="cite" href="#src-25">[25]</a></p>
+          <p>The flight controller talks to the ESC in a digital language called <a class="term" data-term="dshot" href="../reference/glossary.html#term-dshot">DShot</a>. You do not need the details now, only this: buy ESCs that already have the firmware they need. The old BLHeli_32 firmware stopped being developed in 2024; existing ESCs keep working but cannot be reflashed, and the open-source replacements are Bluejay and AM32.<a class="cite" href="#src-28">[28]</a> Flashing is irreversible on some boards, so leave the firmware alone: Oscar Liang’s advice is to stick with what the ESC came with for now.<a class="cite" href="#src-29">[29]</a> (Firmware is a fast-moving area; as of Nov 2026.)</p>
+
+          <div class="myth" role="note">
+            <p class="myth__head">Myth vs reality</p>
+            <div class="myth__pair">
+              <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>Higher KV, a bigger-amp ESC or more propeller pitch always means faster.</p></div>
+              <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Each only pays off when the three parts match. Higher KV draws more current and heat;<a class="cite" href="#src-4">[4]</a> the ESC’s amp rating is just a limit;<a class="cite" href="#src-25">[25]</a> too much pitch can load the motor so it cannot reach high rpm.<a class="cite" href="#src-27">[27]</a></p></div>
+            </div>
+          </div>
+
+          <div class="callout callout--safety" role="note">
+            <p class="callout__title">Safety <span>Check the motor screws</span></p>
+            <p>Carbon fibre conducts electricity. A motor screw that is too long can touch the coils inside and short them, causing one motor to run hot, oscillations that tuning cannot fix, or a motor that burns out for no obvious reason. A rule of thumb: the screw should be about 2 mm longer than the arm is thick (a 5 mm arm takes a 7 mm screw). A multimeter on continuity mode will beep if a screw touches the winding.<a class="cite" href="#src-30">[30]</a> We recommend doing this check on every build.</p>
+          </div>
+
+          <div class="callout callout--india" role="note">
+            <p class="callout__title">India <span>Parts and prices</span> <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></p>
+            <p>Mainstream 5-inch motors are stocked by Indian retailers: on 27 Nov 2026 a T-Motor Velox V2207 V3 1750 KV was ₹2,132 including GST at Zbotic (in stock),<a class="cite" href="#src-31">[31]</a> and an EMAX ECO II 2207 1700 KV was ₹1,935 including GST at Robocraze (“only 5 left”).<a class="cite" href="#src-32">[32]</a> This guide’s default first build is a sub-250 g 3-inch (see <a href="should-you-build.html">Should you build?</a>); its small 1404 motors, frames and props are much thinner in Indian stock, so expect to import one or two parts singly. Prices change, so check before you rely on them. Some listings sell older or toy-class parts that suit a modern build poorly, so look for modern firmware and DShot support before buying; that is our inference from the listings we saw, not a verified finding.</p>
+          </div>
+
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 20 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/motors/" target="_blank" rel="noopener noreferrer">How to Choose FPV Drone Motors</a></p>
+            <p class="link-card__meta">Oscar Liang · updated Aug 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The most complete beginner-to-intermediate guide we found to motor codes, KV, voltage and thrust tables. His propeller and ESC guides are linked from it.</dd></div>
+              <div><dt>Look for</dt><dd>The motor-size and KV table by drone class, and the section on thrust-to-weight.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Long, with affiliate links and some US and European product picks. Use it to understand, not to shop.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Why bigger propellers are more efficient</summary>
+        <div class="deeper__body">
+          <p><strong>Disc loading</strong> is the drone’s weight divided by the total area of its propeller discs.<a class="cite" href="#src-27">[27]</a> A 650 g quad with four 5-inch (0.127 m) propellers has a disc area of 4 × π × 0.0635² = 0.0507 m², so about 12.8 kg per square metre.</p>
+          <p>Standard textbook “momentum theory” (our own calculation; not from the dossier’s sources) says the ideal hover power is √(T³ ÷ (2ρA)), where T is the thrust in newtons, ρ is air density (1.225 kg/m³ at sea level) and A is the disc area. For T = 6.4 N: about 46 W with four 5-inch propellers, about 33 W with four 7-inch ones (A = 0.0993 m²), roughly 30% less. Real power is higher, but the direction is right: for the same thrust, bigger discs need less power.</p>
+          <p><strong>Top speed ceiling.</strong> A propeller of pitch 4.3 in at 30,000 rpm would advance at 30,000 × 4.3 ÷ 60 = 2,150 inches per second, about 55 m/s (197 km/h). Drag and angle of attack make real speeds lower.<a class="cite" href="#src-27">[27]</a></p>
+        </div>
+      </details>
+
+      <h2 id="what-to-learn">What you actually need to learn first</h2>
+      <p>Back to your question: <em>“What basics do I need to read up on and understand: aerodynamics, voltage, energy?”</em> Learn <em>deeply</em> the three-chain model and what happens when each chain fails, plus LiPo battery safety and the law. Learn to a <em>working</em> level voltage and cell count, how flight modes and arming work, and how to read link quality. Know the rest <em>by name only</em>: PID tuning, filters, blackbox logs, antenna design, custom firmware.<a class="cite" href="#src-33">[33]</a><a class="cite" href="#src-8">[8]</a> That ranking is our judgement, built mainly on one expert’s beginner guide and the Betaflight documentation.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>How deeply to learn each topic. Deep: you could explain it to a friend. Working: you can set it up and use it. Name only: you know what it is.</caption>
+          <thead><tr><th scope="col">Topic</th><th scope="col">Before your first whoop flight</th><th scope="col">Before your first build</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Three-chain model</th><td>Deep</td><td>Deep</td></tr>
+            <tr><th scope="row">Link loss and failsafe</th><td>Deep</td><td>Deep</td></tr>
+            <tr><th scope="row">Battery and LiPo safety</th><td>Deep</td><td>Deep</td></tr>
+            <tr><th scope="row">Simulator practice</th><td>Deep</td><td>Deep</td></tr>
+            <tr><th scope="row">Legal and airspace</th><td>Deep</td><td>Deep</td></tr>
+            <tr><th scope="row">Video link basics</th><td>Working</td><td>Working</td></tr>
+            <tr><th scope="row">Flight modes and arming</th><td>Working</td><td>Working</td></tr>
+            <tr><th scope="row">Soldering and parts compatibility</th><td>Name only</td><td>Deep</td></tr>
+            <tr><th scope="row">Propeller and motor basics</th><td>Name only</td><td>Working</td></tr>
+            <tr><th scope="row">PID, filters, blackbox</th><td>Name only</td><td>Name only</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>How much maths?</strong> Arithmetic and unit sense. The only formulas that matter early are these: cell count × 3.7 V gives a battery’s nominal voltage; volts × amp-hours gives energy in watt-hours (<a href="power-and-batteries.html">Chapter 4</a>); distance = speed × time (for latency); thrust-to-weight = total thrust ÷ weight; and packet interval = 1,000 ÷ rate in hertz, in milliseconds. Everything else is better learned with pictures and sliders, like those in this guide.</p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>Spend your first hours on a simulator with a radio that will also work on a real drone. This guide’s pick is the RadioMaster Pocket (ELRS); keep it on ELRS 3.x, because ELRS 4.x will not bind to the 3.x receivers in current whoops. Plan on about 5–20 simulator hours, judged by the drill gates in <a href="learning-to-fly.html#simulator">Learning to fly</a>, not by the clock (Oscar Liang now says “at least 5 to 10 hours”; some forum veterans say 20–30).<a class="cite" href="#src-33">[33]</a> Liftoff costs ₹899 on Steam India (as of Nov 2026). That is where most of the skill is built. See <a href="should-you-build.html">Should you build?</a> too, since building is this guide’s path.</p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · long</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/fpv-drone-guide" target="_blank" rel="noopener noreferrer">How To Get Started With FPV Drone, The Ultimate Beginner’s Guide</a></p>
+        <p class="link-card__meta">Oscar Liang · page current Nov 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The best single overview we found of the whole start-up path, from simulator to first quad.<a class="cite" href="#src-33">[33]</a></dd></div>
+          <div><dt>Look for</dt><dd>The order he suggests for learning, and his simulator advice.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Not India-aware (no Indian law, shops or prices), and it carries affiliate product picks. Our guide has none.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-flight">
+        <p class="quiz__kicker kicker">Quick check</p>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You push the right stick forward. Which motors speed up?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-flight-1"> The back pair.</label><p class="quiz__why">Right. The back pair spins faster than the front, so the frame pitches nose down and part of the thrust points forwards.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-1"> The front pair.</label><p class="quiz__why">That lifts the front, so the nose pitches up and the drone moves backwards. Tempting if you think of the front motors “pulling” the drone along.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-1"> One diagonal pair.</label><p class="quiz__why">Speeding up one diagonal and slowing the other is yaw: the drone turns on the spot. The right stick is pitch and roll, not yaw.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You tilt forward in Angle mode and do not touch the throttle. What happens to your height?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-flight-2"> It drops, because the upward part of the thrust shrinks as you tilt.</label><p class="quiz__why">Right. Only T cos θ holds the drone up. At 30° you would need about 15% more thrust to keep your height.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-2"> It stays the same, because the throttle did not change.</label><p class="quiz__why">Same throttle means same total thrust, but less of it points up once you tilt, so you sink.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-2"> It rises, because the drone is moving faster.</label><p class="quiz__why">Speed does not make the drone climb here. Tilting moves thrust away from the vertical.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">A drone weighs 600 g and its four motors each make 1,000 g of thrust at full throttle. What is its thrust-to-weight ratio?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-flight-3"> About 6.7 : 1</label><p class="quiz__why">Right: (4 × 1,000) ÷ 600 = 6.7, in the freestyle range, and a hover at roughly 15% of full thrust in a simple estimate.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-3"> About 1.7 : 1</label><p class="quiz__why">That is 1,000 ÷ 600 for a single motor. The ratio uses the total of all four motors.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-3"> About 0.15 : 1</label><p class="quiz__why">That is 600 ÷ 4,000, the ratio upside down. Thrust goes on top.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your drone wobbles and one motor is hot. What do you do first?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-flight-4"> Check the mechanics: bent propellers, loose screws, motor screws that are too long.</label><p class="quiz__why">Right. Vibration and shorted windings cause these symptoms, and no tuning can fix them.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-4"> Raise the D gain until it stops.</label><p class="quiz__why">Too much D amplifies noise, which makes oscillation and hot motors worse.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-4"> Buy a higher-KV motor.</label><p class="quiz__why">Higher KV on the same propeller draws more current and runs hotter.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your radio link drops 30 m away on a Betaflight quad with default settings and no GPS. What happens?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-flight-5"> The motors stop about 1.5 s after the last good signal and it falls.</label><p class="quiz__why">Right. Betaflight holds your last commands briefly, Stage 1 centres the sticks and cuts throttle, then Stage 2 (Drop) stops the motors. That is why you bench-test failsafe and fly where a falling drone hurts nobody.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-5"> It flies back to where it took off.</label><p class="quiz__why">Only with a GPS fitted, GPS Rescue set up, and a GPS fix and home point. This quad has none of them.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-flight-5"> It hovers in place until the link returns.</label><p class="quiz__why">Without GPS it cannot hold its position, and the default failsafe does not try: it cuts throttle and then stops the motors.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-flight">
+        <p class="flashcards__title kicker">Flashcards</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>How does a quad move sideways?</dt><dd>It tilts, so part of the thrust points sideways.</dd></div>
+          <div class="flashcard"><dt>Why do two props spin each way?</dt><dd>So their reaction torques cancel in hover.</dd></div>
+          <div class="flashcard"><dt>Thrust needed to hold height at tilt θ</dt><dd>Weight ÷ cos θ: 1.15 × at 30°, 2 × at 60°.</dd></div>
+          <div class="flashcard"><dt>Thrust-to-weight ratio</dt><dd>Total max thrust ÷ weight. At least 2; 5 or more for freestyle.</dd></div>
+          <div class="flashcard"><dt>The control loop</dt><dd>Sense (gyro), compare (setpoint − gyro), correct (PID and mixer), thousands of times a second.</dd></div>
+          <div class="flashcard"><dt>Acro versus Angle</dt><dd>Acro: stick sets rotation rate. Angle: stick sets lean angle and the drone self-levels.</dd></div>
+          <div class="flashcard"><dt>You centre the sticks at speed. What happens?</dt><dd>It keeps sliding; tilt back to brake.</dd></div>
+          <div class="flashcard"><dt>Default Betaflight failsafe?</dt><dd>About 1.5 s after the last good signal the motors stop; the drone falls.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>You do not need aerodynamics or electronics first: learn the tilt picture, the three chains and how each fails, LiPo safety and the law.</li>
+          <li>An FPV drone has no steering. It moves by changing the speed of four fixed propellers; tilting the frame points thrust sideways.</li>
+          <li>A tilted drone sinks unless you add throttle (thrust needed = weight ÷ cos of tilt), and it keeps sliding after you level out.</li>
+          <li>Thrust-to-weight of at least 2 is the minimum; 5 or more is freestyle. More is livelier but twitchier.</li>
+          <li>A flight controller keeps the unstable drone upright by sensing, comparing and correcting thousands of times a second.</li>
+          <li>Think of three chains (control, video, power) and know what each does when it fails. By default, Betaflight stops the motors 1.5 s after the radio link drops, and the drone falls.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <div class="callout callout--legal" role="note" id="flying-today">
+          <p class="callout__title">Legal</p>
+          <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India’s Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has “temporarily suspended” registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA’s drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+        </div>
+        <p>You now have the picture every later chapter hangs on. Here is how it applies to this guide’s path: simulator now, then a whoop, then your own build, then a digital camera for scenic flying.</p>
+        <ul>
+          <li><strong>In the simulator (now).</strong> Get the radio first (the RadioMaster Pocket, kept on ELRS 3.x) and fly about 5–20 hours. Fly in Acro from day one and practise the two habits this chapter predicts: add throttle when you tilt, and tilt back to brake, because centring the sticks does not stop you.</li>
+          <li><strong>On your whoop (the Aquila20 kit).</strong> It starts in N mode (altitude hold), then S, then M with no assists; M is where those habits pay off. Expect a bouncy last few centimetres when landing (ground effect). Before the first flight, test with the propellers off what it does when you switch the radio off, because its failsafe is not documented. Fly it indoors only, and only if you accept that indoor flying is legally unsettled.</li>
+          <li><strong>When you build (a sub-250 g 3-inch analog quad).</strong> Come back to the parts expander above and do the screw check on every motor. Bench-test failsafe with the propellers off: by default the motors stop and the quad falls. It flies only once it has a UIN.</li>
+          <li><strong>On the scenic day (with a UIN).</strong> A drone at a hill viewpoint has less spare thrust and needs braking room. Keep it well away from cliffs and people, read <a href="scenic-flying.html#thin-air">Thin air</a> before a mountain trip, pick a place from <a href="scenic-india.html">Scenic India</a>, and take the printable <a href="../reference/field-cards.html">field cards</a>.</li>
+        </ul>
+        <p>Next, <a href="power-and-batteries.html">Power: electricity, batteries and flight time</a> explains the energy behind all this thrust, and <a href="radio-video-goggles.html">Radio, video and goggles</a> covers the control and video chains.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">NASA Glenn Research Center, “<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/" target="_blank" rel="noopener noreferrer">Four Forces on an Airplane</a>”, Beginner’s Guide to Aeronautics, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-2">NASA Glenn Research Center, “<a href="https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/newtons-laws-of-motion/" target="_blank" rel="noopener noreferrer">Newton’s Laws of Motion</a>”, Beginner’s Guide to Aeronautics, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-3">Oscar Liang, “<a href="https://oscarliang.com/pid" target="_blank" rel="noopener noreferrer">PID Tuning Guide</a>”, undated (golf analogy added July 2018). Accessed 15 Nov 2026.</li>
+          <li id="src-4">Oscar Liang, “<a href="https://oscarliang.com/motors/" target="_blank" rel="noopener noreferrer">How to Choose FPV Drone Motors</a>”, updated 14 Aug 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-5">Oscar Liang, “<a href="https://oscarliang.com/throttle-mid-expo/" target="_blank" rel="noopener noreferrer">How to Setup Throttle Mid &amp; Throttle Expo in Betaflight</a>”, 28 Feb 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-6">Betaflight documentation, “<a href="https://betaflight.com/docs/development/Signal-Flow-Diagram" target="_blank" rel="noopener noreferrer">Signal Flow Diagram</a>”, master branch of 16 Sep 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-7">Oscar Liang, “<a href="https://oscarliang.com/best-looptime-flight-controller" target="_blank" rel="noopener noreferrer">Looptime and Flight Controller</a>”, about 2019; Betaflight 3.x/4.0 era, so numbers may have changed. Accessed 15 Nov 2026.</li>
+          <li id="src-8">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/getting-started" target="_blank" rel="noopener noreferrer">Getting Started</a>”, undated. Accessed 27 Nov 2026.</li>
+          <li id="src-9">Oscar Liang, “<a href="https://oscarliang.com/betaflight-filtering/" target="_blank" rel="noopener noreferrer">Betaflight Filtering 101</a>”, undated (page current Nov 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-10">Oscar Liang, “<a href="https://oscarliang.com/excessive-d-gain-cause-oscillations-motor-overheat/" target="_blank" rel="noopener noreferrer">Why Does Excessive D Gain Cause Oscillations and Motor Overheating?</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-11">Brian Douglas, MathWorks, “<a href="https://www.mathworks.com/videos/understanding-pid-control-part-1-what-is-pid-control--1527089264373.html" target="_blank" rel="noopener noreferrer">What Is PID Control? | Understanding PID Control, Part 1</a>”, video, 11:41, 31 May 2018. Accessed 27 Nov 2026.</li>
+          <li id="src-12">Oscar Liang, “<a href="https://oscarliang.com/acro-angle-horizon-modes/" target="_blank" rel="noopener noreferrer">Why You Should Fly Acro Mode and NOT Angle or Horizon Mode</a>”, 12 Jun 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-13">Oscar Liang, “<a href="https://oscarliang.com/best-tinywhoop-settings/" target="_blank" rel="noopener noreferrer">Best Settings for Tiny Whoop Optimal Performance – Betaflight, Bluejay, FPV, and Radio Configurations</a>”, 25 Feb 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-14">German Aerospace Center (DLR), “<a href="https://www.dlr.de/en/as/latest/news/using-soap-bubbles-and-high-speed-cameras-flow-research-on-quadcopters" target="_blank" rel="noopener noreferrer">Using soap bubbles and high-speed cameras: flow research on quadcopters</a>”, 15 Sep 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-15">IntoFPV forum, “<a href="https://intofpv.com/archive/index.php/thread-3457.html" target="_blank" rel="noopener noreferrer">What causes full throttle wobble?</a>”, 9 May 2017 (community discussion). Accessed 15 Nov 2026.</li>
+          <li id="src-16">AGI, “<a href="https://www.agi.com/articles/aviator-pro-drones-and-falling-into-the-vortex-rin" target="_blank" rel="noopener noreferrer">Aviator Pro, Drones, and Falling Into the Vortex Ring State</a>”, 17 Dec 2018 (software vendor’s simulation write-up). Accessed 15 Nov 2026.</li>
+          <li id="src-17">Bartosz Ciechanowski, “<a href="https://ciechanow.ski/airfoil/" target="_blank" rel="noopener noreferrer">Airfoil</a>”, 27 Feb 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-18">Oscar Liang, “<a href="https://oscarliang.com/quadcopter-hardware-overview/" target="_blank" rel="noopener noreferrer">Quadcopter Hardware Overview, Every Component Explained</a>”, created 2013, last edited 2018; wiring details dated, part roles still hold. Accessed 15 Nov 2026.</li>
+          <li id="src-19">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe</a>”, undated, current guide. Accessed 27 Nov 2026.</li>
+          <li id="src-20">Betaflight documentation, “<a href="https://betaflight.com/docs/wiki/guides/current/GPS-Rescue" target="_blank" rel="noopener noreferrer">GPS Rescue</a>”, undated, current guide. Accessed 15 Nov 2026.</li>
+          <li id="src-21">ArduPilot documentation, “<a href="https://ardupilot.org/copter/docs/common-blheli32-passthru.html" target="_blank" rel="noopener noreferrer">BLHeli32, AM32, and BLHeli_S ESCs</a>”, page current Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-22">DJI, “<a href="https://repair.dji.com/help/content?customId=en-us03400006776&amp;spaceId=34&amp;re=US&amp;lang=en&amp;documentType=artical&amp;paperDocType=paper" target="_blank" rel="noopener noreferrer">Drone RTH Logic</a>”, undated; maker information. Accessed 27 Nov 2026.</li>
+          <li id="src-23">DJI, “<a href="https://www.dji.com/global/avata-2/faq" target="_blank" rel="noopener noreferrer">DJI Avata 2 FAQ</a>”, undated; maker information. Accessed 27 Nov 2026.</li>
+          <li id="src-24">Oscar Liang, “<a href="https://oscarliang.com/fpv-drone-latency/" target="_blank" rel="noopener noreferrer">FPV Drone Latency Explained: What It Is and How to Reduce It</a>”, page current Nov 2026; one expert’s ranges, not lab data. Accessed 27 Nov 2026.</li>
+          <li id="src-25">Oscar Liang, “<a href="https://oscarliang.com/esc/" target="_blank" rel="noopener noreferrer">ESC for FPV drones, how to choose</a>”, 22 Jun 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-26">Oscar Liang, “<a href="https://oscarliang.com/table-prop-motor-lipo-weight/" target="_blank" rel="noopener noreferrer">Lookup Table: Motor &amp; Prop Sizes, KV, Battery Cell Count, and Weight for FPV Drone Builds</a>”, 10 Dec 2024 (page current Nov 2026). Accessed 27 Nov 2026.</li>
+          <li id="src-27">Oscar Liang, “<a href="https://oscarliang.com/propellers/" target="_blank" rel="noopener noreferrer">FPV Drone Propellers, how to choose</a>”, 17 Sep 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-28">Oscar Liang, “<a href="https://oscarliang.com/end-of-blheli_32/" target="_blank" rel="noopener noreferrer">The End of BLHeli_32</a>”, Jun 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-29">Oscar Liang, “<a href="https://oscarliang.com/identify-esc-firmware/" target="_blank" rel="noopener noreferrer">How to identify ESC firmware</a>”, Nov 2023, comments to Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-30">Oscar Liang, “<a href="https://oscarliang.com/check-motor-screws-touching-winding" target="_blank" rel="noopener noreferrer">Check if motor screws are touching motor winding</a>”, Jun 2017, updated Sep 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-31">Zbotic, “<a href="https://zbotic.in/product/t-motor-velox-v2207-v3-0-5%e2%80%b3freestyle-fpv-racing-drone-motor-4-6s-1750-kv/" target="_blank" rel="noopener noreferrer">T Motor Velox V2207 V3.0 5″ Freestyle FPV Racing Drone Motor 4-6S 1750 KV (product page)</a>”, price seen 27 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-32">Robocraze, “<a href="https://robocraze.com/products/emax-eco-ii-series-2207-1700kv-brushless-motor-for-fpv-racing-drones" target="_blank" rel="noopener noreferrer">EMAX ECO II Series 2207 1700KV Brushless Motor (product page)</a>”, price seen 27 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-33">Oscar Liang, “<a href="https://oscarliang.com/fpv-drone-guide" target="_blank" rel="noopener noreferrer">How To Get Started With FPV Drone, The Ultimate Beginner’s Guide</a>”, page current Nov 2026. Accessed 27 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="how-a-quad-flies/how-a-quad-flies.model.js"></script>
+<script src="how-a-quad-flies/how-a-quad-flies.js"></script>
+</body>
+</html>

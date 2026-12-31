@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The brain: flight controllers and flight modes · Zero to FPV</title>
+<meta name="description" content="Angle, horizon, acro, GPS rescue and DJI’s N/S/M modes — what each company offers and which to learn on.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/brains-and-flight-modes.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="brains-and-flight-modes">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part B · How an FPV drone works</span><span aria-hidden="true">·</span><span>Chapter 6</span></p>
+        <h1>The brain: flight controllers and flight modes</h1>
+        <p class="lede">Angle, horizon, acro, GPS rescue and DJI’s N/S/M modes — what each company offers and which to learn on.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 25 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>What the flight controller does, and which firmware your whoop and your first build will run.</li>
+            <li>Sort any flight mode from any company onto one ladder with a single question.</li>
+            <li>What arming is, and why disarming fast is your first safety habit.</li>
+            <li>Say what happens when you let go of the sticks, or when the radio link drops.</li>
+            <li>Choose which mode to learn on, and what to set (and not set) in your first weeks.</li>
+          </ul>
+          <p class="learn__answers">Answers your question: “How many flight modes are there, and what does each company offer?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture it. You are on a ridge above a valley, goggles on, the quad hovering a few metres in front of you. The video feed shows pine trees and a river a long way down. Your thumbs ease off the sticks for a second while you look around. What does the drone do?</p>
+      <p>On a DJI camera drone, it stops and waits for you. On the typical hobby FPV quad you will build, it keeps going the way it was already tilted. Same sticks, same radio, very different outcome. The difference is not the motors or the battery. It is the small computer that decides how much to help you: the <a class="term" data-term="flight-controller" href="../reference/glossary.html#term-flight-controller">flight controller</a> and the <a class="term" data-term="flight-mode" href="../reference/glossary.html#term-flight-mode">flight mode</a> it is running.</p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Short answer <span>How many flight modes?</span></p>
+        <p>Counted as <em>kinds of help</em>, about six: the rungs of the ladder below. A Betaflight quad, like the one you will build, gives you three to fly in (Acro, Angle and Horizon) plus safety nets such as GPS Rescue.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a> DJI drones give three or four letters (C, N, S, M), and only M is Acro.<a class="cite" href="#src-3">[3]</a><a class="cite" href="#src-4">[4]</a> Your first whoop, the BetaFPV Aquila20, has BetaFPV’s own N, S and M.<a class="cite" href="#src-5">[5]</a> You will learn Acro, with Angle on a switch. Full table: <a href="#each-company">How many modes</a>.</p>
+      </div>
+
+      <h2 id="brain">What the flight controller does</h2>
+      <p>The flight controller (FC) is a small circuit board in the middle of the drone. It does one job, over and over: it reads what you ask for (from the radio <a class="term" data-term="receiver" href="../reference/glossary.html#term-receiver">receiver</a>), measures what the drone is actually doing (with a <a class="term" data-term="gyro" href="../reference/glossary.html#term-gyro">gyro</a>), and changes the speed of each motor to close the gap. This loop runs several thousand times a second: Betaflight expects 4,000 on F4 boards with RPM filtering, more on faster processors.<a class="cite" href="#src-6">[6]</a> A human cannot balance a quadcopter. This board balances it for you.</p>
+
+      <figure class="figure" id="fig-fc-loop">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 170" role="img" aria-labelledby="fig-fc-loop-t fig-fc-loop-d">
+            <title id="fig-fc-loop-t">The flight controller loop</title>
+            <desc id="fig-fc-loop-d">The receiver hears your radio and passes your stick commands to the flight controller. The gyro reports to the flight controller how fast the drone is rotating. The flight controller sends motor commands to the motor controllers.</desc>
+            <defs><marker id="fig-fc-loop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-signal"/></marker></defs>
+            <rect x="8" y="20" width="96" height="56" rx="10" class="f-soft s-muted" stroke-width="2"/>
+            <text x="56" y="44" text-anchor="middle">Receiver</text>
+            <text x="56" y="64" text-anchor="middle" class="t-small t-muted">hears your radio</text>
+            <path d="M108 48 H 142" class="s-signal w-3" marker-end="url(#fig-fc-loop-arrow)"/>
+            <rect x="146" y="14" width="112" height="68" rx="10" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="202" y="42" text-anchor="middle" class="t-bold">Flight</text>
+            <text x="202" y="62" text-anchor="middle" class="t-bold">controller</text>
+            <path d="M262 48 H 296" class="s-signal w-3" marker-end="url(#fig-fc-loop-arrow)"/>
+            <rect x="300" y="20" width="92" height="56" rx="10" class="f-soft s-muted" stroke-width="2"/>
+            <text x="346" y="44" text-anchor="middle">Motor</text>
+            <text x="346" y="64" text-anchor="middle">controllers</text>
+            <path d="M202 112 V 86" class="s-signal w-2" marker-end="url(#fig-fc-loop-arrow)"/>
+            <rect x="110" y="116" width="184" height="44" rx="10" class="f-paper s-muted" stroke-width="2"/>
+            <text x="202" y="136" text-anchor="middle" class="t-small">Gyro: “how fast am I</text>
+            <text x="202" y="153" text-anchor="middle" class="t-small">rotating right now?”</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> The sticks do not spin the motors directly. The receiver passes on what you want; the flight controller compares that with what the gyro reports and adjusts every motor.</figcaption>
+      </figure>
+
+      <h3 id="board-parts">The parts of the board you will meet</h3>
+      <p>Besides the processor and gyro, the board has serial ports (<a class="term" data-term="uart" href="../reference/glossary.html#term-uart">UARTs</a>) for the receiver, video and GPS, a voltage regulator (<a class="term" data-term="bec" href="../reference/glossary.html#term-bec">BEC</a>), and often an <a class="term" data-term="osd" href="../reference/glossary.html#term-osd">on-screen display (OSD)</a> chip and blackbox memory that records flights.<a class="cite" href="#src-7">[7]</a> You only choose these when you build.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Choosing a flight controller for your build</summary>
+        <div class="deeper__body">
+          <p>On a build, the flight controller usually comes as a <a class="term" data-term="stack" href="../reference/glossary.html#term-stack">stack</a> (a flight controller on top of a separate motor-controller board) or as one all-in-one board. What to check:</p>
+          <ul>
+            <li><strong>Processor.</strong> Boards are sold as F4, F7, H7, G4 or AT32. Oscar Liang’s November 2026 guide says the real flight difference between them is small.<a class="cite" href="#src-7">[7]</a> What matters more is memory: Betaflight’s design guidelines list the F411, F722 and G474 at 512 KB, the smallest supported, and new F411 designs are not accepted from Version 3.0 of the guidelines (28 September 2026).<a class="cite" href="#src-6">[6]</a> Oscar Liang says 512 KB is still enough for most people for now.<a class="cite" href="#src-7">[7]</a></li>
+            <li><strong>Gyro.</strong> The sensor that measures rotation speed. Betaflight recommends the ICM-42688-P and calls the BMI270 “not recommended” because it is uncalibrated and can leave 5–10% attitude errors.<a class="cite" href="#src-6">[6]</a> Boards change gyro chips during shortages, so check which one your board has.<a class="cite" href="#src-7">[7]</a></li>
+            <li><strong>UARTs.</strong> The receiver, a digital video system and a GPS each need one. Three free ones are enough for most builds.<a class="cite" href="#src-7">[7]</a></li>
+            <li><strong>BEC.</strong> Check its current rating, not only its voltage: a 9 V regulator rated for 1 A cannot necessarily power every digital video transmitter.<a class="cite" href="#src-7">[7]</a></li>
+          </ul>
+          <div class="myth" role="note">
+            <p class="myth__head">Myth vs reality</p>
+            <div class="myth__pair">
+              <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“An F7 flight controller flies better than an F4.”</p></div>
+              <div class="myth__side--real"><p class="myth__label">Reality</p><p>There is little real difference. Free UARTs, a good gyro and a BEC strong enough for your video system matter more.<a class="cite" href="#src-7">[7]</a></p></div>
+            </div>
+          </div>
+          <div class="callout callout--india" role="note">
+            <p class="callout__title">India <span>Check firmware on arrival</span></p>
+            <p><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span> Indian shop listings often give no firmware versions. One retailer still listed a SpeedyBee F7 stack with <a class="term" data-term="blheli-32" href="../reference/glossary.html#term-blheli-32">BLHeli_32</a> motor-controller firmware (the software inside the motor controllers, not the flight controller) at ₹9,128, out of stock on 27 Nov 2026. BLHeli’s maker ceased operations in 2024, so that firmware can never be updated.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-6">[6]</a> Prefer boards with open motor-controller firmware that is still maintained; the parts for your build are chosen in <a href="../chapters/your-first-build.html">Your first build</a>.</p>
+          </div>
+        </div>
+      </details>
+
+      <h3 id="firmware">Which firmware: Betaflight, INAV or ArduPilot?</h3>
+      <p><a class="term" data-term="firmware" href="../reference/glossary.html#term-firmware">Firmware</a> is the software running on the board. Four families matter:</p>
+      <ul>
+        <li><a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a> is the default for FPV quads, with the widest hardware support and the most tutorials.<a class="cite" href="#src-9">[9]</a> Its current stable release is 2026.6.2 (16 September 2026; still the latest on 27 November 2026).<a class="cite" href="#src-10">[10]</a> Your own build will run it.</li>
+        <li><a class="term" data-term="inav" href="../reference/glossary.html#term-inav">INAV</a> is navigation-first: waypoints, return to home, position hold, and excellent fixed-wing support.<a class="cite" href="#src-9">[9]</a></li>
+        <li><a class="term" data-term="ardupilot" href="../reference/glossary.html#term-ardupilot">ArduPilot</a> is the most capable open-source autopilot, with “the steepest learning curve”.<a class="cite" href="#src-9">[9]</a></li>
+        <li>Closed maker firmware that you cannot replace or tune: DJI’s goggle drones (Avata 2, Neo 2), and BetaFPV’s Aquila kits, which run BetaFPV’s own firmware, not Betaflight.<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-11">[11]</a></li>
+      </ul>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>Leave the firmware a quad arrives with alone while you learn. Betaflight’s numbering changed: 4.5 was followed by 2025.12 and then 2026.6, so there is no “4.6”, and many older tutorials show screens that no longer match.<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-10">[10]</a> Do not update a quad that flies well: flashing erases the maker’s settings.</p>
+      </div>
+
+      <h2 id="four-modes">“Mode” means four different things</h2>
+      <p>Before the ladder, one warning. Beginners get tangled because the word “mode” is used for four unrelated ideas. When someone says “mode”, ask: <em>which one?</em></p>
+      <div class="table-wrap">
+        <table class="table table--compare">
+          <caption>The four meanings of “mode”</caption>
+          <thead><tr><th scope="col">Meaning</th><th scope="col">It is about…</th><th scope="col">Examples</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a class="term" data-term="stick-mode" href="../reference/glossary.html#term-stick-mode">Stick mode</a></th><td>Your hands: which stick does what</td><td>Mode 1, Mode 2 (left stick = throttle and yaw), Mode 3</td></tr>
+            <tr><th scope="row">Flight mode</th><td>The drone: how much its computer helps</td><td>Acro, Angle, Position hold, Return to home</td></tr>
+            <tr><th scope="row">DJI letters</th><td>Product presets bundling speed and safety</td><td>C (Cine), N (Normal), S (Sport), M (Manual) on DJI drones</td></tr>
+            <tr><th scope="row">The Modes tab</th><td>A page in Betaflight or INAV where radio switches get tied to functions</td><td><strong>Arm</strong> (the most important one), Angle, beeper, turtle, LEDs</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>In the Modes tab, most entries are utility switches, and Acro is not listed: it is what you get when nothing else is on.<a class="cite" href="#src-1">[1]</a></p>
+      <p>Your <em>stick mode</em> is easy: pick Mode 2, the default on nearly all modern FPV radios and simulators, and never think about it again.<a class="cite" href="#src-12">[12]</a> Everything below is about <em>flight modes</em>.</p>
+
+      <h2 id="ladder">One ladder for every flight mode</h2>
+      <p>Here is the question that sorts any mode from any company: <strong>let go of the sticks. What happens next?</strong> The answer places the mode on a ladder.</p>
+      <p>Think of driving aids. Acro is a manual car with no assists. Angle is self-centring steering: the wheel straightens, but the car keeps rolling. Altitude hold is cruise control for height. Position hold is a brake that also pushes back against wind. Return home is “take me home” in a self-driving taxi. (The analogy breaks in one place: a car stays on the road by itself, and a quad in Acro or Angle does not keep its height for you.)</p>
+      <p>“Let go” means centring the steering sticks: roll, pitch and yaw. The throttle is different. In Acro and Angle nothing holds your height for you, so height is still your job. Each rung up needs more sensors or software.</p>
+
+      <figure class="figure" id="fig-ladder">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 330" role="img" aria-labelledby="fig-ladder-t fig-ladder-d">
+            <title id="fig-ladder-t">The autonomy ladder: six rungs from Acro to missions</title>
+            <desc id="fig-ladder-d">Six stacked rows. From the bottom: Acro needs only a gyro; Angle adds an accelerometer; Altitude hold adds a barometer or rangefinder; Position hold adds GPS or optical flow; Return home needs GPS; Missions add planning software. FPV pilots live on the bottom two rows.</desc>
+            <rect x="8" y="8" width="384" height="44" rx="8" class="f-soft s-muted" stroke-width="1.5"/>
+            <text x="20" y="36">6 Missions</text>
+            <text x="388" y="36" text-anchor="end" class="t-small t-muted">flies a plan or follows you</text>
+            <rect x="8" y="60" width="384" height="44" rx="8" class="f-soft s-muted" stroke-width="1.5"/>
+            <text x="20" y="88">5 Return home</text>
+            <text x="388" y="88" text-anchor="end" class="t-small t-muted">needs GPS</text>
+            <rect x="8" y="112" width="384" height="44" rx="8" class="f-soft s-muted" stroke-width="1.5"/>
+            <text x="20" y="140">4 Position hold</text>
+            <text x="388" y="140" text-anchor="end" class="t-small t-muted">GPS or optical flow</text>
+            <rect x="8" y="164" width="384" height="44" rx="8" class="f-soft s-muted" stroke-width="1.5"/>
+            <text x="20" y="192">3 Altitude hold</text>
+            <text x="388" y="192" text-anchor="end" class="t-small t-muted">barometer or rangefinder</text>
+            <rect x="8" y="216" width="384" height="44" rx="8" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="20" y="244" class="t-bold">2 Angle</text>
+            <text x="388" y="244" text-anchor="end" class="t-small t-muted">adds an accelerometer</text>
+            <rect x="8" y="268" width="384" height="44" rx="8" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="20" y="296" class="t-bold">1 Acro</text>
+            <text x="388" y="296" text-anchor="end" class="t-small t-muted">gyro only</text>
+            <text x="200" y="326" text-anchor="middle" class="t-small t-muted">Hobby FPV lives on the two teal rows</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> The ladder. Rung 1 needs only a gyro; every rung above needs more sensors or software. Rungs 3 to 6 do not exist on a bare FPV quad unless you add the hardware. The ladder is our own synthesis of the makers’ documents.</figcaption>
+      </figure>
+
+      <p>What each rung does when you let go:</p>
+      <ol class="steps">
+        <li><p class="steps__title"><a class="term" data-term="acro-mode" href="../reference/glossary.html#term-acro-mode">Acro</a> (also called Rate or Manual)</p><p>The drone keeps whatever tilt you left it at, and keeps flying that way. This is Betaflight’s and INAV’s default.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-13">[13]</a></p></li>
+        <li><p class="steps__title"><a class="term" data-term="angle-mode" href="../reference/glossary.html#term-angle-mode">Angle</a> (self-levelling)</p><p>The drone returns to level but keeps sliding sideways. Height is still yours. It needs an <a class="term" data-term="accelerometer" href="../reference/glossary.html#term-accelerometer">accelerometer</a>.<a class="cite" href="#src-1">[1]</a></p></li>
+        <li><p class="steps__title"><a class="term" data-term="altitude-hold" href="../reference/glossary.html#term-altitude-hold">Altitude hold</a></p><p>Levels and keeps its height, but drifts with momentum and wind. It uses a <a class="term" data-term="barometer" href="../reference/glossary.html#term-barometer">barometer</a>, GPS height or a <a class="term" data-term="rangefinder" href="../reference/glossary.html#term-rangefinder">rangefinder</a> (a small downward sensor that measures the distance to the ground).<a class="cite" href="#src-14">[14]</a></p></li>
+        <li><p class="steps__title"><a class="term" data-term="position-hold" href="../reference/glossary.html#term-position-hold">Position hold</a></p><p>Brakes, levels and stays over one spot, using <a class="term" data-term="gnss" href="../reference/glossary.html#term-gnss">GPS</a> or a downward-looking camera (<a class="term" data-term="optical-flow" href="../reference/glossary.html#term-optical-flow">optical flow</a>).<a class="cite" href="#src-10">[10]</a></p></li>
+        <li><p class="steps__title">Return home</p><p>Climbs, flies back and lands. Mostly an emergency action.<a class="cite" href="#src-2">[2]</a></p></li>
+        <li><p class="steps__title">Missions</p><p>Follows a plan or a subject by itself: DJI’s subject-following (FocusTrack), INAV waypoints, ArduPilot Auto.<a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-15">[15]</a></p></li>
+      </ol>
+      <p><strong>Why choose the mode with no help?</strong> In Angle the stick sets a tilt, capped at 60°, and the quad pulls itself level whenever you ease off, so it cannot hold a steep dive or a smooth arc. In Acro it stays pointed exactly where you left it: you can hold a line down a hillside or roll through a gap, the moves that make scenic FPV footage.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-17">[17]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Angle mode holds the drone in place.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Angle only levels the drone. Let go and it keeps its momentum and drifts with the wind. Holding a spot needs GPS or optical flow, which is rung 4. Even Betaflight’s altitude hold alone gives, in its own words, no position stability.<a class="cite" href="#src-14">[14]</a></p></div>
+        </div>
+      </div>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“Acro means the stabilisation is switched off.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>In Acro the gyro still holds whatever attitude you left. Only the self-levelling is missing.<a class="cite" href="#src-1">[1]</a></p></div>
+        </div>
+      </div>
+
+      <h2 id="try-it">Try it: let go of the sticks</h2>
+      <p><strong>Phone demo first:</strong> hold your phone flat. That is Angle with the sticks centred. Now tilt it and keep it tilted. That is Acro. The phone does not straighten itself.</p>
+      <p>Now move the sliders and watch how far the drone wanders in six seconds after you release the sticks. Position hold is drawn dashed.</p>
+
+      <figure class="widget" id="release-demo" aria-labelledby="release-demo-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="release-demo-title">What happens when you let go of the sticks?</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: tilted at 30° and moving at 5 m/s with a 4 m/s wind behind it, an Acro quad keeps its tilt, gains about 5.7 m/s every second and is roughly 120 m away after six seconds (about 100 m even from a standstill in calm air). An Angle quad levels itself and drifts about 25 m with the wind. A Position-hold quad with a good satellite fix stays within about 2 m. With no tilt at all, Acro and Angle drift exactly the same.</p>
+        <figcaption>Try: set the tilt to 0°. Acro and Angle now draw the same line: the only difference is what happens to the tilt. Raise the tilt a little and watch Acro escape. Then turn the satellite fix off and watch Position hold become Angle. (Tilt changes only Acro; Angle levels the moment you let go.)</figcaption>
+      </figure>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> The numbers behind the demo</summary>
+        <div class="deeper__body">
+          <p>Hold a tilt of θ while keeping height, and the sideways acceleration is a = g · tan θ. At 30°: 9.81 × 0.577 ≈ 5.7 m/s². After 2 seconds that adds about 11 m/s (roughly 41 km/h).</p>
+          <p>Angle mode with speed v₀ in wind w: the speed relaxes towards the wind, v(t) = w + (v₀ − w) · e<sup>−t/τ</sup>, with τ ≈ 1.5 s assumed. In still air the quad coasts a total of about v₀ × τ and then stops sliding.</p>
+          <p>Acro is the same drift plus the push of the tilt it keeps: v(t) = w + (v₀ − w) · e<sup>−t/τ</sup> + a · t, so at 0° tilt Acro and Angle are identical. With the defaults (30°, 5 m/s, wind 4 m/s) that gives about 120 m in six seconds.</p>
+          <p>The simplifications are deliberate. We hold the height in every mode (a real quad at 45° loses lift unless you add throttle). We have no real drag model, so we simply cap Acro at 30 m/s (108 km/h), our assumption; the key fact holds: nothing brings it back. In Angle the quad levels at once, and the 1.5 s time constant is our assumption, not a measured figure. For Position hold we use a fixed 2 m, the pessimistic end of the 1–2 m that Betaflight’s guide claims in good conditions and which has not been independently measured. Betaflight abandons the hold if the quad cannot stay within 10 m of its start;<a class="cite" href="#src-14">[14]</a> we assume it brakes no harder than a 30° tilt, so released faster than about 10 m/s it gives up and behaves like Angle.</p>
+        </div>
+      </details>
+
+      <h2 id="modes-in-betaflight">Acro, Angle and Horizon in Betaflight</h2>
+      <p><strong><a class="term" data-term="arming" href="../reference/glossary.html#term-arming">Arming</a> is the safety catch.</strong> The motors cannot spin until you flip the ARM switch; once armed, the propellers can start at any moment. Flip it back (disarm) and they stop at once. Disarming the instant you crash is the first habit to build.<a class="cite" href="#src-1">[1]</a></p>
+      <p>Your own build will run Betaflight, so these are the modes you will actually switch between:</p>
+      <ul>
+        <li><strong>Acro.</strong> The sticks command a <em>rate of rotation</em>. Centre them and the drone holds its attitude. It is what freestyle, racing and cinematic pilots fly.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-16">[16]</a></li>
+        <li><strong>Angle.</strong> The sticks command a <em>tilt angle</em>. Centre them and the quad levels. Tilt is capped at 60° by default (current Betaflight code).<a class="cite" href="#src-17">[17]</a></li>
+        <li><strong><a class="term" data-term="horizon-mode" href="../reference/glossary.html#term-horizon-mode">Horizon</a>.</strong> Like Angle near the centre of the stick, then increasingly like Acro towards full stick, so flips are possible.<a class="cite" href="#src-1">[1]</a> Oscar Liang finds its changing behaviour unpredictable and skips it.<a class="cite" href="#src-16">[16]</a></li>
+        <li><a class="term" data-term="acro-trainer" href="../reference/glossary.html#term-acro-trainer">Acro Trainer.</a> Acro with a tilt limit, 20° by default (current Betaflight code), so a learner cannot flip over.<a class="cite" href="#src-17">[17]</a></li>
+      </ul>
+      <p>Two things that look like flight modes but are not. <a class="term" data-term="air-mode" href="../reference/glossary.html#term-air-mode">Air mode</a> is a feature that keeps control at zero throttle; in Betaflight 2026.6.2 it is on by default, so an armed quad can spin its motors on the ground.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-19">[19]</a> <a class="term" data-term="turtle-mode" href="../reference/glossary.html#term-turtle-mode">Turtle mode</a> spins motors backwards to flip an upside-down quad; it needs <a class="term" data-term="dshot" href="../reference/glossary.html#term-dshot">DShot</a> motor control and can damage motors if the props are tangled.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-20">[20]</a></p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/acro-angle-horizon-modes/" target="_blank" rel="noopener noreferrer">Why You Should Fly Acro Mode and NOT Angle or Horizon Mode</a></p>
+        <p class="link-card__meta">Oscar Liang · 12 June 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The clearest plain-English account of Angle, Horizon and Acro, and how to tell which one you are in. We link instead of rebuilding it.</dd></div>
+          <div><dt>Look for</dt><dd>The “training wheels” image, and the reader comments from real beginners who switched.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Strongly acro-first, with no data behind it. It says nothing about GPS hold modes, DJI or ready-made kits.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="upper-rungs">The upper rungs: holds, rescue and link loss</h2>
+      <p>Rungs 3 to 5 are where GPS lives. For FPV pilots they are safety nets, not the way you fly.</p>
+
+      <h3 id="holds">Altitude hold and position hold</h3>
+      <p>Betaflight can now hold height and position too, with GPS (or, since 2026.6, an optical-flow sensor).<a class="cite" href="#src-14">[14]</a><a class="cite" href="#src-10">[10]</a> For FPV these are helpers, never guarantees.</p>
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Holds can fly away</span></p>
+        <p>With a wrong heading, position hold can tilt, circle or fly away.<a class="cite" href="#src-14">[14]</a> Treat every hold as a helper, never as a guarantee.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Altitude and position hold in detail</summary>
+        <div class="deeper__body">
+          <p>Betaflight added both in version 2025.12 (first stable build 25 December 2025).<a class="cite" href="#src-14">[14]</a> Position hold needs a GPS with a 3D fix (it knows its height as well as its position), a known heading and, ideally, a <a class="term" data-term="compass" href="../reference/glossary.html#term-compass">compass</a>. Betaflight’s guide claims height within 0.5–1 m and position within 1–2 m in good conditions, and says the hold is abandoned if the quad cannot stay within 10 m of its start point.<a class="cite" href="#src-14">[14]</a> Version 2026.6 added a no-GPS option: an optical-flow and laser sensor (range 2.5 cm to 12 m) that suits indoor flying. It also added an autopilot with waypoints, but that is simulation-only: Betaflight’s release notes say not to arm a real aircraft with it enabled.<a class="cite" href="#src-10">[10]</a></p>
+          <p>GPS data can also jump: one developer logged 12–51 m single-fix jumps on a hovering quad.<a class="cite" href="#src-14">[14]</a> Oscar Liang calls position hold “not foolproof”.<a class="cite" href="#src-21">[21]</a></p>
+          <div class="callout callout--india" role="note">
+            <p class="callout__title">India <span>Heat and barometers</span></p>
+            <p>Betaflight’s guide warns that a barometer can give altitude errors when the temperature changes, in gusts and near the ground.<a class="cite" href="#src-14">[14]</a> Our inference: expect altitude hold to wander more on a hot Indian afternoon.</p>
+          </div>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go watch this <span class="badge">Video</span></p>
+            <p class="link-card__title"><a href="https://www.youtube.com/watch?v=6DAF-CDdKdU" target="_blank" rel="noopener noreferrer">Betaflight Position Hold Demo - VERY STABLE! (with and without compass)</a></p>
+            <p class="link-card__meta">Oscar FPV · 14 January 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Seeing a real quad hold its spot makes the numbers above concrete.</dd></div>
+              <div><dt>Look for</dt><dd>How much it drifts with and without a compass.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Filmed on 2025.12 firmware; 2026.6 changed some settings. Length not checked.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h3 id="failsafe">When the radio link drops</h3>
+      <p><a class="term" data-term="failsafe" href="../reference/glossary.html#term-failsafe">Failsafe</a> is what the drone does when it stops hearing you. The defaults differ, and this is where companies disagree most:</p>
+      <div class="table-wrap">
+        <table class="table table--compare">
+          <caption>Default link-loss behaviour (maker documents, as of 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">System</th><th scope="col">What happens</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Betaflight 2026.6 (default)</th><td>Holds your last commands for about 0.3 s; then <strong>Stage 1</strong> centres the sticks and cuts throttle to minimum; <strong>1.5 s after the last good signal, Stage 2 (Drop)</strong>: motors stop and the quad falls. GPS Rescue does nothing unless you set it up. Options: landing mode or GPS Rescue.<a class="cite" href="#src-22">[22]</a></td></tr>
+            <tr><th scope="row">INAV 9.1 (default)</th><td>Emergency landing after about 0.5 s. Options: drop, land, return to home, none.<a class="cite" href="#src-23">[23]</a><a class="cite" href="#src-24">[24]</a></td></tr>
+            <tr><th scope="row">BetaFPV Aquila20</th><td>Not documented by BetaFPV. Test it with the props off.<a class="cite" href="#src-5">[5]</a></td></tr>
+            <tr><th scope="row">DJI Avata 2</th><td>You choose: return to home, hover or land. With return to home, it first flies back 50 m along its route.<a class="cite" href="#src-3">[3]</a></td></tr>
+            <tr><th scope="row">DJI Neo 2</th><td>If the signal is lost for more than 6 s, return to home (or hover, or land, as you choose).<a class="cite" href="#src-4">[4]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Dropping sounds brutal, but it is deliberate: a falling quad is predictable, while one flying on without you is not.<a class="cite" href="#src-22">[22]</a> Betaflight’s <a class="term" data-term="gps-rescue" href="../reference/glossary.html#term-gps-rescue">GPS Rescue</a> climbs, turns towards home, flies back, descends and disarms. It was rebuilt in 2026.6 on a new position estimator.<a class="cite" href="#src-10">[10]</a> It needs a 3D fix and at least 8 satellites by default (10 is recommended).<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-25">[25]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“With GPS rescue or return-to-home on, the drone will always come home.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>Betaflight’s guide warns: “Even if you do everything right, GPS Rescue may not bring the craft home!”<a class="cite" href="#src-2">[2]</a> The return flight is a straight line. Betaflight and the DJI Avata 2 do not sense obstacles on the way.<a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-3">[3]</a></p></div>
+        </div>
+      </div>
+
+      <p>In India, GPS has extra weak spots: hobby modules cannot use India’s own NavIC satellites, and GPS signals can be jammed or faked near borders and some airports. Details below.</p>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> India: NavIC, jamming and spoofing</summary>
+        <div class="deeper__body">
+          <div class="callout callout--india" role="note">
+            <p class="callout__title">India <span>GPS, NavIC and interference</span></p>
+            <p><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span> Common hobby GPS modules (u-blox M8, M9, M10) cannot receive India’s NavIC system, so a “NavIC support” line in a listing is irrelevant to rescue.<a class="cite" href="#src-26">[26]</a> NavIC had only three satellites broadcasting navigation signals on 25 March 2026.<a class="cite" href="#src-27">[27]</a> NVS-03 reached orbit on 4 November 2026; no start of navigation service had been announced by 27 November 2026.<a class="cite" href="#src-28">[28]</a></p>
+            <p>GPS can also be <a class="term" data-term="gps-spoofing" href="../reference/glossary.html#term-gps-spoofing">spoofed</a> (fake satellite signals giving a false position). Spoofing has been reported daily near the India–Pakistan border since May 2024 in airliner data,<a class="cite" href="#src-29">[29]</a> and in December 2025 the government told Parliament that interference reports come from Amritsar, Kolkata, Mumbai, Hyderabad, Bengaluru and Chennai airports and that spoofing occurred near Delhi; nobody has measured it at drone height.<a class="cite" href="#src-30">[30]</a> The <a href="../chapters/where-you-can-fly.html#sky">25 km border band</a> and listed security sites are red zones, closed to hobby flying without permission. Wherever you do fly once you hold a UIN, choose a failsafe that does not rely on GPS if interference is likely. Jamming and spoofing in the mountains: <a href="../chapters/scenic-flying.html#return-height">Scenic flying</a>.</p>
+          </div>
+        </div>
+      </details>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Test failsafe with the props off</span></p>
+        <p>Test link-loss behaviour on the bench with the propellers removed, using a failsafe switch or by disabling the radio’s transmitter module, not by simply switching the radio off mid-flight.<a class="cite" href="#src-22">[22]</a><a class="cite" href="#src-2">[2]</a></p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/find-lost-quadcopter/" target="_blank" rel="noopener noreferrer">How to Find a Lost FPV Drone: Complete Recovery Guide</a></p>
+        <p class="link-card__meta">Oscar Liang · 11 September 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Beeper, motor beacon, self-powered buzzer, last GPS coordinates and DVR, ranked by range.</dd></div>
+          <div><dt>Look for</dt><dd>Why an ordinary beeper stops when the LiPo is ejected in a crash, and only a self-powered buzzer keeps sounding.<a class="cite" href="#src-31">[31]</a></dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Contains affiliate links; not India-aware.</dd></div>
+        </dl>
+      </article>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/setup-failsafe/" target="_blank" rel="noopener noreferrer">What’s Failsafe and How to Setup on FPV Drone (Betaflight &amp; EdgeTX Radio)</a></p>
+        <p class="link-card__meta">Oscar Liang · 9 June 2025</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Plain-English failsafe, the radio-side settings, and how to test it.</dd></div>
+          <div><dt>Look for</dt><dd>The bench test, and the settings on the radio as well as the quad.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Written in the Betaflight 4.5 era; contains affiliate links.</dd></div>
+        </dl>
+      </article>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go deeper <span class="badge">Docs · 15 min</span></p>
+        <p class="link-card__title"><a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe — Betaflight documentation</a></p>
+        <p class="link-card__meta">Team Betaflight · written for 4.5, still valid per the 2025.12 reference</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The authoritative explanation of Stage 1 and Stage 2, every procedure, and the bench and field tests.</dd></div>
+          <div><dt>Look for</dt><dd>The “drop versus landing versus GPS Rescue” discussion and the test procedure.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Long and dense. GPS Rescue pages before 2026.6 describe settings that have since been removed.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="each-company">How many modes, and what does each company offer?</h2>
+      <p>This is your question 12, and the honest answer is: <strong>it depends what you count.</strong> Counted as entries in a settings list, the numbers are large. Counted as <em>kinds of help</em>, there are only about six, the rungs of the ladder.</p>
+
+      <div class="table-wrap">
+        <table class="table table--compare">
+          <caption>Two ways of counting modes (as of 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Ecosystem</th><th scope="col">Entries in its list</th><th scope="col">Rungs reached</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Betaflight 2026.6.2</th><td>50 switchable entries<a class="cite" href="#src-32">[32]</a></td><td>1 to 5 (6 only in simulation)<a class="cite" href="#src-10">[10]</a></td></tr>
+            <tr><th scope="row">INAV 9.1.0</th><td>59 entries<a class="cite" href="#src-33">[33]</a></td><td>1 to 6 on multirotors<a class="cite" href="#src-13">[13]</a></td></tr>
+            <tr><th scope="row">ArduPilot Copter 4.7.3 (current stable, 19 Nov 2026)</th><td>26 numbered in 4.7.2 (not re-counted in 4.7.3); about 10 in regular use<a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-34">[34]</a><a class="cite" href="#src-35">[35]</a></td><td>1 to 6</td></tr>
+            <tr><th scope="row">DJI Avata 2</th><td>3 letters (N, S, M) plus Beginner mode and Easy ACRO (one-tap scripted flips and rolls)<a class="cite" href="#src-3">[3]</a></td><td>1, 4, 5</td></tr>
+            <tr><th scope="row">DJI Neo 2</th><td>Up to 4 letters (N, S, C, M), depending on the controller<a class="cite" href="#src-4">[4]</a></td><td>1, 4, 5, 6</td></tr>
+            <tr><th scope="row">DJI Avata 360</th><td>3 letters (C, N, S); no Manual mode as of firmware v01.00.0900 (13 Nov 2026)<a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-37">[37]</a></td><td>4, 5, 6</td></tr>
+            <tr><th scope="row">BetaFPV Aquila kits</th><td>3 letters (N, S, M) plus turtle (Aquila16 adds SLOW/MID/FAST speed levels)<a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-5">[5]</a></td><td>1, 2–3</td></tr>
+            <tr><th scope="row">EMAX Tinyhawk 3 Plus</th><td>3 levels: self-level, semi-self-level, acro<a class="cite" href="#src-38">[38]</a></td><td>1, 1½, 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So for an FPV pilot the real answer is short. A Betaflight quad gives you Acro, Angle and Horizon to fly in, plus a few safety nets. A DJI drone gives you three or four letters, but nearly all of them are self-levelling and position-holding. Only <strong>M</strong> is true Acro.</p>
+
+      <h3 id="dji-letters">DJI’s letters, decoded</h3>
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>DJI goggle drones are closed to you</span></p>
+        <p><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span> Indian dealers list the DJI Avata 2 and Neo 2 but sell them only to authorised entities (defence, R&amp;D, government, education); importing a complete drone privately is banned, and DJI has no service centre in India.<a class="cite" href="#src-39">[39]</a><a class="cite" href="#src-40">[40]</a> So these drones are closed to you, and their modes are background only. DJI’s FPV parts (the O4 air units and goggles) are on sale in India: see <a href="../chapters/buying-and-importing.html">Buying in India, importing, and what a friend can bring</a>.</p>
+      </div>
+      <p>On DJI drones, Cine, Normal and Sport all self-level and hold position; they differ in speed, braking and obstacle sensing. Manual is a different kind of mode: it is Acro.<a class="cite" href="#src-3">[3]</a><a class="cite" href="#src-4">[4]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> DJI Avata 2 in detail</summary>
+        <div class="deeper__body">
+          <p>The figures below are maker claims for the Avata 2 in still air (firmware V01.00.0500).<a class="cite" href="#src-3">[3]</a></p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>DJI Avata 2: top speed by mode (maker figures)</caption>
+              <thead><tr><th scope="col">Mode</th><th scope="col" class="num">m/s</th><th scope="col" class="num">km/h</th><th scope="col">Holds position?</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Beginner</th><td class="num">1</td><td class="num">3.6</td><td>Yes</td></tr>
+                <tr><th scope="row">Normal (N)</th><td class="num">8</td><td class="num">28.8</td><td>Yes</td></tr>
+                <tr><th scope="row">Sport (S)</th><td class="num">16</td><td class="num">57.6</td><td>Yes</td></tr>
+                <tr><th scope="row">Manual (M)</th><td class="num">27 (19 in the EU)</td><td class="num">97.2</td><td>No: it is Acro</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Manual mode is locked behind hardware. On the Avata 2 it works only with DJI’s FPV Remote Controller 3, and it is off by default: you must tighten the throttle-stick screws so it no longer self-centres, change a goggles setting and allow a flight distance of at least 30 m.<a class="cite" href="#src-41">[41]</a> The Avata 360 has no Manual mode at all.<a class="cite" href="#src-36">[36]</a></p>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side--myth"><p class="myth__label">Myth</p><p>“N, S and M mean the same on every brand, and Sport is the FPV mode.”</p></div>
+          <div class="myth__side--real"><p class="myth__label">Reality</p><p>BetaFPV’s S behaved like Angle in Oscar Liang’s test, with no height or position hold, while DJI’s S still holds position.<a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-3">[3]</a> BetaFPV itself says its S and M “disable all assists”. Only DJI’s M is acro. BetaFPV’s height keeping is barometer-based, and only in its N mode.<a class="cite" href="#src-5">[5]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="kits">What ready-made beginner quads ship with</h3>
+      <p>Factory set-ups are snapshots from manufacturer files, so check what the quad you actually receive does. Ready-to-fly (<a class="term" data-term="rtf-bnf-pnp" href="../reference/glossary.html#term-rtf-bnf-pnp">RTF</a>) kits include a radio; bind-and-fly (BNF) quads pair with yours.</p>
+      <div class="table-wrap">
+        <table class="table table--compare">
+          <caption>Beginner modes on a few kits (snapshots, dates in the last column)</caption>
+          <thead><tr><th scope="col">Kit</th><th scope="col">Factory set-up</th><th scope="col">Snapshot</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">BetaFPV Aquila20 FPV Kit (RTF): <strong>this guide’s first whoop</strong></th><td>N (barometer altitude hold; Oscar Liang found it also holds position) / S (Angle-like in his test; BetaFPV says S and M “disable all assists”) / M (rate) plus turtle. BetaFPV firmware v2.3.8 (26 Feb 2026), not Betaflight. Link-loss behaviour undocumented. ₹38,849 at Zbotic, in stock 27 Nov 2026.<a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-42">[42]</a><a class="cite" href="#src-43">[43]</a></td><td>27 Nov 2026</td></tr>
+            <tr><th scope="row">BetaFPV Air65 II (BNF)</th><td>Betaflight 4.5.3 and ELRS 3.5.6 as shipped (one reviewer). Factory switch assignments not checked by us: open the Modes tab. BetaFPV asks owners not to flash official Betaflight onto it.<a class="cite" href="#src-44">[44]</a><a class="cite" href="#src-45">[45]</a></td><td>Review Feb 2026; maker page Nov 2026</td></tr>
+            <tr><th scope="row">EMAX Tinyhawk 3 Plus (RTF)</th><td>Betaflight with three levels: self-level, semi-self-level, acro<a class="cite" href="#src-38">[38]</a></td><td>Store page, Nov 2026</td></tr>
+            <tr><th scope="row">Happymodel Mobula6 2024 (BNF)</th><td>Only Arm and Turtle assigned: it flies in <strong>Acro out of the box</strong><a class="cite" href="#src-46">[46]</a></td><td>Settings file, Feb 2024</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The Tinyhawk 3 Plus and Mobula6 are examples of factory set-ups, not recommendations; neither was checked for Indian stock. Which whoop to buy: <a href="../chapters/choosing-your-path.html">Choosing your path</a>.</p>
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Acro-only whoops</span></p>
+        <p>A Betaflight bind-and-fly <a class="term" data-term="tiny-whoop" href="../reference/glossary.html#term-tiny-whoop">whoop</a> may arrive with no Angle switch at all. Open the Modes tab before the first flight: put ARM on a switch you can reach and, if you want Angle, assign it to another.<a class="cite" href="#src-46">[46]</a></p>
+      </div>
+
+      <h2 id="which-to-learn">Which mode should you learn on?</h2>
+      <p>No controlled study compares beginners who start in Angle with those who start in Acro. Everything below is expert opinion and community experience, and anyone who says “the research shows” either way is overstating.<a class="cite" href="#src-16">[16]</a></p>
+      <p><strong>What the experts agree on.</strong> Angle is easier at the start. Acro is the destination for anyone who wants smooth lines, dives, loops or cinematic FPV. Angle should stay on a switch as a bail-out. A simulator is the cheapest place to learn Acro.<a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-47">[47]</a><a class="cite" href="#src-48">[48]</a></p>
+      <p><strong>Where they disagree.</strong> Oscar Liang would use Angle only briefly, warning that too long in Angle or Horizon builds habits that do not transfer.<a class="cite" href="#src-16">[16]</a> IntoFPV forum veterans say there is “nothing wrong with Angle”, and that Angle, then Acro Trainer, then Acro is a common route.<a class="cite" href="#src-48">[48]</a></p>
+
+      <div class="callout callout--legal" role="note" id="flying-lawfully">
+        <p class="callout__title">Legal</p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure: our suggested path</p>
+        <p>This is our synthesis of the sources and this guide’s chosen path, not a sourced rule.</p>
+        <ol>
+          <li><strong>Simulator first, in Acro from the start</strong>, with Angle on a switch for when you lose orientation. Expect it to feel wrong for hours. If Acro overwhelms you, use Acro Trainer, not Horizon.<a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-47">[47]</a></li>
+          <li><strong>First real flights on the BetaFPV Aquila20 FPV Kit</strong> (about ₹38,849 at Zbotic, in stock on 27 Nov 2026), bound to your Pocket radio on ExpressLRS 3.x. It does not run Betaflight. Hover first in N (altitude hold), then S, then M (no assists) for acro practice. Before the first power-up, test what it does when you switch the radio off, with the props off, because its failsafe is not documented. Fly it outdoors only once it has a UIN. Indoors is legally unsettled: if you choose to fly before registration reopens, use a large clear room on premises you control, with nobody in the flight area. If an Air65 II or Air75 II, its 1S packs, a 1S charger and analog goggles are all in stock in India when you buy, that set is the better indoor trainer. Learn to disarm the instant you crash.<a class="cite" href="#src-43">[43]</a><a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-47">[47]</a></li>
+          <li><strong>Keep your simulator and quad rates identical.</strong> More on that next.</li>
+          <li>Only then fly your own sub-250 g 3-inch analog build (Build B), once it holds a UIN; the digital Build A with DJI goggles is the later scenic camera.</li>
+        </ol>
+      </div>
+      <p>Plan on <strong>about 5–20 hours</strong> in the simulator, judged by the drill gates in <a href="../chapters/learning-to-fly.html#drills">Learning to fly</a>, not the clock (Oscar Liang now says at least 5 to 10 hours; some forum veterans say 20–30).<a class="cite" href="#src-49">[49]</a><a class="cite" href="#src-48">[48]</a> Liftoff costs ₹899 on Steam India.<a class="cite" href="#src-50">[50]</a> Oscar Liang says almost everyone feels terrible at Acro at first.<a class="cite" href="#src-16">[16]</a> Learning plans and timelines belong in <a href="../chapters/learning-to-fly.html">Learning to fly: simulator, timeline and skill ladder</a>.</p>
+
+      <h3 id="rates">Rates in one minute</h3>
+      <p>In Acro, the stick does not command an angle; it commands a turning speed in degrees per second (deg/s). <a class="term" data-term="rates" href="../reference/glossary.html#term-rates">Rates</a> are the curve from stick position to turning speed. Betaflight’s default system, <strong>Actual rates</strong>, has three numbers: <em>Center Sensitivity</em> (turn speed for small pushes), <em>Max Rate</em> (turn speed at full stick) and <a class="term" data-term="expo" href="../reference/glossary.html#term-expo">expo</a> (how much to soften the middle).<a class="cite" href="#src-51">[51]</a> Betaflight’s factory profile is 70 / 670 / 0 (current Betaflight code).<a class="cite" href="#src-52">[52]</a></p>
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>Do not touch rates in your first hours. Use the same numbers in the simulator and on the real quad, and compare deg/s at 25%, 50% and 100% stick, not slider names. The same numbers will still not feel identical on different quads.<a class="cite" href="#src-51">[51]</a></p>
+      </div>
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Rates in numbers</summary>
+        <div class="deeper__body">
+          <div class="table-wrap">
+            <table class="table">
+              <caption>Turn speed (deg/s) at different stick positions. Computed from Betaflight’s formula.</caption>
+              <thead><tr><th scope="col">Profile (Center / Max / Expo)</th><th scope="col" class="num">25%</th><th scope="col" class="num">50%</th><th scope="col" class="num">100%</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Factory (70 / 670 / 0)</th><td class="num">55</td><td class="num">185</td><td class="num">670</td></tr>
+                <tr><th scope="row">Softer middle (100 / 600 / 0.4)</th><td class="num">44</td><td class="num">128</td><td class="num">600</td></tr>
+                <tr><th scope="row">Cinematic-style (80 / 600 / 0.6)</th><td class="num">33</td><td class="num">97</td><td class="num">600</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Two things to notice. Half stick does <em>not</em> give half the top speed: on factory rates it is 185 of 670 deg/s. And expo reshapes the middle but never changes the top speed. A full 360° roll takes 360 ÷ Max seconds: about 0.54 s at 670 and 0.60 s at 600.<a class="cite" href="#src-53">[53]</a> The two lower rows are our own illustrations inside Oscar Liang’s guideline ranges (Max 600–1000 for most pilots; expo 0.6–0.8 for cinematic). He warns that rates set too low make flips slower and harder to recover. They are not presets to copy: keep the factory numbers until you have a reason to change them.<a class="cite" href="#src-51">[51]</a></p>
+          <p>The formula, with stick position x from −1 to +1: rate = x · CS + max(0, Max − CS) · |x| · (x⁵ · Expo + x · (1 − Expo)), where CS is Center Sensitivity.<a class="cite" href="#src-53">[53]</a> At x = 1 the bracket equals 1, so the rate is CS + (Max − CS) = Max whatever the expo. At 50% on factory rates: 0.5 × 70 + 600 × 0.5 × 0.5 = 185 deg/s.</p>
+        </div>
+      </details>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/rates/" target="_blank" rel="noopener noreferrer">FPV Drone Rates and Expo Explained: How to Find the Best Betaflight Actual Rates</a></p>
+        <p class="link-card__meta">Oscar Liang · 3 July 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Explains Actual rates, gives guideline ranges for each flying style, and covers the throttle curve.</dd></div>
+          <div><dt>Look for</dt><dd>The “don’t change your rates” advice, and the throttle mid and expo section.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Opinionated and long; no interactive curve and no formula. Older articles that mention only “RC Rate, Super Rate” predate Betaflight 4.2.</dd></div>
+        </dl>
+      </article>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-brains">
+        <p class="quiz__kicker kicker">Quick check</p>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You level a quad in Angle mode over a field on a breezy day, then let go of the sticks. What happens?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-1"> It stays exactly over the same spot.</label><p class="quiz__why">No. That is position hold, which needs GPS or optical flow. Angle only levels the drone.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-brains-1"> It levels out but keeps sliding and joins the wind.</label><p class="quiz__why">Right. Angle gives you self-levelling, not position-keeping, so momentum and wind move it.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-1"> It keeps its tilt and accelerates away.</label><p class="quiz__why">That is Acro, where the drone holds whatever tilt you left it at.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your Aquila20 is hovering steadily in N. You flip to S. What is the biggest change you must handle?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-2"> Nothing much: S holds position, like DJI’s Sport.</label><p class="quiz__why">No. That is DJI’s S. BetaFPV says its S and M disable all assists, so nothing holds its height or position.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-brains-2"> Height is now your job: S has no altitude hold.</label><p class="quiz__why">Yes. N’s barometer height hold is gone. In Oscar Liang’s test S still levelled itself like Angle, so you manage throttle and drift.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-2"> It keeps whatever tilt you leave it at, like Acro.</label><p class="quiz__why">That is M, the rate mode. S levelled itself in Oscar Liang’s test.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your radio link drops on a default Betaflight quad with no GPS Rescue set up. What happens over the next 1.5 seconds?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-3"> It flies back to where it took off.</label><p class="quiz__why">That needs GPS Rescue, a GPS module and set-up. It is not the default.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-3"> It hovers in place until the link returns.</label><p class="quiz__why">Hovering is a position-hold behaviour. The Betaflight default is not a hover.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-brains-3"> Throttle is cut almost at once, and then the motors stop and it falls.</label><p class="quiz__why">Yes. After about 0.3 s it centres the sticks and cuts throttle (Stage 1); at 1.5 s Stage 2 Drop stops the motors. Blunt, but predictable.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You let go. The drone levels and keeps its height, but drifts slowly downwind. Which rung of the ladder is it on?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-4"> Angle (rung 2).</label><p class="quiz__why">Close, but Angle does not keep the height: in Angle the throttle, and so the height, is still yours.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-brains-4"> Altitude hold (rung 3).</label><p class="quiz__why">Yes. Levelling plus height keeping, with no grip on position, is altitude hold. It drifts with momentum and wind.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-4"> Position hold (rung 4).</label><p class="quiz__why">No. Position hold would brake and push back against the wind to stay over one spot.</p></li>
+          </ul>
+        </fieldset>
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">For a scenic learner starting from zero in India, which plan matches our suggested path?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-5"> Buy a GPS quad and always fly with position hold on.</label><p class="quiz__why">That teaches little FPV skill, and holds can fail or fly away.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-brains-5"> Simulator in Acro with Angle on a switch, then the Aquila20 whoop (N, then S, then M), then your own sub-250 g build once it has a UIN.</label><p class="quiz__why">Yes. It builds the Acro skill cheaply, keeps a bail-out, and saves crash costs. As of 27 Nov 2026 no hobby drone can be flown outdoors lawfully in India, and indoor flying is legally unsettled.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-brains-5"> Stay in Angle for months and switch when it feels easy.</label><p class="quiz__why">Some pilots do this, but experts warn that long Angle use delays Acro, which you need for smooth scenic flying.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-brains">
+        <p class="flashcards__title kicker">Flashcards: predict what happens</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>In Angle, you let go of the sticks. What happens?</dt><dd>It levels itself, then keeps sliding with its momentum and the wind. Height is still yours.</dd></div>
+          <div class="flashcard"><dt>In Acro, you let go of the sticks. What happens?</dt><dd>It keeps the tilt you left it at and keeps accelerating that way.</dd></div>
+          <div class="flashcard"><dt>Default Betaflight failsafe?</dt><dd>About 0.3 s hold, then throttle cut (Stage 1); at 1.5 s the motors stop and it falls (Stage 2, Drop).</dd></div>
+          <div class="flashcard"><dt>What does GPS Rescue need?</dt><dd>A GPS module, a 3D fix, at least 8 satellites (10 better), and set-up and testing by you.</dd></div>
+          <div class="flashcard"><dt>Arming?</dt><dd>The safety catch: once armed, the props can spin at any moment. Disarm the instant you crash.</dd></div>
+          <div class="flashcard"><dt>Does expo change your top turning speed?</dt><dd>No. It softens the middle of the stick; full stick still gives Max Rate.</dd></div>
+          <div class="flashcard"><dt>BetaFPV S versus DJI S?</dt><dd>BetaFPV’s S has no height or position hold; DJI’s S still holds position.</dd></div>
+          <div class="flashcard"><dt>Which stick mode?</dt><dd>Mode 2: throttle and yaw on the left stick. The default almost everywhere.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>The flight controller balances the drone thousands of times a second; the flight mode decides how much more it does for you.</li>
+          <li>Test any mode with one question: let go of the sticks, what happens? Each rung up the ladder needs more sensors or software.</li>
+          <li>Angle levels but does not hold position. Acro keeps your tilt. Only GPS or optical flow gives a hold, and holds can fail.</li>
+          <li>“How many modes” depends on counting: about six kinds of help, however long the settings list.</li>
+          <li>DJI’s letters are speed-and-safety presets: only Manual is Acro, and BetaFPV’s S is not DJI’s S.</li>
+          <li>Learn in a simulator in Acro with Angle on a switch, then the Aquila20 whoop (indoors only, on an unsettled footing, until you hold a UIN), and keep simulator and quad rates identical.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <p><strong>In the simulator (now).</strong> Mode 2, Acro from day one, Angle on a switch. Leave the rates at their defaults and write the numbers down: your build should match them later.</p>
+        <p><strong>Your first whoop, the Aquila20 kit.</strong> BetaFPV’s own firmware, so no Modes tab: hover in N, then S, then M. Before its first power-up, test what it does when the link drops, props off.</p>
+        <p><strong>Your build (Build B, sub-250 g 3-inch analog).</strong> It runs Betaflight. Choose a board with at least 512 KB of flash (not a new F411 design), an ICM-42688-P gyro if you can, enough free UARTs for the receiver and a later GPS, and a BEC strong enough for your video. Leave firmware and rates at their defaults. Put ARM on a reachable switch and Angle on another, leave failsafe on Drop and bench-test it with the props off. Don’t flash a quad that flies. Parts and steps: <a href="../chapters/your-first-build.html">Your first build</a>.</p>
+        <p><strong>Your scenic flights, later.</strong> GPS Rescue, set up and tested many times, is what saves a quad that loses signal over a valley. It is not permission to fly farther, and where GPS can be jammed or spoofed, pick a failsafe that does not need it. Where to go: <a href="../chapters/scenic-india.html">Scenic India</a>; checklists to print: <a href="../reference/field-cards.html">Field cards</a>.</p>
+        <p><strong>The legal gate.</strong> As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled. See <a href="#flying-lawfully">Flying lawfully today</a>. Next, read <a href="../chapters/learning-to-fly.html">Learning to fly</a>.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/Modes" target="_blank" rel="noopener noreferrer">Modes</a>”, betaflight.com documentation, current in 2026 (undated). Accessed 15 Nov 2026.</li>
+          <li id="src-2">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/GPS-Rescue" target="_blank" rel="noopener noreferrer">GPS Rescue (Betaflight 4.4 and later)</a>”, betaflight.com. Written before 2026.6; some settings have since changed. Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-3">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Avata_2/UM/20250108/DJI_Avata_2_User_Manual_v1.0_en.pdf" target="_blank" rel="noopener noreferrer">DJI Avata 2 User Manual v1.0</a>”, PDF (maker figures; later firmware may differ). Accessed 15 Nov 2026.</li>
+          <li id="src-4">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Neo_2/UM/20251210/DJI_Neo_2_User_Manual_v1.2_en.pdf" target="_blank" rel="noopener noreferrer">DJI Neo 2 User Manual v1.2</a>”, PDF, Dec 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-5">BetaFPV, “<a href="https://betafpv.com/products/aquila20-fpv-kit" target="_blank" rel="noopener noreferrer">Aquila20 FPV Kit</a>”, product page (N mode altitude hold; “S and M Modes disable all assists”; 122 g take-off weight; no failsafe behaviour stated). Accessed 27 Nov 2026. Earlier BetaFPV Cetus kits are no longer sold (27 Nov 2026).</li>
+          <li id="src-6">Betaflight, “<a href="https://betaflight.com/docs/development/manufacturer/manufacturer-design-guidelines" target="_blank" rel="noopener noreferrer">Flight Controller Manufacturer Design Guidelines, Version 3.0</a>”, betaflight.com, 28 Sep 2026. Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-7">Oscar Liang, “<a href="https://oscarliang.com/flight-controller/" target="_blank" rel="noopener noreferrer">Flight Controller Explained: How to Choose the Best FC for FPV Drones</a>”, 31 Oct 2026 (updated Nov 2026). Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-8">Robu.in, “<a href="https://robu.in/brand/speedybee/" target="_blank" rel="noopener noreferrer">SpeedyBee brand listing</a>”, retailer page (prices; all SpeedyBee listings out of stock on 27 Nov 2026 per our firmware dossier). Accessed 15 Nov 2026.</li>
+          <li id="src-9">Oscar Liang, “<a href="https://oscarliang.com/fc-firmware/" target="_blank" rel="noopener noreferrer">Flight Controller Firmware for FPV Drones: Betaflight vs INAV vs ArduPilot and More</a>”, 7 Aug 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-10">Betaflight, “<a href="https://betaflight.com/docs/wiki/release/Betaflight-2026-6-Release-Notes" target="_blank" rel="noopener noreferrer">2026.6 Release Notes</a>”, betaflight.com (2026.6.2 released 16 Sep 2026; still the latest on 27 Nov 2026). Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-11">Oscar Liang, “<a href="https://oscarliang.com/betafpv-aquila20/" target="_blank" rel="noopener noreferrer">Review: BetaFPV Aquila20 FPV Drone Kit</a>”, 23 Nov 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-12">Oscar Liang, “<a href="https://oscarliang.com/learn-flying-fpv-multirotors" target="_blank" rel="noopener noreferrer">Learn How to Fly FPV Drones – Tips and Practice</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-13">INAV wiki, “<a href="https://raw.githubusercontent.com/wiki/iNavFlight/inav/Navigation-modes.md" target="_blank" rel="noopener noreferrer">Navigation modes</a>”, GitHub, current in 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-14">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/Position-Hold-2025-12" target="_blank" rel="noopener noreferrer">Position Hold 2025.12</a>” (draft v1.1), betaflight.com, December 2025. Partly superseded by 2026.6: the page’s own note lists the 2026.6 changes (pos_hold_without_mag removed; see Flight Plan and Autopilot). Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-15">ArduPilot, “<a href="https://ardupilot.org/copter/docs/flight-modes.html" target="_blank" rel="noopener noreferrer">Flight Modes (Copter)</a>”, ardupilot.org, current in 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-16">Oscar Liang, “<a href="https://oscarliang.com/acro-angle-horizon-modes/" target="_blank" rel="noopener noreferrer">Why You Should Fly Acro Mode and NOT Angle or Horizon Mode</a>”, 12 Jun 2026 (reader comments are community opinion). Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-17">Betaflight, “<a href="https://github.com/betaflight/betaflight/blob/HEAD/src/main/flight/pid.c" target="_blank" rel="noopener noreferrer">src/main/flight/pid.c</a>”, GitHub development branch (angle_limit 60, acro_trainer_angle_limit 20), read 15 Nov 2026. Tagged releases may differ. Accessed 15 Nov 2026.</li>
+          <li id="src-18">Betaflight, “<a href="https://raw.githubusercontent.com/betaflight/betaflight/2026.6.2/src/main/config/feature.c" target="_blank" rel="noopener noreferrer">src/main/config/feature.c at tag 2026.6.2</a>”, GitHub, 16 Sep 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-19">Oscar Liang, “<a href="https://oscarliang.com/betaflight-modes/" target="_blank" rel="noopener noreferrer">Betaflight Modes Explained and How to Setup</a>”, 17 Feb 2023 (older; Air-mode behaviour only). Accessed 15 Nov 2026.</li>
+          <li id="src-20">Oscar Liang, “<a href="https://oscarliang.com/setup-turtle-mode-flip-over-after-crash/" target="_blank" rel="noopener noreferrer">How to Setup Betaflight Turtle Mode (Flip Over After Crash)</a>”, 12 Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-21">Oscar Liang, “<a href="https://oscarliang.com/betaflight-position-hold/" target="_blank" rel="noopener noreferrer">How to Setup Position Hold and Altitude Hold in Betaflight</a>”, 13 Jan 2026 (updated Oct 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-22">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe</a>”, betaflight.com documentation, written for 4.5. Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-23">INAV, “<a href="https://github.com/iNavFlight/inav/blob/master/docs/Failsafe.md" target="_blank" rel="noopener noreferrer">Failsafe.md</a>”, GitHub master branch, Nov 2026 (procedures). Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-24">INAV, “<a href="https://github.com/iNavFlight/inav/blob/master/docs/Settings.md" target="_blank" rel="noopener noreferrer">Settings.md</a>” (generated from settings.yaml; checked at tag 9.1.0: failsafe_procedure LAND, failsafe_delay 5 = 0.5 s), GitHub. Accessed 27 Nov 2026.</li>
+          <li id="src-25">Oscar Liang, “<a href="https://oscarliang.com/setup-gps-rescue-mode-betaflight/" target="_blank" rel="noopener noreferrer">How to Setup GPS Rescue in Betaflight</a>”, 12 Apr 2025 (updated 2 Aug 2026; partly outdated for 2026.6). Accessed 15 Nov 2026.</li>
+          <li id="src-26">u-blox, “<a href="https://www.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf" target="_blank" rel="noopener noreferrer">MAX-M10S Data sheet, UBX-20035208 R08</a>”, 30 Jan 2026. Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-27">Press Information Bureau, “<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2244977" target="_blank" rel="noopener noreferrer">Parliament Question: NavIC Satellite System</a>”, Department of Space reply in the Lok Sabha, 25 Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-28">ISRO, “<a href="https://www.isro.gov.in/Final_Orbit_manoeuvring_of_NVS03_spacecraft.html" target="_blank" rel="noopener noreferrer">Final Orbit manoeuvring of NVS-03 spacecraft</a>”, isro.gov.in, 4 Nov 2026. Accessed 27 Nov 2026 (per our GPS and failsafe dossier).</li>
+          <li id="src-29">OPSGROUP, “<a href="https://ops.group/blog/gps-spoofing-final-report/" target="_blank" rel="noopener noreferrer">GPS Spoofing: Final Report</a>”, 6 Sep 2024 (aviation data, not measured at drone height). Accessed 15 Nov 2026.</li>
+          <li id="src-30">All India Radio (Prasar Bharati), “<a href="https://newsonair.gov.in/civil-aviation-minister-informs-rajya-sabha-of-gps-spoofing-near-igi-airport-dgca-issues-sop/" target="_blank" rel="noopener noreferrer">Civil Aviation Minister informs Rajya Sabha of GPS spoofing near IGI Airport, DGCA issues SOP</a>”, newsonair.gov.in, 1 Dec 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-31">Oscar Liang, “<a href="https://oscarliang.com/beeper-fpv-drone/" target="_blank" rel="noopener noreferrer">FPV drone beepers guide</a>”, 29 Oct 2024 (updated 3 Aug 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-32">Betaflight, “<a href="https://raw.githubusercontent.com/betaflight/betaflight/2026.6.2/src/main/msp/msp_box.c" target="_blank" rel="noopener noreferrer">src/main/msp/msp_box.c at tag 2026.6.2</a>”, GitHub, 16 Sep 2026 (50 mode entries, counted in the code). Accessed 15 Nov 2026.</li>
+          <li id="src-33">INAV, “<a href="https://raw.githubusercontent.com/iNavFlight/inav/9.1.0/src/main/fc/rc_modes.h" target="_blank" rel="noopener noreferrer">src/main/fc/rc_modes.h at tag 9.1.0</a>”, GitHub, July 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-34">ArduPilot, “<a href="https://raw.githubusercontent.com/ArduPilot/ardupilot/Copter-4.7.2/ArduCopter/mode.h" target="_blank" rel="noopener noreferrer">ArduCopter/mode.h at tag Copter-4.7.2</a>”, GitHub, Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-35">ArduPilot, “<a href="https://github.com/ArduPilot/ardupilot/releases/tag/Copter-4.7.3" target="_blank" rel="noopener noreferrer">Copter-4.7.3 release</a>”, GitHub, 19 Nov 2026 (stable for multicopters). Accessed 27 Nov 2026.</li>
+          <li id="src-36">DJI, “<a href="https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/avata-360/UM/20260623/DJI_Avata_360_User_Manual_en.pdf" target="_blank" rel="noopener noreferrer">DJI Avata 360 User Manual v1.0</a>”, PDF, June 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-37">DJI, “<a href="https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/avata-360/RN/20261113/DJI_Avata_360_Release_Notes_EN.pdf" target="_blank" rel="noopener noreferrer">DJI Avata 360 Release Notes</a>”, PDF, 13 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-38">EMAX USA, “<a href="https://shop.emax-usa.com/products.json?limit=250" target="_blank" rel="noopener noreferrer">Store catalogue (products.json)</a>”, read 15 Nov 2026 (Tinyhawk 3 Plus modes; Betaflight version not published). Accessed 15 Nov 2026.</li>
+          <li id="src-39">Everse (Indian retailer), “<a href="https://everse.in/product/dji-avata-2-smart-combo-fly-more-combo" target="_blank" rel="noopener noreferrer">DJI Avata 2 Smart Combo (Fly More Combo)</a>”, product page (sale to authorised entities only). Accessed 15 Nov 2026.</li>
+          <li id="src-40">Everse (Indian retailer), “<a href="https://everse.in/product/dji-neo-2-drone-only" target="_blank" rel="noopener noreferrer">DJI Neo 2 (drone only)</a>”, product page (sale to authorised entities only). Accessed 15 Nov 2026.</li>
+          <li id="src-41">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_FPV_RC_3/20260326/DJI_FPV_Remote_Controller_3_User_Manual_EN.pdf" target="_blank" rel="noopener noreferrer">DJI FPV Remote Controller 3 User Manual v1.2</a>”, PDF, Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-42">BetaFPV Support, “<a href="https://support.betafpv.com/hc/en-us/articles/51689346668057-Firmare-for-Aquila20-FPV-Kit-Aquila20-HD-FPV-Kit" target="_blank" rel="noopener noreferrer">Firmware for Aquila20 FPV Kit &amp; Aquila20 HD FPV Kit</a>”, c. May 2026 (latest file Aquila20_FC_v2.3.8, 26 Feb 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-43">Zbotic (Indian retailer), “<a href="https://zbotic.in/shop/brand/betafpv/" target="_blank" rel="noopener noreferrer">BetaFPV brand page</a>”, read 27 Nov 2026 (Aquila20 FPV Kit ₹38,849 in stock; the Air75 II, Meteor65 Pro II, Aquila16 and 1S packs out of stock). Accessed 27 Nov 2026.</li>
+          <li id="src-44">Oscar Liang, “<a href="https://oscarliang.com/betafpv-air65-ii/" target="_blank" rel="noopener noreferrer">BetaFPV Air65 II review</a>”, 1 Feb 2026 (ships with Betaflight 4.5.3 and ELRS 3.5.6). Accessed 15 Nov 2026.</li>
+          <li id="src-45">BetaFPV, “<a href="https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter" target="_blank" rel="noopener noreferrer">Air65 II Brushless Whoop Quadcopter</a>”, product page, updated 14 Nov 2026 (“please do not flash the official Betaflight firmware”). Accessed 15 Nov 2026.</li>
+          <li id="src-46">Happymodel, “<a href="https://www.happymodel.cn/wp-content/uploads/2024/02/Dump-file-for-Mobula6-2024.txt" target="_blank" rel="noopener noreferrer">Dump file for Mobula6 2024 (Betaflight 4.4.0)</a>”, settings file, Feb 2024. Current batches may ship newer firmware. Accessed 15 Nov 2026.</li>
+          <li id="src-47">UnmannedTechShop, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-fly-fpv-drone-acro-mode-beginner-method" target="_blank" rel="noopener noreferrer">Acro Mode Feels Wrong Until This One Habit Clicks</a>”, May 2026 (UK retailer blog). Accessed 15 Nov 2026.</li>
+          <li id="src-48">IntoFPV forum, “<a href="https://intofpv.com/printthread.php?tid=27779" target="_blank" rel="noopener noreferrer">What is the point of advising beginners to go anywhere near Rate Mode?</a>”, 24 Feb 2025 (community opinion). Accessed 15 Nov 2026.</li>
+          <li id="src-49">Oscar Liang, “<a href="https://oscarliang.com/fpv-drone-guide/" target="_blank" rel="noopener noreferrer">How To Get Started With FPV Drone – The Ultimate Beginner’s Guide</a>”, 18 Apr 2025 (updated 17 Nov 2026; “at least 5 to 10 hours” in a simulator). Accessed 27 Nov 2026 (per our learning-curve dossier).</li>
+          <li id="src-50">LuGus Studios, “<a href="https://store.steampowered.com/app/410340/" target="_blank" rel="noopener noreferrer">Liftoff: FPV Drone Racing</a>”, Steam store page (₹899 in India; confirmed 27 Nov 2026 per this guide’s facts register). Accessed 15 Nov 2026.</li>
+          <li id="src-51">Oscar Liang, “<a href="https://oscarliang.com/rates/" target="_blank" rel="noopener noreferrer">FPV Drone Rates and Expo Explained: How to Find the Best Betaflight Actual Rates</a>”, 3 Jul 2026. Accessed 15 Nov 2026; re-checked 27 Nov 2026.</li>
+          <li id="src-52">Betaflight, “<a href="https://github.com/betaflight/betaflight/blob/HEAD/src/main/fc/controlrate_profile.c" target="_blank" rel="noopener noreferrer">src/main/fc/controlrate_profile.c</a>”, GitHub development branch (factory rates 70/670/0), read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-53">Betaflight, “<a href="https://github.com/betaflight/betaflight/blob/HEAD/src/main/fc/rc.c" target="_blank" rel="noopener noreferrer">src/main/fc/rc.c</a>” (rate formulas), GitHub development branch, read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="brains-and-flight-modes/brains-and-flight-modes.model.js"></script>
+<script src="brains-and-flight-modes/brains-and-flight-modes.js"></script>
+</body>
+</html>

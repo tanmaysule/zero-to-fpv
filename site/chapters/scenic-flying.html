@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scenic flying: mountains, weather and travel · Zero to FPV</title>
+<meta name="description" content="Altitude, cold, heat and monsoon; mountain technique; carrying gear and batteries; flying abroad.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/scenic-flying.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="scenic-flying">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part G · The scenic dream</span><span aria-hidden="true">·</span><span>Chapter 16</span></p>
+        <h1>Scenic flying: mountains, weather and travel</h1>
+        <p class="lede">Altitude, cold, heat and monsoon; mountain technique; carrying gear and batteries; flying abroad.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 30 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Why the same drone behaves differently in Ladakh, in a May heat wave and at the beach, and how to estimate the loss before you go.</li>
+            <li>The few mountain-flying habits that keep a drone out of ravines: ridges, return height, battery and your own body at altitude.</li>
+            <li>How to carry a drone kit and its batteries through Indian airports without breaking a rule, and what to check before flying abroad.</li>
+          </ul>
+          <p class="learn__answers">Answers your questions: “Which ones need a licence in India?” (for scenic trips) and “Everything else a newcomer needs but didn’t know to ask.”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture it. You are standing at a viewpoint high in the Himalaya, goggles on, and the drone is dropping down a mountainside as if you were riding it. It is the reason you are learning all this.</p>
+      <p>Now picture the bad version. The air is thin, so the battery drains faster than you planned. Your fingers are numb. The drone slips behind a ridge, the picture turns to static, and it has to climb back on a nearly empty pack. Every one of those problems is predictable, and scenic places are exactly where the weather, the terrain and the rules all get harder at once.</p>
+      <p>The chapter has four parts: the air and weather, mountain technique, travelling with your kit, and flying abroad. The first two matter for any trip, even a hill station; the last two only when you travel. This chapter is about <em>how</em> to fly scenic places; for <em>where</em>, the next chapter, <a href="scenic-india.html">Scenic India: where to fly</a>, is a place-by-place atlas.</p>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Short answers before you plan a trip</span></p>
+        <ul>
+          <li><strong>Licence.</strong> For hobby flying, a <a class="term" data-term="nano-drone" href="../reference/glossary.html#term-nano-drone">nano drone</a> (250 g or less), or a micro drone (over 250 g up to 2 kg) flown only for fun, needs no pilot certificate. But every drone needs a registration number (<a class="term" data-term="uin" href="../reference/glossary.html#term-uin">UIN</a>) before it flies, and registration is suspended (next box). Earning anything with a micro drone needs a pilot certificate and a type-certified drone.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a> The zone map, the 400 ft (120 m) ceiling and police orders apply in the mountains too. Details: <a href="indian-drone-law.html#licence">Indian drone law</a>.</li>
+          <li><strong>A friend bringing you a drone.</strong> Complete drones are a prohibited import, at any weight; loose parts are fine. See <a href="buying-and-importing.html#friend">Buying and importing</a>.<a class="cite" href="#src-3">[3]</a></li>
+        </ul>
+      </div>
+
+      <div class="callout callout--legal" role="note" id="lawful-today">
+        <p class="callout__title">Legal</p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+
+      <h2 id="thin-air">Thin air: why a drone gets weaker as you climb</h2>
+      <p>A drone stays up by throwing air downwards, and the push it gets back depends on how much air there is to push. Think of paddling through thin soup instead of thick soup: you must stroke faster to move the same amount.</p>
+      <p>High up, there is less air in every cubic metre. So the motors spin faster, draw more power, and the battery empties sooner. The standard-atmosphere numbers (an agreed reference model of how air thins with height) are below.<a class="cite" href="#src-4">[4]</a> The last two columns are an <em>ideal</em> estimate: hover power rises as one over the square root of the density, and flight time falls as the square root.<a class="cite" href="#src-5">[5]</a></p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>How much air is left at each height, and what that costs a hovering drone (standard day, ideal theory)</caption>
+          <thead><tr><th scope="col">Height above sea level</th><th scope="col" class="num">Air density (kg/m³)</th><th scope="col" class="num">Share of sea level</th><th scope="col" class="num">Hover power</th><th scope="col" class="num">Flight time</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0 m</th><td class="num">1.225</td><td class="num">100%</td><td class="num">baseline</td><td class="num">× 1.00</td></tr>
+            <tr><th scope="row">2,000 m</th><td class="num">1.007</td><td class="num">82%</td><td class="num">+10%</td><td class="num">× 0.91</td></tr>
+            <tr><th scope="row">3,500 m</th><td class="num">0.863</td><td class="num">70%</td><td class="num">+19%</td><td class="num">× 0.84</td></tr>
+            <tr><th scope="row">4,500 m</th><td class="num">0.777</td><td class="num">63%</td><td class="num">+26%</td><td class="num">× 0.80</td></tr>
+            <tr><th scope="row">5,500 m</th><td class="num">0.697</td><td class="num">57%</td><td class="num">+33%</td><td class="num">× 0.75</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>So at Ladakh heights (3,500 to 4,500 m) a hovering drone needs roughly a fifth to a quarter more power, and flight time drops by about 15 to 20% before cold is counted.<a class="cite" href="#src-5">[5]</a> Real propellers do a little worse, so treat the table as the best case.</p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>Thin air only matters on Everest.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>At 2,000 m hover power is already about 10% higher, and about 19% higher at 3,500 m.<a class="cite" href="#src-5">[5]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="density-altitude">Heat thins the air too: density altitude</h3>
+      <p>Warm air is also less dense than cold air. Pilots fold both effects into one number, the <a class="term" data-term="density-altitude" href="../reference/glossary.html#term-density-altitude">density altitude</a>: the height on a standard day that would give the same air density as you have right now.<a class="cite" href="#src-4">[4]</a> It is the number to plan with, because it says how the air <em>feels</em> to your propellers.</p>
+      <p>A 45 °C day at sea level feels like about 1,000 m. A 45 °C day on a plain 200 m above sea level feels like about 1,260 m.<a class="cite" href="#src-4">[4]</a> In Ladakh the summer afternoon sun adds about another 1,000 m on top of the real height, so a 3,500 m valley can feel like 4,500 m or more.</p>
+      <p>The calculator below does this sum for you. Watch the <strong>flight time</strong> and the <a class="term" data-term="spare-thrust" href="../reference/glossary.html#term-spare-thrust">spare thrust</a>: the push the motors have left after hovering, which you use for gusts, braking and climbing out of a dive. It depends on your quad’s <a class="term" data-term="thrust-to-weight" href="../reference/glossary.html#term-thrust-to-weight">thrust-to-weight ratio</a> at sea level.</p>
+
+      <figure class="widget" id="alt-calc" aria-labelledby="alt-calc-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="alt-calc-title">Altitude and heat calculator</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: at 3,500 m on a standard day, air is about 70% as dense as at sea level, hover power is about 19% higher and flight time about 16% shorter. A hot afternoon adds roughly another 1,000 m. The calculator also does the rated-ceiling check: a self-built quad has no rating, and DJI’s Neo 2 is rated only to 2,000 m.</p>
+        <figcaption>Try: choose the Ladakh-type valley and drop the temperature to 0 °C. Then keep “No rating (your sub-250 build)”, enter your quad’s sea-level flight time (about 5 to 7 minutes for a gently flown sub-250 3-inch), raise the height and watch spare thrust shrink. The line is a standard day; the dot includes your temperature. An ideal-theory estimate, not a measurement.</figcaption>
+      </figure>
+
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Your quad has no altitude rating</span></p>
+        <p>Your self-built quad has no altitude rating, so the margin is yours to judge. DJI rates the small Neo and Neo 2 for take-off only up to 2,000 m, below almost all of Ladakh.<a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-7">[7]</a> A light sub-250 quad also has less margin in wind and thin air than a 5-inch, one reason the guide plans your first scenic trips below about 2,000 m.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Ratings of DJI goggle drones</summary>
+        <div class="deeper__body">
+          <p>The Avata 360 is rated to 4,500 m and the Avata 2 to 5,000 m.<a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-9">[9]</a> Above 3,000 m, DJI also tells Avata 2 pilots to keep at least 20 m of vertical and 25 m of horizontal room to brake, and warns the drone can become unstable when turning in Manual mode.<a class="cite" href="#src-10">[10]</a> DJI also says the Avata 2 may not be able to return home when the wind is too strong.<a class="cite" href="#src-10">[10]</a></p>
+          <p>These DJI drones are examples of what makers publish, not options for you: Indian dealers sell them only to authorised entities, and private import is banned (see <a href="choosing-your-path.html">Choosing your path</a>). Your scenic camera, the sub-250 build with a DJI O4 Pro, has no rating, so the braking-room habit is worth copying anyway.</p>
+        </div>
+      </details>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Where the square roots come from</summary>
+        <div class="deeper__body">
+          <p>Standard day: temperature T = 288.15 − 0.0065·h kelvin and pressure p = 101,325·(T / 288.15)<sup>5.256</sup> pascals, with h in metres. Density is ρ = p / (287.05 · T<sub>actual</sub>). The density ratio σ = ρ / 1.225.<a class="cite" href="#src-4">[4]</a></p>
+          <p>Momentum theory (the simplest physics model of a rotor: thrust comes from speeding up a column of air) says the power to hover a fixed weight scales as 1 / √σ, so flight time scales as √σ. At 3,500 m, σ ≈ 0.70, so power is ×1.19 and time ×0.84. Maximum thrust also falls, roughly as √σ in our central estimate (the honest range is wider), so the share of thrust used just to hover is 1 / (thrust-to-weight × √σ). That is the “spare thrust” in the calculator.<a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-11">[11]</a></p>
+          <p>Real propellers do worse than the ideal. One lab study with large 15-inch props measured +40% mechanical power at a 4,500 m equivalent, where ideal theory predicted +32% for its conditions; no equivalent measurement for small FPV props was found.<a class="cite" href="#src-11">[11]</a></p>
+        </div>
+      </details>
+
+      <h2 id="temperature">Cold and heat: the battery and the electronics</h2>
+      <h3 id="cold">Cold: dense air, weak battery</h3>
+      <p>Cold air is denser, which helps the propellers and the cooling. The problem is the battery. A cold <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> has higher <a class="term" data-term="internal-resistance" href="../reference/glossary.html#term-internal-resistance">internal resistance</a>, so its voltage sags more under load and it delivers less. Lithium cells give about half their room-temperature performance at around −18 °C, and recover when warm.<a class="cite" href="#src-12">[12]</a> DJI rates its drones, goggles and controllers only down to −10 °C, so Ladakh in winter is outside the rating.<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-13">[13]</a></p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure <span>Cold-day routine</span></p>
+        <ul>
+          <li>Keep packs warm (an inside pocket or an insulated bag) until the moment you plug one in. Never leave them overnight in a car.</li>
+          <li>Keep the first minute gentle. No full-throttle punch-outs until the voltage holds up.</li>
+          <li>Land earlier than you would in summer. Oscar Liang suggests about 30 to 35 °C as a good target for a pre-warmed pack.<a class="cite" href="#src-14">[14]</a></li>
+        </ul>
+      </div>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>Cold air is bad for drones.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Cold air is denser, which helps. The weak point is the battery, and the pilot’s fingers.<a class="cite" href="#src-15">[15]</a></p></div>
+        </div>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> A maker’s cold-weather rules, and a winter guide</summary>
+        <div class="deeper__body">
+          <p>DJI’s rules for the Avata 2 battery show what a maker considers sensible: do not use it below −10 °C, expect “significantly reduced” capacity between −10 and 5 °C, fully charge before take-off, hover briefly to warm it, land at the first low-voltage warning, and never charge it below 5 °C.<a class="cite" href="#src-10">[10]</a> The same habits suit your own packs.</p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 10 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/fly-fpv-winter/" target="_blank" rel="noopener noreferrer">How to Fly FPV Drones in Winter: Tips for Cold Weather Flying</a></p>
+        <p class="link-card__meta">Oscar Liang · Published November 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The best beginner write-up we found on cold packs, cold hands, goggle fogging and brittle plastics. We link it instead of rewriting it.</dd></div>
+          <div><dt>Look for</dt><dd>Pre-warming packs, keeping them out of the cold until the last minute, and the sealed-bag trick for gear that comes indoors.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>It says nothing about thin air, heat or monsoon, and it has affiliate links. Ignore the shopping.</dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <h3 id="heat">Heat: ratings, ovens and idling video units</h3>
+      <p>Heat is the Indian problem. Warm cells deliver power happily but age fast: compared with use at 20 °C, battery life falls by about 40% at 40 °C and about half at 45 °C.<a class="cite" href="#src-12">[12]</a> The common upper limit for DJI goggles, controllers and air units is 40 °C,<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-13">[13]</a><a class="cite" href="#src-16">[16]</a> and India’s heat waves bring 45 °C or more to places such as Rajasthan and Vidarbha in May.<a class="cite" href="#src-17">[17]</a> So midday flying there is often outside specification.</p>
+      <p>Video units also overheat standing still. DJI says an O4 air unit (the digital camera-and-transmitter on the drone) powered on the ground at 25 °C reaches its thermal protection after about 2.5 minutes (O4 and O4 Wide) or about 20 minutes (O4 Pro, the camera on your scenic build).<a class="cite" href="#src-18">[18]</a> Do not leave it on while you fiddle with settings in the sun.</p>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>A parked car is an oven</span></p>
+        <p>Car cabins in sun can reach 51 to 67 °C within 15 minutes, and cracking the windows does not help.<a class="cite" href="#src-19">[19]</a> Never leave LiPos in a car, in the boot or on the dashboard.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Parked cars in numbers</summary>
+        <div class="deeper__body">
+          <p>In a well-known study of cars parked in sun, cabins rose about 22 °C in an hour, with 80% of that in the first 30 minutes; the 51 to 67 °C readings came on a 36.8 °C day.<a class="cite" href="#src-19">[19]</a> These are US measurements; Indian sun is likely at least as bad, but we found no Indian study. DJI forbids leaving batteries in a hot vehicle, and its packs should not be stored above 45 °C.<a class="cite" href="#src-10">[10]</a></p>
+        </div>
+      </details>
+
+      <h2 id="weather">Wind, monsoon, fog, dust and salt</h2>
+      <h3 id="wind">Wind: read the gust, not the average</h3>
+      <p>A wind forecast usually gives the average at 10 m above ground. What upsets a small drone is the <a class="term" data-term="wind-gust" href="../reference/glossary.html#term-wind-gust">gust</a>, and gusts are stronger higher up and over ridges, where air accelerates and tumbles on the downwind side.<a class="cite" href="#src-20">[20]</a></p>
+      <p>A maker’s wind rating is the most the drone can fight, not a comfortable flying wind: DJI rates the Neo 2 and Avata 2 for 10.7 m/s (about 38 km/h).<a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-9">[9]</a> Ground speed into the wind is airspeed minus wind, so a Neo 2 in its 8 m/s Normal mode, facing a 10 m/s gust, goes backwards at 2 m/s.<a class="cite" href="#src-6">[6]</a> Cold batteries make this worse.<a class="cite" href="#src-10">[10]</a></p>
+      <p>For free forecasts, the India Meteorological Department’s Mausamgram gives hourly forecasts for any location in India. We could not confirm that it shows gusts, so check a second source too.<a class="cite" href="#src-21">[21]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“The forecast says 15 km/h, so it is calm.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>That is the average at 10 m. Gusts, wind higher up and wind around ridges are stronger.<a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-22">[22]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="seasons">When to fly where</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Rough flying seasons by region (as of Nov 2026)</caption>
+          <thead><tr><th scope="col">Region</th><th scope="col">Good months</th><th scope="col">What limits the rest</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Peninsula and coasts</th><td>About October to March, outside cyclone watches</td><td>Monsoon rain, cyclones (peaks in May and November)</td></tr>
+            <tr><th scope="row">North Indian plains</th><td>October, February and March</td><td>December–January fog and smog; pre-monsoon dust storms; heat from March</td></tr>
+            <tr><th scope="row">Ladakh</th><td>May to September</td><td>Winter cold below the −10 °C ratings; thin air all year; district drone ban in Leh since May 2025 (no repeal found); red and border zones around Leh and Pangong<a class="cite" href="#src-23">[23]</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Every year differs, so use the table as a guide. For the best months at particular places, see the atlas in <a href="scenic-india.html">Scenic India: where to fly</a>.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The monsoon calendar, 2026</summary>
+        <div class="deeper__body">
+          <p>The monsoon’s normal dates, from IMD: onset over Kerala around 1 June, whole country covered by 8 July, and withdrawal from the north-west from about 17 September to about 15 October. In 2026 it reached Kerala on 4 June, covered the country on 9 July and had withdrawn everywhere by 15 October.<a class="cite" href="#src-24">[24]</a><a class="cite" href="#src-25">[25]</a><a class="cite" href="#src-26">[26]</a></p>
+        </div>
+      </details>
+
+      <h3 id="humidity">Humidity, fog, dust and salt</h3>
+      <ul>
+        <li><strong>Condensation.</strong> Gear colder than the <a class="term" data-term="dew-point" href="../reference/glossary.html#term-dew-point">dew point</a> of the air around it fogs at once: cold gear brought indoors, or monsoon gear carried out of an air-conditioned room. Let it reach outdoor temperature before powering it on. A sealed bag with silica gel is only for dry, cold gear; wet electronics must be disconnected and dried.<a class="cite" href="#src-15">[15]</a></li>
+        <li><strong>Fog and smog.</strong> Fog barely affects the radio link, but you must still see the drone.<a class="cite" href="#src-27">[27]</a> The limit is your own eyes and your spotter’s (line of sight is the law for drones over 250 g, and a sensible habit for every drone), plus a wet lens.</li>
+        <li><strong>Dust.</strong> Avoid the March–May afternoon build-up: pre-monsoon dust storms bring strong gusts and low visibility.<a class="cite" href="#src-22">[22]</a></li>
+        <li><strong>Salt and sand.</strong> Clean and dry the drone after a beach day; salty air and sand slowly damage electronics.<a class="cite" href="#src-28">[28]</a></li>
+      </ul>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Fog, dust and salt in numbers</summary>
+        <div class="deeper__body">
+          <p>IMD calls fog “dense” below 200 m visibility and “very dense” below 50 m. Delhi’s airport averages about 26 days of visibility under 1,000 m in each of December and January (long-term average).<a class="cite" href="#src-22">[22]</a> Fog attenuates 5.8 GHz radio by only about 0.01 dB per kilometre, which is why your video link survives it.<a class="cite" href="#src-27">[27]</a></p>
+          <p>IMD’s moderate dust-storm class is gusts of 41 to 61 km/h with visibility of 200 to 500 m. The strongest thunderstorms come in the pre-monsoon months, March to May.<a class="cite" href="#src-22">[22]</a></p>
+          <p>Some beaches (Kerala’s Chavara coast, for example) have iron-rich black sand. <a class="term" data-term="conformal-coating" href="../reference/glossary.html#term-conformal-coating">Conformal coating</a> on a flight controller helps against damp, but it does not make a drone waterproof, and you must not coat the barometer, the USB port or the camera sensor.<a class="cite" href="#src-28">[28]</a></p>
+        </div>
+      </details>
+
+      <h2 id="mountains">Mountain technique: the few habits that save drones</h2>
+      <p><a class="term" data-term="mountain-surfing" href="../reference/glossary.html#term-mountain-surfing">Mountain surfing</a> is community slang (there is no formal definition) for flying close along a mountainside: following ridgelines, diving down slopes and pulling up along the terrain. It is the most beautiful kind of FPV, and also where drones are most often lost. A leading FPV educator says that if you are new to FPV you are probably not ready for <a class="term" data-term="long-range" href="../reference/glossary.html#term-long-range">long-range</a> flying.<a class="cite" href="#src-29">[29]</a> Treat this section as a second-season goal, and read it now so you know what to practise towards.</p>
+
+      <h3 id="ridges">Rule 1: never let a ridge sit between you and the drone</h3>
+      <p>Your video and control links are radio, and radio behaves like light: it needs a clear straight line. DJI says its Avata 2 link reaches 10 to 13 km in the open but only about 0 to 0.5 km behind buildings.<a class="cite" href="#src-10">[10]</a> A rock ridge is as solid as a building. The dead area behind it is the <a class="term" data-term="radio-shadow" href="../reference/glossary.html#term-radio-shadow">radio shadow</a>.</p>
+
+      <figure class="figure" id="fig-shadow">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 230" role="img" aria-labelledby="fig-shadow-t fig-shadow-d">
+            <title id="fig-shadow-t">Radio shadow behind a ridge, and height measured from take-off</title>
+            <desc id="fig-shadow-d">A pilot stands on a high point on the left. A drone in the valley in front of the ridge has a clear line of sight. A second drone behind the ridge is in a shaded radio shadow and loses the link. A dashed line at the pilot’s height marks where the drone’s altitude reading starts at zero, even though the valley floor is far below.</desc>
+            <defs><marker id="fig-shadow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-accent"/></marker></defs>
+            <polygon points="262,100 400,135 400,214 330,165" class="f-soft s-none" opacity="0.9"/>
+            <path d="M0 214 L0 72 L50 72 L150 175 L200 188 L262 100 L330 165 L400 170 L400 214 Z" class="f-soft s-ground" stroke-width="2"/>
+            <path d="M0 72 H 400" class="s-muted dashed w-1"/>
+            <text x="396" y="66" text-anchor="end" class="t-muted t-small">height 0 on display</text>
+            <circle cx="40" cy="63" r="5" class="f-journey"/>
+            <text x="14" y="48" class="t-small">You</text>
+            <path d="M44 65 L152 148" class="s-good w-2"/>
+            <circle cx="160" cy="150" r="6" class="f-good"/>
+            <text x="170" y="142" class="t-small">Link OK</text>
+            <path d="M44 65 L262 121" class="s-bad w-2 dashed"/>
+            <circle cx="320" cy="135" r="6" class="f-bad"/>
+            <text x="320" y="125" text-anchor="middle" class="t-small">Link lost</text>
+            <path d="M320 126 L320 84" class="s-accent w-2" marker-end="url(#fig-shadow-arrow)"/>
+            <text x="336" y="100" class="t-small t-accent">climb</text>
+            <path d="M160 74 L160 142" class="s-accent w-1"/>
+            <text x="166" y="118" class="t-small t-accent">below 0</text>
+            <text x="318" y="205" text-anchor="middle" class="t-muted t-small">radio shadow</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> Behind the crest the radio link dies (shaded area). Climbing, not turning, lifts the drone back into line of sight. Note too that the display measures height from where you took off, not from the ground beneath the drone.</figcaption>
+      </figure>
+
+      <p>What mountain pilots do about it:</p>
+      <ol class="steps">
+        <li><p class="steps__title">Launch from the highest practical point</p><p>From above, the drone stays in view while it dives. Fly the bowl in front of you and keep the flight inside the area you can see.<a class="cite" href="#src-29">[29]</a></p></li>
+        <li><p class="steps__title">Aim the antennas, and mind their blind spots</p><p>A common antenna radiates like a doughnut: weakest off its tips. Do not point the tip of your radio’s antenna at the drone, and do not fly directly over yourself with an omnidirectional (all-round) video antenna.<a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-31">[31]</a></p></li>
+        <li><p class="steps__title">Picture breaking up? Climb, don’t turn</p><p>Turning round while low keeps the ridge in the way. If you still have control, climb straight up into line of sight. If you set <a class="term" data-term="gps-rescue" href="../reference/glossary.html#term-gps-rescue">GPS Rescue</a> on a switch, flip it: Betaflight’s guide says it should “quickly climb high enough to get video back”. If the drone has started a <a class="term" data-term="failsafe" href="../reference/glossary.html#term-failsafe">failsafe</a> by itself, hands off the sticks until the video is solid. No video after 20 to 30 seconds: cancel, disarm and search near the last picture.<a class="cite" href="#src-32">[32]</a></p></li>
+        <li><p class="steps__title">Do not fly from inside a car</p><p>The metal body weakens the links, and you cannot keep the drone in sight.<a class="cite" href="#src-15">[15]</a></p></li>
+      </ol>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Link settings for margin, and two guides</summary>
+        <div class="deeper__body">
+          <p>Choose link settings for margin, not speed. On <a class="term" data-term="elrs" href="../reference/glossary.html#term-elrs">ExpressLRS</a> 2.4 GHz, slower packet rates (fewer control updates per second) hear fainter signals: about 10 dB more sensitivity at 50 Hz than at 500 Hz (−115 against −105 dBm), which is about three times the free-space range.<a class="cite" href="#src-33">[33]</a> A decibel (dB) is a ratio on a log scale; every 6 dB doubles the range (see <a href="radio-video-goggles.html#decibels">Radio, video and goggles</a>). 250 Hz is the usual scenic setting (<a href="radio-video-goggles.html#turn-back">when to turn back</a>). Digital video can look perfect and then vanish, so watch the <a class="term" data-term="bitrate" href="../reference/glossary.html#term-bitrate">bitrate</a> or signal numbers on your screen.</p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Docs · 15 min</span></p>
+            <p class="link-card__title"><a href="https://betaflight.com/docs/wiki/guides/current/GPS-Rescue" target="_blank" rel="noopener noreferrer">GPS Rescue</a></p>
+            <p class="link-card__meta">Betaflight documentation · live page</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The makers’ own guide to setting up and testing a rescue, with the warnings that matter in the mountains.</dd></div>
+              <div><dt>Look for</dt><dd>“Test GPS Rescue very carefully… at close range, with defaults, over soft grass”, and the hands-off warning during a real failsafe.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Written before the 2026.6 rebuild of GPS Rescue, so check the settings names in your version.</dd></div>
+            </dl>
+          </article>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 8 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/antenna-positioning/" target="_blank" rel="noopener noreferrer">Best Antenna Position &amp; Alignment for FPV Drone Transmitter and Receiver</a></p>
+            <p class="link-card__meta">Oscar Liang · Published October 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>A clear explanation of the doughnut pattern, with pictures of where to point and where not to point.</dd></div>
+              <div><dt>Look for</dt><dd>“Don’t point the tip at the drone”, and how two receiver antennas at different angles cover for each other.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>It does not talk about mountains. You must make the link: terrain is just a bigger obstruction.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h3 id="return-height">Rule 2: “height” means height above where you took off</h3>
+      <p><a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a>, <a class="term" data-term="inav" href="../reference/glossary.html#term-inav">INAV</a> and DJI all measure altitude from the <a class="term" data-term="arming" href="../reference/glossary.html#term-arming">arming</a> (take-off) point, not from the ground beneath the drone.<a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-34">[34]</a><a class="cite" href="#src-10">[10]</a> So a return height of 30 m means 30 m above your launch spot. Over a valley that can be hundreds of metres above the ground; beside a slope that rises above your launch point, it can be inside the mountain.</p>
+      <p><a class="term" data-term="return-to-home" href="../reference/glossary.html#term-return-to-home">Return-to-home</a> on most drones flies a straight line and does not see terrain. And none of it happens unless you set it up. Out of the box, Betaflight does not return at all: it holds your last commands for about 0.3 s, then centres the sticks and cuts throttle (Stage 1), and 1.5 s after the last good signal it stops the motors and the quad falls (Stage 2, Drop). GPS Rescue works only if you set it up and prove it over soft grass.<a class="cite" href="#src-35">[35]</a><a class="cite" href="#src-32">[32]</a></p>
+      <p>Even a rescue you have set up cannot save a drone that went behind terrain. Picture a drone behind a spur 120 m high that has flown no higher than 60 m. A return to its “highest point so far” climbs to about 70 m and flies straight into the spur; so does a fixed 30 m return. A return height above the spur would break the 400 ft limit. The real answer is never to fly behind a spur.<a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-34">[34]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Three terrain situations, three return settings</summary>
+        <div class="deeper__body">
+          <p>These are our illustrations, built from the documented behaviour of each system; real drones depend on firmware and settings. The three settings are Betaflight GPS Rescue in its default “highest point” height mode, a fixed 30 m return, and INAV’s TrackBack, which retraces the flown route (off by default). The DJI Avata 2 has no obstacle detection while returning, and supports neither height above ground nor above sea level.<a class="cite" href="#src-32">[32]</a><a class="cite" href="#src-34">[34]</a><a class="cite" href="#src-10">[10]</a> Betaflight rebuilt its GPS Rescue in version 2026.6 and INAV’s next release is still a release candidate, so re-check behaviour in the version you actually fly.<a class="cite" href="#src-34">[34]</a></p>
+          <ol class="steps">
+            <li><p class="steps__title">Situation A: launched from a summit, link lost while diving 250 m below</p><p>GPS Rescue, “highest point” mode: climbs back above your highest point, then flies home; safe if the battery lasts.<br>Fixed 30 m: climbs to 30 m above launch; similar.<br>TrackBack: retraces the dive, then returns.</p></li>
+            <li><p class="steps__title">Situation B: launched in the valley, link lost 150 m up a slope</p><p>GPS Rescue, “highest point” mode: climbs a little above its highest point and flies home over falling ground; generally safe.<br>Fixed 30 m: descends toward 30 m above launch and hits the slope within seconds.<br>TrackBack: retraces the flown route.</p></li>
+            <li><p class="steps__title">Situation C: behind a spur 120 m high, with a 60 m maximum height so far</p><p>GPS Rescue, “highest point” mode: climbs to 70 m, then flies straight and hits the spur.<br>Fixed 30 m: climbs to 30 m and hits the spur.<br>TrackBack: retraces around the spur and may regain the link.</p></li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>A GPS drone cannot get lost, and return-to-home will fly back the way it came.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Valleys hide satellites, snow and water confuse DJI’s vision sensors, and most systems fly a straight line home, not the route you took.<a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-32">[32]</a></p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Near borders, GPS can lie</span></p>
+        <p>Satellite navigation (<a class="term" data-term="gnss" href="../reference/glossary.html#term-gnss">GNSS</a>) can be jammed (no fix) or spoofed (a false fix, harder to notice). Spoofing is documented along the India–Pakistan border; for Himalayan destinations the answer is “unknown”, not “clear”.<a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-37">[37]</a> In border districts, plan as if GPS will lie: fly by hand and keep the drone close. Whether you may fly there at all is covered in <a href="where-you-can-fly.html">Where you can fly</a>.</p>
+      </div>
+
+      <h3 id="battery-budget">Rule 3: going down is a loan; the climb back is the repayment</h3>
+      <p>A dive costs little. The climb home comes last, on the emptiest pack, in thin air and often in cold. As a rule of thumb, turn back with about 60% of the pack left on a first mountain flight (our suggestion, not a measured law). This 60% is extra mountain margin; the normal landing rule (about 3.5 V per cell) still applies (see <a href="power-and-batteries.html#when-to-land">when to land</a>). A Betaflight rescue climbs at 7.5 m/s by default, so climbing back up 250 m takes about 33 seconds before it even starts going home.<a class="cite" href="#src-32">[32]</a></p>
+
+      <h3 id="legal-mountains">Legal limits for hobby flying in the mountains</h3>
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal</p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Once your drone holds a UIN</span></p>
+        <p>For scenic trips, these points from the Drone Rules, 2021 matter (as of Nov 2026):<a class="cite" href="#src-1">[1]</a></p>
+        <ul>
+          <li>The green zone goes up to 400 ft (120 m) above ground, but only 200 ft (60 m) 8–12 km from an operational airport; above that is yellow zone and needs permission. Check the map before every flight: temporary red zones (up to 96 hours) can appear at short notice.</li>
+          <li>Line of sight (<a class="term" data-term="vlos" href="../reference/glossary.html#term-vlos">VLOS</a>) is the law for drones over 250 g; a nano drone has no such condition, but a <a class="term" data-term="spotter" href="../reference/glossary.html#term-spotter">spotter</a> beside you is still the default. Behind a ridge is out of sight on any reading, and long-range FPV has no lawful hobby route in India (<a href="indian-drone-law.html#goggles">goggles and the law</a>).</li>
+          <li>Police and district orders (BNSS s.163) bind drones of every size, nano included. Tourist districts such as Leh have them.<a class="cite" href="#src-23">[23]</a></li>
+          <li>A drone that “goes missing or is completely inaccessible” counts as an accident, which Rule 30 says must be reported to DGCA within 48 hours, nano drones included. The reporting route since eGCA is unclear: see <a href="indian-drone-law.html">Indian drone law</a>.</li>
+        </ul>
+        <p>The rules do not say what the 400 ft is measured from, and your display shows height above take-off. A conservative habit: stay within 120 m of <em>both</em> your launch point and the ground below the drone. That rules out launching from a cliff top and flying out over a deep valley.</p>
+      </div>
+
+      <h3 id="body">Your body at altitude matters as much as the drone</h3>
+      <p>A pilot with a headache makes bad decisions. Leh district requires tourists who arrive there to complete at least 48 hours of acclimatisation before going to higher places such as Khardung La and Pangong.<a class="cite" href="#src-38">[38]</a> Acute mountain sickness (<a class="term" data-term="ams" href="../reference/glossary.html#term-ams">AMS</a>) usually starts 2 to 12 hours after arrival, so feeling fine on day one proves nothing.<a class="cite" href="#src-39">[39]</a> None of this is medical advice: if you feel unwell, descend and see a doctor.</p>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Plan for the first 48 hours in Leh</span></p>
+        <p>Land, rest and do nothing strenuous for 48 hours; do not plan a flying day on day one.<a class="cite" href="#src-38">[38]</a> Before you plan <em>any</em> flying in Ladakh, check three things. Does the drone hold a UIN? Is the exact spot green on the map that day? (Leh town and Pangong were not green on 15 Nov 2026; Kaza in Spiti was green at its sample point: see <a href="where-you-can-fly.html#scenic-spots">Where you can fly</a>.) And has the Leh district order of 8 May 2025, which bans drone flying by tourists, been lifted? We found no repeal as of 27 Nov 2026.<a class="cite" href="#src-23">[23]</a></p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Altitude illness and sun</summary>
+        <div class="deeper__body">
+          <p>The US health agency CDC puts the risk of altitude illness from a sleeping altitude of about 2,450 m, says flying in to above 3,400 m gives illness rates approaching 50%, and advises only mild exercise for the first 48 hours.<a class="cite" href="#src-39">[39]</a> Ultraviolet light rises 10 to 12% per 1,000 m, and fresh snow reflects up to 80% of it, so sunglasses matter for you and for anyone spotting for you.<a class="cite" href="#src-40">[40]</a></p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Notice · 1 min</span></p>
+            <p class="link-card__title"><a href="https://leh.nic.in/48-hours-acclimatization-for-tourists-arriving-in-leh/" target="_blank" rel="noopener noreferrer">48 hours acclimatization for tourists arriving in Leh</a></p>
+            <p class="link-card__meta">District Administration Leh · advisory of 16 June 2022</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The official rule, in a few lines, before you book a Leh trip.</dd></div>
+              <div><dt>Look for</dt><dd>That you may visit nearby areas of Leh town during those 48 hours, but not the high passes.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>It is about your health, not drones. The district’s separate drone order is a different matter.</dd></div>
+            </dl>
+          </article>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 20 min</span></p>
+            <p class="link-card__title"><a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" target="_blank" rel="noopener noreferrer">High-Altitude Travel and Altitude Illness</a></p>
+            <p class="link-card__meta">CDC Yellow Book 2026 · 23 April 2025</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The standard reference on acclimatisation, warning signs and when to descend.</dd></div>
+              <div><dt>Look for</dt><dd>The risk table by sleeping altitude, and the advice to go up gradually.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Written for clinicians, so it is dense. It is not a substitute for a doctor.</dd></div>
+            </dl>
+          </article>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/long-range-fpv-flying-mini-quad/" target="_blank" rel="noopener noreferrer">A Guide to Long Range FPV Drone Flying: Tips for Safe &amp; Confident Exploration</a></p>
+            <p class="link-card__meta">Oscar Liang · Updated July 2025</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The clearest general advice on line of sight, antennas, battery planning (including the climb back) and what warnings analog and digital video give.</dd></div>
+              <div><dt>Look for</dt><dd>The “this is not your first drone” advice and how analog fades but digital cliffs.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Not India-aware: line of sight is required for drones over 250 g, and long-range flying out of sight has no lawful hobby route here, so read it as a guide to what to avoid. It also has affiliate links and a couple of unfinished placeholder lines.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h2 id="travel">Carrying your kit: flights, trains and batteries</h2>
+      <p>Every FPV trip is also a dangerous-goods trip, because lithium batteries can catch fire. Your kit passes three separate gates, run by different people with different rulebooks. Most mistakes happen when a traveller knows one gate and forgets the others.</p>
+
+      <figure class="figure" id="fig-gates">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 250" role="img" aria-labelledby="fig-gates-t fig-gates-d">
+            <title id="fig-gates-t">Three gates for an FPV kit at an Indian airport</title>
+            <desc id="fig-gates-d">Gate 1, airline safety rules: battery energy in watt-hours, spares in the cabin only. Gate 2, airport security: only two spare batteries, and drones in the hold without batteries. Gate 3, customs: complete drones are a prohibited import, so declare a drone when you leave and when you return.</desc>
+            <rect x="8" y="8" width="384" height="72" rx="10" class="f-soft s-power" stroke-width="2"/>
+            <text x="22" y="34" class="t-bold">Gate 1 · Airline safety (IATA, DGCA)</text>
+            <text x="22" y="56" class="t-small">How big is each battery? Spares in the cabin only.</text>
+            <text x="22" y="72" class="t-small t-muted">Not in overhead bins in India. Terminals covered.</text>
+            <rect x="8" y="88" width="384" height="72" rx="10" class="f-soft s-warn" stroke-width="2"/>
+            <text x="22" y="114" class="t-bold">Gate 2 · Airport security (BCAS)</text>
+            <text x="22" y="136" class="t-small">How many batteries? Two spares per person.</text>
+            <text x="22" y="152" class="t-small t-muted">Drones go in the hold, without batteries.</text>
+            <rect x="8" y="168" width="384" height="72" rx="10" class="f-soft s-signal" stroke-width="2"/>
+            <text x="22" y="194" class="t-bold">Gate 3 · Customs (CBIC, DGFT)</text>
+            <text x="22" y="216" class="t-small">Complete drones are a prohibited import.</text>
+            <text x="22" y="232" class="t-small t-muted">Declare it before you leave and when you return.</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> One pack can pass Gate 1 and still stop at Gate 2. A whole drone can pass Gates 1 and 2 and still stop at Gate 3.</figcaption>
+      </figure>
+
+      <h3 id="gate-wh">Gate 1: how big is each battery? Watt-hours</h3>
+      <p>Airlines measure a battery by its energy in <a class="term" data-term="watt-hour" href="../reference/glossary.html#term-watt-hour">watt-hours (Wh)</a>, not by its mAh. The formula is cells × volts per cell × amp-hours; a LiPo cell counts as 3.7 V. A 1,300 mAh pack is 4.8 Wh as 1S but 28.9 Wh as 6S. The Wh should be printed on the battery, and an airline can refuse a pack whose Wh it cannot verify.<a class="cite" href="#src-41">[41]</a><a class="cite" href="#src-42">[42]</a></p>
+      <p>The IATA bands (the airline industry body, 2026 edition) for each spare battery: up to 100 Wh needs no approval; above 100 and up to 160 Wh needs the airline’s approval, at most two such spares; above 160 Wh is not allowed. Spare batteries go in the <strong>cabin bag only</strong>, never in checked baggage, with the terminals covered. If your cabin bag is gate-checked, take the batteries out first.<a class="cite" href="#src-43">[43]</a><a class="cite" href="#src-41">[41]</a> Nearly all FPV packs are under 100 Wh: your scenic build’s 4S 680 mAh <a class="term" data-term="lihv" href="../reference/glossary.html#term-lihv">LiHV</a> pack (3.85 V per cell) is about 10.5 Wh. An 8,000 mAh 6S2P <a class="term" data-term="li-ion" href="../reference/glossary.html#term-li-ion">Li-ion</a> pack (two groups of six cells side by side), about 173 Wh, would be too big to fly.<a class="cite" href="#src-42">[42]</a></p>
+
+      <figure class="widget" id="wh-calc" aria-labelledby="wh-calc-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="wh-calc-title">Battery energy and the airport rules</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: Wh = cells × volts per cell × capacity in Ah. Your Build A pack (4S 680 mAh LiHV) is about 10.5 Wh: far under 100 Wh, but Indian airport screening lists only two spare batteries per person.</p>
+        <figcaption>Try: the defaults are four of your Build A packs: fine for the airline, but over the airport’s two-spare line. Then choose Li-ion, 6S and 8,000 mAh and watch the energy band change.</figcaption>
+      </figure>
+
+      <h3 id="gate-count">Gate 2: how many? The Indian differences</h3>
+      <p>Most foreign advice says “no limit under 100 Wh”. That is the US rule.<a class="cite" href="#src-44">[44]</a> India adds its own layers (as of Nov 2026):</p>
+      <ul>
+        <li><strong>Two spares.</strong> The airport-security list (from BCAS, India’s aviation security regulator, dated 2023) allows each person two spare batteries, plus those removed from devices, and airlines such as IndiGo and Air India repeat it. How strictly screeners apply it to FPV packs is uncertain, so plan for two. Whoop packs count too.<a class="cite" href="#src-45">[45]</a><a class="cite" href="#src-46">[46]</a><a class="cite" href="#src-47">[47]</a></li>
+        <li><strong>Drones in the hold.</strong> The BCAS list says “drones of all size” go in checked baggage, without batteries, and IndiGo and Air India Express agree. Air India allows drones up to 2 kg (switched off and packed) in either place; if the drone goes in the hold, its batteries come out and travel in the cabin. Check your airline, and expect screeners to follow the stricter rule.<a class="cite" href="#src-45">[45]</a><a class="cite" href="#src-48">[48]</a><a class="cite" href="#src-49">[49]</a><a class="cite" href="#src-47">[47]</a></li>
+        <li><strong>Never the overhead bin.</strong> Spare packs stay with you, never in the overhead bin.<a class="cite" href="#src-50">[50]</a></li>
+      </ul>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Circulars, trains and what is changing</summary>
+        <div class="deeper__body">
+          <p><strong>DGCA’s rules.</strong> DGCA’s circular of 11 November 2025 says power banks and spare batteries must be in hand baggage and never in overhead bins, and power banks must not be used or charged in flight. DGCA’s 4 January 2026 clarification repeated this; since October 2026 one power-bank model (MOBIKINS MK-PB-04) is banned outright.<a class="cite" href="#src-50">[50]</a><a class="cite" href="#src-51">[51]</a> Screwdrivers, pliers, wrenches, scissors, knives and soldering irons go in the hold.<a class="cite" href="#src-45">[45]</a> The penalty for carrying dangerous goods against the rules can reach ₹10 lakh for an individual under the Aircraft (Carriage of Dangerous Goods) Rules, 2026.<a class="cite" href="#src-52">[52]</a></p>
+          <p id="trains"><strong>Trains, buses and helicopters.</strong> Trains are not a rule-free zone: the Railways Act punishes carrying prescribed dangerous goods (up to three years in prison, a fine up to ₹1,000, or both), though we could not confirm whether personal lithium batteries are on that list. A power-bank fire hit a Mumbai local train in October 2026.<a class="cite" href="#src-53">[53]</a><a class="cite" href="#src-51">[51]</a> Pilgrimage helicopters have small baggage limits (reported at about 2 kg for Kedarnath; we could not re-read the operator’s page), which often makes carrying an FPV kit pointless. Check the destination’s rules before you pack.</p>
+          <div class="callout callout--asof" role="note">
+            <p class="callout__title">As of Nov 2026 <span>Rules that are moving</span></p>
+            <p><span class="badge badge--asof"><time datetime="2026-11-27">27 Nov 2026</time></span> IATA caps spares at 20 per person in 2026, and from 1 January 2027 at 18 plus two power banks of 100 Wh or less. IndiGo’s battery table is valid until 31 December 2026. DGCA reviewed power-bank carriage after a May 2026 fire and, as far as we could find, issued no new circular; a new order could arrive at any time. Check your airline’s page the week you fly.<a class="cite" href="#src-41">[41]</a><a class="cite" href="#src-46">[46]</a><a class="cite" href="#src-51">[51]</a></p>
+          </div>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">PDF · 10 min</span></p>
+            <p class="link-card__title"><a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/passengers_travelling_with_lithium_batteries.pdf" target="_blank" rel="noopener noreferrer">Passengers Travelling with Lithium Batteries: Guidance Document (revised for the 2026 regulations)</a></p>
+            <p class="link-card__meta">IATA · Published 31 March 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The clearest global summary of the Wh formula, what goes where, and gate-check advice.</dd></div>
+              <div><dt>Look for</dt><dd>The table of what travels in the cabin and what does not, and the Wh worked example.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>It is global, so it does not mention India’s two-spare screening rule or the overhead-bin ban. Use it for the energy rules, and this page for India. IATA’s 2027 edition, from 1 January 2027, changes some counts.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">If unsure <span>Packing for an Indian flight</span></p>
+        <ul>
+          <li>Carry two larger packs rather than five small ones, or share the count with a companion who carries their own two.</li>
+          <li>Quad, cables and tools in a hard case in the hold, without batteries. Packs, charger and radio in the cabin bag, terminals taped or capped.</li>
+          <li>Print the Wh of each pack and the airline’s battery page. Screeners differ, so be polite and prepared.</li>
+          <li>Store packs at <a class="term" data-term="storage-voltage" href="../reference/glossary.html#term-storage-voltage">storage voltage</a> for long journeys, and out of hot vehicles.</li>
+        </ul>
+      </div>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>LiPos are banned on planes, so put them in checked baggage to be safe.</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Spare lithium batteries are allowed in the cabin and forbidden in checked baggage, because crew can see and deal with a fire in the cabin.<a class="cite" href="#src-43">[43]</a><a class="cite" href="#src-50">[50]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="gate-customs">Gate 3: customs, and a friend who is flying in</h3>
+      <p>Since 9 February 2022 India has banned importing a complete drone, assembled, part-built or as a complete kit, at any weight, with no exemption for individuals. Parts are “Free” (duty applies).<a class="cite" href="#src-3">[3]</a> That is why the guide’s build path uses parts, and why a friend bringing you a drone is a legal question, not a favour: no baggage allowance covers a drone, and walking through the Green Channel with prohibited goods risks confiscation and a penalty.<a class="cite" href="#src-54">[54]</a> The details are in <a href="buying-and-importing.html#friend">Buying and importing</a>.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Taking your own drone out and back</summary>
+        <div class="deeper__body">
+          <p>If you take your own drone <em>out</em> of India, customs calls an Export Certificate (form CBD-III) “advisable”. You file it before departure on the ATITHI app or ICEGATE; it is valid until your first return or six months, whichever is earlier. On return, the arrival form asks “Drones: yes/no”, and “yes” means the Red Channel, the lane for goods to declare.<a class="cite" href="#src-54">[54]</a><a class="cite" href="#src-55">[55]</a> The certificate settles duty. It does not guarantee the drone is allowed back in: whether customs clears a re-imported drone or detains it under the import prohibition is unclear, and no instruction on it was found.<a class="cite" href="#src-54">[54]</a><a class="cite" href="#src-3">[3]</a> The import ban is set by <a class="term" data-term="dgft" href="../reference/glossary.html#term-dgft">DGFT</a>, and it has no exemption for individuals.<a class="cite" href="#src-3">[3]</a></p>
+        </div>
+      </details>
+
+      <h2 id="abroad">Flying abroad: your Indian paperwork does not travel</h2>
+      <p>Every country regulates drones on its own terms, and almost none recognise an Indian registration or training. Ask three questions for each trip, before you pack: <strong>Can I bring it? Can I fly it? Can I fly it through goggles?</strong></p>
+      <p>Three patterns repeat. First, thresholds are lower than you think: the UK and Japan both start at 100 g, so “under 250 g is exempt everywhere” is false.<a class="cite" href="#src-56">[56]</a><a class="cite" href="#src-57">[57]</a> Second, goggle flying needs a second person in the UK and the US (Poland’s temporary exemption for FPV pilots was due to end on 12 October 2026; we could not confirm a renewal).<a class="cite" href="#src-58">[58]</a><a class="cite" href="#src-59">[59]</a><a class="cite" href="#src-60">[60]</a> Third, the destinations Indian tourists love most have the heaviest permit regimes: seizure at customs is a reported risk in Bhutan and Sri Lanka, and the UAE has banned drones outright since March 2026.<a class="cite" href="#src-61">[61]</a><a class="cite" href="#src-62">[62]</a><a class="cite" href="#src-63">[63]</a></p>
+
+      <div class="callout callout--unsure" role="note">
+        <p class="callout__title">If unsure <span>Abroad</span></p>
+        <p>Leave the drone at home unless you have done the paperwork, weeks ahead, and you have a printed copy of every permit. Check the official page for the country (country by country, below). Carrying a drone through an Indian airport and a foreign one is a separate job: see Gates 1 to 3 above.</p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Country by country</summary>
+        <div class="deeper__body">
+          <div class="table-wrap">
+            <table class="table table--compare">
+              <caption>What a visitor with a small FPV quad needs (as of Nov 2026; UK, UAE and Thailand re-checked 27 Nov 2026; check the official page before you go)</caption>
+              <thead><tr><th scope="col">Where</th><th scope="col">What the sources say</th><th scope="col">How sure</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">United Kingdom</th><td>Flyer ID to fly any drone of 100 g or more (since 1 January 2026), and an Operator ID for one of 250 g or more, or 100 g or more with a camera, so an FPV quad needs both. Goggle flying needs an observer standing beside you. Overseas qualifications are, as far as we know, not accepted.<a class="cite" href="#src-64">[64]</a><a class="cite" href="#src-56">[56]</a><a class="cite" href="#src-58">[58]</a><a class="cite" href="#src-65">[65]</a></td><td>Official, one point secondary</td></tr>
+                <tr><th scope="row">European Union</th><td>Register in the first EU country where you fly, and take the EU training: no mutual recognition. A proposal to lower the registration threshold to 100 g is not yet law.<a class="cite" href="#src-66">[66]</a><a class="cite" href="#src-67">[67]</a></td><td>Official</td></tr>
+                <tr><th scope="row">United States</th><td>Recreational flyers pass the free TRUST test (the FAA’s short online safety test), and fly in sight or with a co-located observer, with Remote ID (a broadcast electronic number plate) or in a recognised flying site. International visitors have “extra steps” we could not verify.<a class="cite" href="#src-59">[59]</a><a class="cite" href="#src-68">[68]</a></td><td>Official, visitor detail unverified</td></tr>
+                <tr><th scope="row">Japan</th><td>Registration for aircraft of 100 g or more. Reportedly, uncertified 5.8 GHz video links do not qualify for the 90-day visitor radio exemption.<a class="cite" href="#src-57">[57]</a><a class="cite" href="#src-69">[69]</a></td><td>Official plus secondary</td></tr>
+                <tr><th scope="row">Nepal, Sri Lanka, Maldives</th><td>Advance permits or approvals: UIN registration and customs paperwork for Nepal, a flying-approval request to the civil aviation authority for Sri Lanka, an oneGov permit for the Maldives.<a class="cite" href="#src-70">[70]</a><a class="cite" href="#src-62">[62]</a><a class="cite" href="#src-71">[71]</a></td><td>Mixed: Sri Lanka and Maldives official, Nepal a law-firm blog</td></tr>
+                <tr><th scope="row">UAE</th><td>Closed: the GCAA suspended all drone permits on 28 Feb 2026 and announced a total ban on 10 Mar 2026; we found no lifting (the earlier recreational platform was for residents only).<a class="cite" href="#src-63">[63]</a><a class="cite" href="#src-72">[72]</a></td><td>News reports of official statements</td></tr>
+                <tr><th scope="row">Bhutan</th><td>Does not permit drones for tourists except approved documentaries (one operator’s FAQ).<a class="cite" href="#src-61">[61]</a></td><td>Weak source</td></tr>
+                <tr><th scope="row">Thailand</th><td>Register drone and pilot with CAAT and send flight details at least 3 days ahead on the UAS Portal; fly 06:00–18:00, below 90 m; penalty up to one year in prison and/or 40,000 baht. Blogs add NBTC radio registration and insurance (unconfirmed).<a class="cite" href="#src-73">[73]</a></td><td>Official (CAAT items); NBTC and insurance secondary</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Official page · 5 min</span></p>
+            <p class="link-card__title"><a href="https://www.caa.co.uk/drones/open-category/moving-on-to-more-advanced-flying/first-person-view-fpv/" target="_blank" rel="noopener noreferrer">First Person View (FPV)</a></p>
+            <p class="link-card__meta">UK Civil Aviation Authority · undated</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The authoritative statement of the observer rule for goggle flying, in plain words.</dd></div>
+              <div><dt>Look for</dt><dd>That the observer must stand next to you and see the drone directly, not through a screen.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>UK only and short. It does not cover visitors, so read the EASA page too if you plan to fly in Europe.</dd></div>
+            </dl>
+          </article>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Official FAQ · 5 min</span></p>
+            <p class="link-card__title"><a href="https://www.easa.europa.eu/en/the-agency/faqs/i-am-non-eu-visitor-and-i-want-fly-drone-europe" target="_blank" rel="noopener noreferrer">I am a non-EU visitor and I want to fly a drone in Europe</a></p>
+            <p class="link-card__meta">EASA · undated</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>It tells a visitor from outside Europe exactly where to register and what training is needed.</dd></div>
+              <div><dt>Look for</dt><dd>“Register in the first EU country you fly in”, and the absence of mutual recognition.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Each country adds local details, such as Poland’s FPV exemption, so check the national authority as well.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h2 id="plan">Your scenic-trip plan</h2>
+      <p>Tick these off for any trip. Printable versions, with the at-the-field checks, are in the <a href="../reference/field-cards.html#travel">field cards</a>.</p>
+      <div class="checklist" data-component="checklist" id="check-scenic">
+        <p class="checklist__title">Before a scenic trip</p>
+        <ul>
+          <li><label><input type="checkbox"> My drone holds a UIN, the spot is green on the map today, and no police or district order bans drones there.</label></li>
+          <li><label><input type="checkbox"> I ran the place’s height and temperature through the calculator: flight time and spare thrust.</label></li>
+          <li><label><input type="checkbox"> I checked the forecast for gusts, and the season (monsoon, fog, heat).</label></li>
+          <li><label><input type="checkbox"> Packs stay warm in the cold and out of hot vehicles.</label></li>
+          <li><label><input type="checkbox"> I tested my failsafe at home, props off, and know what it does here.</label></li>
+          <li><label><input type="checkbox"> The whole flight stays in sight, with a spotter beside me and no ridge in between.</label></li>
+          <li><label><input type="checkbox"> I have rested at altitude (48 hours in Leh) and have sunglasses and warm gloves.</label></li>
+          <li><label><input type="checkbox"> Battery Wh, the airline’s page and the two-spare count are sorted.</label></li>
+          <li><label><input type="checkbox"> Abroad: I read the country’s official page and applied for any permit weeks ahead.</label></li>
+        </ul>
+      </div>
+
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-scenic">
+        <p class="quiz__kicker kicker">Quick check</p>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You plan to fly in a Ladakh valley at 3,500 m on a cool morning. Roughly what should you expect compared with sea level?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-scenic-1"> Hover needs about a fifth more power, and flight time falls by roughly 15%, more once cold packs sag.</label><p class="quiz__why">Right. Ideal theory gives +19% hover power and a flight-time factor of 0.84 at 3,500 m on a standard day. A cool morning helps the air a little, but cold packs deliver less.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-1"> Nothing noticeable: thin air only matters near Everest.</label><p class="quiz__why">This is the myth. Even at 2,000 m hover power is about 10% higher.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-1"> Flight time improves, because cool air is denser.</label><p class="quiz__why">Cool air is denser than warm air at the same height, but at 3,500 m even a cold morning is far thinner than sea level, and cold batteries sag.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Which needs more hover power: a 45 °C afternoon on the plains at 200 m, or a 15 °C morning at a 2,000 m hill station?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-6"> The plains: heat beats height.</label><p class="quiz__why">Heat does thin the air, but 45 °C at 200 m only feels like about 1,260 m: about 6% more hover power than at sea level.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-scenic-6"> The hill station.</label><p class="quiz__why">Right. A standard day at 2,000 m is about 2 °C, so 15 °C is warm for that height and the air feels like about 2,450 m: about 13% more hover power. Try both in the calculator.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-6"> About the same: the heat on the plains makes up for the height.</label><p class="quiz__why">No: the hill station’s density altitude is about 1,200 m higher, which is roughly twice the extra power.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your goggles lose the picture while the drone is behind a ridge. What is the best first move?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-2"> Turn round at once and fly low back the way you came.</label><p class="quiz__why">Turning while low keeps the ridge in the way, so the link stays broken.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-scenic-2"> If you still have control, climb straight up; if the drone has started a failsafe by itself, keep your hands off the sticks; no video after 20 to 30 seconds, disarm and search.</label><p class="quiz__why">Right: climbing restores line of sight, and Betaflight’s guide warns against fighting a rescue that is already climbing. Better still, never fly behind a ridge in the first place.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-2"> Wait with the throttle at hover until the picture returns.</label><p class="quiz__why">Waiting burns battery on a pack you will need for the climb home, and nothing about the shadow changes.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-2"> Let go: Betaflight flies the drone home by itself.</label><p class="quiz__why">Out of the box, Betaflight’s failsafe drops the drone 1.5 s after the last good signal. GPS Rescue works only if you set it up and tested it.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your drone’s display shows a return height of 30 m. What does that mean?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-4"> 30 m above whatever ground is below it.</label><p class="quiz__why">That is the common mistake. Betaflight, INAV and DJI measure from the take-off point.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-scenic-4"> 30 m above the point where you took off, which may be far above or inside the terrain.</label><p class="quiz__why">Right. Over a valley it may be hundreds of metres above the ground; beside a rising slope, it may be underground.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-4"> 30 m above sea level.</label><p class="quiz__why">The Avata 2 supports neither height above ground nor above sea level, and the others default to take-off height too.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You are flying from Delhi with four 6S 1,300 mAh LiPo packs (about 29 Wh each). Which statement is right?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-5"> Put them in your checked bag so they are safer.</label><p class="quiz__why">Spare lithium batteries are never allowed in checked baggage.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-5"> They are under 100 Wh, so there is no limit on the number anywhere.</label><p class="quiz__why">That is the US rule. Indian screening lists two spares per person; IATA’s 2027 edition adds a cap of 18.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-scenic-5"> Each pack is within the energy limit, but four spares is over the two-spare screening list, so plan fewer, bigger packs or confirm with your airline, and carry them in the cabin.</label><p class="quiz__why">Right: the energy rule (Gate 1) passes and the count (Gate 2) may not. Keep them in the cabin with terminals covered, never in the overhead bin.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You take your 249 g FPV quad, which has a camera, on holiday to the UK and want to fly it through goggles. What do you need?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-7"> Nothing: under 250 g is exempt everywhere.</label><p class="quiz__why">That is the myth. The UK starts at 100 g, and so does Japan.</p></li>
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-scenic-7"> A Flyer ID and an Operator ID, and an observer standing beside you who watches the drone directly.</label><p class="quiz__why">Right. Flyer ID from 100 g; Operator ID from 100 g with a camera; goggle flying needs an observer next to you.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-scenic-7"> Just your Indian UIN, carried on paper.</label><p class="quiz__why">Almost no country recognises an Indian registration, and the UK asks for its own IDs.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-scenic">
+        <p class="flashcards__title kicker">Flashcards: scenic flying</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>Density altitude</dt><dd>The height on a standard day that has the same air density as now. Heat and height both raise it.</dd></div>
+          <div class="flashcard"><dt>Spare thrust</dt><dd>The push the motors have left after hovering, for gusts, braking and climbing out of a dive. Thin air shrinks it.</dd></div>
+          <div class="flashcard"><dt>Height above take-off</dt><dd>What Betaflight, INAV and DJI show as altitude: measured from where you armed, not from the ground below the drone.</dd></div>
+          <div class="flashcard"><dt>Ridge (radio) shadow</dt><dd>The area behind a ridge where the radio link dies. Climb, don’t turn, to get back into line of sight.</dd></div>
+          <div class="flashcard"><dt>Watt-hours</dt><dd>A battery’s energy as airlines count it: cells × volts per cell × amp-hours. Up to 100 Wh needs no approval.</dd></div>
+          <div class="flashcard"><dt>Two-spare rule</dt><dd>Indian airport security lists two spare batteries per person, in the cabin, terminals covered. Whoop packs count.</dd></div>
+          <div class="flashcard"><dt>Red Channel</dt><dd>The customs lane for goods to declare. Answering “yes” to drones on the arrival form sends you there.</dd></div>
+        </dl>
+      </div>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>Thin air costs power: about +19% to hover and 16% less flight time at 3,500 m. Heat adds to it, so plan with density altitude. Your self-built quad has no rated ceiling: the margin is yours to judge.</li>
+          <li>Cold hurts the battery and your hands; heat ages packs and pushes gear past its 40 °C rating. Never leave packs in a car. Read gusts, not the average wind.</li>
+          <li>In the mountains, never fly behind a ridge. “Height” means height above take-off. Climb when the picture breaks up, and remember that out of the box Betaflight’s failsafe drops the drone.</li>
+          <li>Batteries go in the cabin, counted in Wh. In India, plan for two spare packs per person (whoop packs count) and the drone in the hold; complete drones are a prohibited import.</li>
+          <li>Abroad, nothing from India transfers. Check each country’s official page, and leave the drone at home unless you have the paperwork.</li>
+          <li>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <p>None of this changes what you do first: the simulator, your radio and soldering practice, and, if you accept that indoor flying is legally unsettled, the Aquila20 whoop indoors. Your sub-250 g build is bought and built now and flown only once it has a UIN (see <a href="#lawful-today">Flying lawfully today</a>). What this chapter changes is how you plan your first <em>scenic</em> trip. On the acro route that is typically 6–12 months of steady practice away, and today it also waits on registration. Stage by stage:</p>
+        <ul>
+          <li><strong>Simulator, now.</strong> Practise “picture breaks up → climb, don’t turn” until it is automatic. On a mountain map, launch from the high point and keep the flight in the bowl in front of you.</li>
+          <li><strong>The whoop.</strong> Nothing here changes your first months, except that its packs are spare batteries too: two per person in the cabin whenever you fly anywhere with them.</li>
+          <li><strong>Your sub-250 build.</strong> It has no altitude rating, so run its sea-level flight time (about 5 to 7 minutes, flown gently) through the calculator before any hill trip. Don’t idle its video unit in the sun. If it has GPS, set up and test GPS Rescue at home, props off first (<a href="first-flights-and-safety.html#failsafe">testing the failsafe</a>); if not, a lost link drops it.</li>
+          <li><strong>First scenic trip, once you hold a UIN.</strong> Your scenic camera is the digital sub-250 build (Build A: DJI O4 Pro, about 217 g). Go below about 2,000 m, for example Coorg or Munnar, at a spot green on the map that day (the <a href="scenic-india.html">Scenic India atlas</a> has the places). Cool months, early morning, warm packs, a spotter beside you, every flight in sight.</li>
+          <li><strong>The Himalaya, in season two or three.</strong> 48 hours’ rest in Leh, a tested failsafe, spare thrust checked, and a map and local-order check for each exact spot; fly only where the district order and the map allow it at all.</li>
+        </ul>
+        <p>Do not take a drone abroad on impulse. Next: <a href="scenic-india.html">Scenic India: where to fly</a>, then <a href="filming-your-flights.html">Filming your flights</a>.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Ministry of Civil Aviation, “<a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">The Drone Rules, 2021 (G.S.R. 589(E))</a>”, Gazette of India, 25 August 2021 (amendments are covered in the law chapter). Accessed 15 Nov 2026.</li>
+          <li id="src-2">Directorate General of Civil Aviation, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Registration%20of%20Non-Type%20Certified%20UAS.pdf" target="_blank" rel="noopener noreferrer">Registration of Non-Type Certified (non-TC) UAS</a>”, notice, undated (file dated 19 November 2025); the same banner was on DGCA’s home page on 27 November 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-3">DGFT, “<a href="https://content.dgft.gov.in/Website/dgftprod/7d5fd1eb-ad39-4c99-b760-014223657469/Eng-Notification%2054%20dated%209%20Feb%202022%20ITC(HS)%202022%20_with%20Annexures.pdf" target="_blank" rel="noopener noreferrer">Notification No. 54/2015-20 (ITC(HS) 2022, Chapter 88 policy condition)</a>”, 9 February 2022. Accessed 15 Nov 2026.</li>
+          <li id="src-4">NASA Glenn Research Center, “<a href="https://www.grc.nasa.gov/www/k-12/airplane/atmosmet.html" target="_blank" rel="noopener noreferrer">Earth Atmosphere Model: Metric Units</a>”, updated 13 May 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-5">M. Scanavino, A. Vilardi and G. Guglieri, “<a href="https://staff.polito.it/giorgio.guglieri/Flight_Mechanics_Research_Team/Papers_files/10.1007_s10846-019-01132-9.pdf" target="_blank" rel="noopener noreferrer">An Experimental Analysis on Propeller Performance in a Climate-controlled Facility</a>”, Journal of Intelligent &amp; Robotic Systems, 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-6">DJI, “<a href="https://www.dji.com/neo-2/specs" target="_blank" rel="noopener noreferrer">DJI Neo 2 Specs</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-7">DJI, “<a href="https://www.dji.com/neo/specs" target="_blank" rel="noopener noreferrer">DJI Neo Specs</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-8">DJI, “<a href="https://www.dji.com/avata-360/specs" target="_blank" rel="noopener noreferrer">DJI Avata 360 Specs</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-9">DJI, “<a href="https://www.dji.com/avata-2/specs" target="_blank" rel="noopener noreferrer">DJI Avata 2 Specs</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-10">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_Avata_2/UM/20250108/DJI_Avata_2_User_Manual_v1.0_en.pdf" target="_blank" rel="noopener noreferrer">DJI Avata 2 User Manual v1.0</a>”, 2024 (file dated 8 January 2025). Accessed 15 Nov 2026.</li>
+          <li id="src-11">M. Scanavino, A. Avi, A. Vilardi and G. Guglieri, “<a href="https://staff.polito.it/giorgio.guglieri/Flight_Mechanics_Research_Team/Papers_files/20_0109.pdf" target="_blank" rel="noopener noreferrer">UAS testing in low pressure and temperature conditions</a>”, ICUAS 2020, September 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-12">Battery University, “<a href="https://batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures" target="_blank" rel="noopener noreferrer">BU-502: Discharging at High and Low Temperatures</a>”, 27 October 2021. General lithium-ion, not RC LiPo specifically. Accessed 15 Nov 2026.</li>
+          <li id="src-13">DJI, “<a href="https://www.dji.com/goggles-3/specs" target="_blank" rel="noopener noreferrer">DJI Goggles 3 Specs</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-14">Oscar Liang, “<a href="https://oscarliang.com/iflight-heated-battery-case/" target="_blank" rel="noopener noreferrer">Review: iFlight Heated Battery Case</a>”, 15 August 2025 (modified November 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-15">Oscar Liang, “<a href="https://oscarliang.com/fly-fpv-winter/" target="_blank" rel="noopener noreferrer">How to Fly FPV Drones in Winter: Tips for Cold Weather Flying</a>”, 7 November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-16">DJI, “<a href="https://www.dji.com/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Specs</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-17">India Meteorological Department, “<a href="https://mausam.imd.gov.in/imd_latest/contents/images/faq/heatwavefaq/heatwavefaq-1.jpg" target="_blank" rel="noopener noreferrer">Heat Wave FAQ</a>” (linked from <a href="https://mausam.imd.gov.in/responsive/faq.php" target="_blank" rel="noopener noreferrer">IMD FAQs</a>), live page. Accessed 15 Nov 2026.</li>
+          <li id="src-18">DJI, “<a href="https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/o4-air-unit/UM/DJI_O4_Air_Unit_Series_User_Manual_v1.0_en.pdf" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series User Manual v1.0</a>”, June 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-19">C. McLaren, J. Null and J. Quinn, “<a href="https://www.noheatstroke.org/s/Null-Pediatrics.pdf" target="_blank" rel="noopener noreferrer">Heat Stress From Enclosed Vehicles</a>”, Pediatrics 116(1), July 2005. US measurements. Accessed 15 Nov 2026.</li>
+          <li id="src-20">US Federal Aviation Administration, “<a href="https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf" target="_blank" rel="noopener noreferrer">Aviation Weather Handbook (FAA-H-8083-28B)</a>”, 2 April 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-21">India Meteorological Department, “<a href="https://mausamgram.imd.gov.in/" target="_blank" rel="noopener noreferrer">Mausamgram: Weather Forecast at your location</a>”, live tool. Accessed 15 Nov 2026.</li>
+          <li id="src-22">India Meteorological Department, “<a href="https://mausam.imd.gov.in/imd_latest/contents/pdf/forecasting_sop.pdf" target="_blank" rel="noopener noreferrer">Standard Operation Procedure: Weather Forecasting and Warning</a>”, March 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-23">Voice of Ladakh, “<a href="https://voiceofladakh.in/2025/05/dc-leh-prohibits-flying-of-drones-and-unmanned-aerial-vehicle/" target="_blank" rel="noopener noreferrer">DC Leh prohibits Flying of Drones and unmanned aerial vehicle</a>”, May 2025. News report of the Deputy Commissioner’s order of 8 May 2025, “in force until further notice”; we found no repeal. Accessed 27 Nov 2026.</li>
+          <li id="src-24">India Meteorological Department, “<a href="https://mausam.imd.gov.in/imd_latest/monsoon_report_2025_2.pdf" target="_blank" rel="noopener noreferrer">Monsoon: A Report 2025</a>”, Met. Monograph, 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-25">India Meteorological Department, “<a href="https://internal.imd.gov.in/press_release/20260709_pr_5137.pdf" target="_blank" rel="noopener noreferrer">Press release</a>”, 9 July 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-26">India Meteorological Department, “<a href="https://internal.imd.gov.in/press_release/20260919_pr_5326.pdf" target="_blank" rel="noopener noreferrer">Press release</a>”, 19 September 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-27">International Telecommunication Union, “<a href="https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.840-9-202308-I!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">Recommendation ITU-R P.840-9: Attenuation due to clouds and fog</a>”, August 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-28">Oscar Liang, “<a href="https://oscarliang.com/waterproofing-drone-electronics/" target="_blank" rel="noopener noreferrer">Waterproofing FPV Drone Electronics: Silicone Conformal Coating Tutorial</a>”, 4 May 2023 (modified July 2024). Accessed 15 Nov 2026.</li>
+          <li id="src-29">Oscar Liang, “<a href="https://oscarliang.com/long-range-fpv-flying-mini-quad/" target="_blank" rel="noopener noreferrer">A Guide to Long Range FPV Drone Flying: Tips for Safe &amp; Confident Exploration</a>”, 1 July 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-30">Oscar Liang, “<a href="https://oscarliang.com/antenna-positioning/" target="_blank" rel="noopener noreferrer">Best Antenna Position &amp; Alignment for FPV Drone Transmitter and Receiver</a>”, 13 October 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-31">Oscar Liang, “<a href="https://oscarliang.com/best-fpv-antenna/" target="_blank" rel="noopener noreferrer">The Ultimate Guide to Choosing and Using FPV Antennas for FPV Drone</a>”, 2 August 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-32">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/GPS-Rescue" target="_blank" rel="noopener noreferrer">GPS Rescue (Betaflight 4.4 and later)</a>”, live page. Written before the 2026.6 rebuild. Accessed 27 Nov 2026.</li>
+          <li id="src-33">ExpressLRS, “<a href="https://www.expresslrs.org/info/signal-health/" target="_blank" rel="noopener noreferrer">Signal Health</a>”, live page (RF Mode Indexes table). Accessed 27 Nov 2026.</li>
+          <li id="src-34">INAV project, “<a href="https://github.com/iNavFlight/inav/blob/master/docs/Failsafe.md" target="_blank" rel="noopener noreferrer">Failsafe.md, Navigation.md and Settings.md</a>”, master branch, November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-35">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Failsafe</a>”, documentation, live page; defaults confirmed in the 2026.6.2 source code by the guide’s research. Accessed 15 Nov 2026.</li>
+          <li id="src-36">EASA, “<a href="https://ad.easa.europa.eu/ad/2022-02R4" target="_blank" rel="noopener noreferrer">Safety Information Bulletin 2022-02R4: GNSS Outage and Alterations</a>”, 22 July 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-37">OPSGROUP, “<a href="https://ops.group/blog/gps-spoofing-final-report/" target="_blank" rel="noopener noreferrer">GPS Spoofing: Final Report published by WorkGroup</a>”, 6 September 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-38">District Administration Leh, “<a href="https://leh.nic.in/48-hours-acclimatization-for-tourists-arriving-in-leh/" target="_blank" rel="noopener noreferrer">48 hours acclimatization for tourists arriving in Leh</a>”, advisory of 16 June 2022; site updated 6 June 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-39">P. H. Hackett and D. R. Shlim, “<a href="https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html" target="_blank" rel="noopener noreferrer">High-Altitude Travel and Altitude Illness</a>”, CDC Yellow Book 2026, 23 April 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-40">WHO, WMO, UNEP and ICNIRP, “<a href="https://iris.who.int/server/api/core/bitstreams/94a908ec-14ee-4bb4-84eb-ace483c9eb51/content" target="_blank" rel="noopener noreferrer">Global Solar UV Index: A Practical Guide</a>”, 2002. Accessed 15 Nov 2026.</li>
+          <li id="src-41">IATA, “<a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/passengers_travelling_with_lithium_batteries.pdf" target="_blank" rel="noopener noreferrer">Passengers Travelling with Lithium Batteries: Guidance Document (Revised for the 2026 Regulations)</a>”, 31 March 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-42">Oscar Liang, “<a href="https://oscarliang.com/lipo-battery-guide/" target="_blank" rel="noopener noreferrer">How to Use LiPo Batteries for FPV Drones: Beginner’s Guide and Recommendations</a>”, updated November 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-43">IATA, “<a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-67-en-2.3.a.pdf" target="_blank" rel="noopener noreferrer">Table 2.3.A, Provisions for Dangerous Goods Carried by Passengers or Crew (67th Edition)</a>”, effective 1 January 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-44">US Federal Aviation Administration, “<a href="https://www.faa.gov/hazmat/packsafe/lithium-batteries" target="_blank" rel="noopener noreferrer">PackSafe: Lithium Batteries</a>”, 11 August 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-45">Bureau of Civil Aviation Security, “<a href="https://www.newdelhiairport.in/images/pdfs/list-of-prohibited-items-as-per-bcas-order-2.pdf" target="_blank" rel="noopener noreferrer">Indicative list of items (Annexures I–IV) as per BCAS order</a>”, published by Delhi International Airport, December 2023 (scanned PDF; BCAS’s own page was unavailable on 15 Nov 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-46">IndiGo, “<a href="https://www.goindigo.in/content/dam/s6web/in/en/assets/static-pages/baggage/IndiGo-DGR-Table.pdf" target="_blank" rel="noopener noreferrer">INDIGO DGR TABLE-1: Provisions for Dangerous Goods Carried by Passengers or Crew</a>”, effective 28 April 2026, valid until 31 December 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-47">Air India, “<a href="https://www.airindia.com/in/en/travel-information/baggage-guidelines/restricted-baggage.html" target="_blank" rel="noopener noreferrer">Restricted Baggage &amp; Prohibited Items Guidelines</a>”, live page (last modified 27 November 2026). Accessed 27 Nov 2026.</li>
+          <li id="src-48">IndiGo, “<a href="https://www.goindigo.in/baggage/dangerous-goods-policy.html" target="_blank" rel="noopener noreferrer">Dangerous Goods: List of Things Not Allowed in Flight</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-49">Air India Express, “<a href="https://www.airindiaexpress.com/content/dam/airindiaexpress/documents/mandatory-disclosure/AIX_Prohibited_Items.pdf" target="_blank" rel="noopener noreferrer">Prohibited Items</a>”, 11 May 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-50">Directorate General of Civil Aviation, “<a href="https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&amp;attachId=It%2B0TP06x06YSOsdpSINLg%3D%3D" target="_blank" rel="noopener noreferrer">Dangerous Goods Advisory Circular No. 01/2025: Minimising risks of lithium batteries and devices carried by passenger and crew members</a>”, 11 November 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-51">Business Standard, “<a href="https://www.business-standard.com/india-news/dgca-bans-powerbank-model-after-fire-on-delhi-chennai-indigo-flight-126101400385_1.html" target="_blank" rel="noopener noreferrer">DGCA bans powerbank model after fire on Delhi-Chennai IndiGo flight</a>”, 14 October 2026. News report; the order text itself was not found. Accessed 15 Nov 2026.</li>
+          <li id="src-52">Ministry of Civil Aviation, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/InventoryList/RegulationGuidance/Rules/CarriageDangerousGoods2003/CarriageDangerousGoods2026.pdf" target="_blank" rel="noopener noreferrer">Aircraft (Carriage of Dangerous Goods) Rules, 2026 (G.S.R. 137(E))</a>”, 17 February 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-53">Government of India, The Railways Act, 1989, sections 67 and 164, as summarised in the travel research dossier; the list of “prescribed” goods was not verified for lithium batteries. See also the Mumbai local-train fire reported by Business Standard, October 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-54">CBIC, “<a href="https://www.cbic.gov.in/content/pdf/CONTENTREPO/International_travellers/guide_for_travellers/travellers_guide/Guide_for_Travellers_25022026_v2.pdf" target="_blank" rel="noopener noreferrer">Guide for International Travellers (updated February 2026)</a>”, 25 February 2026. Not legally binding. Accessed 15 Nov 2026.</li>
+          <li id="src-55">CBIC, “<a href="https://www.cbic.gov.in/content/pdf/CONTENTREPO/International_travellers/baggage_rules/Customs_baggage_rules_1517022026.pdf" target="_blank" rel="noopener noreferrer">Customs Baggage (Declaration and Processing) Regulations, 2026</a>”, Notification No. 15/2026-Customs (N.T.), 1 February 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-56">UK Civil Aviation Authority, “<a href="https://www.caa.co.uk/drones/open-category/drone-code/getting-what-you-need-to-fly-legally/" target="_blank" rel="noopener noreferrer">Getting what you need to fly legally</a>”, Drone Code, live page. Accessed 27 Nov 2026.</li>
+          <li id="src-57">MLIT Civil Aviation Bureau, Japan, “<a href="https://www.mlit.go.jp/en/koku/uas.html" target="_blank" rel="noopener noreferrer">Unmanned aircraft</a>”, 1 September 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-58">UK Civil Aviation Authority, “<a href="https://www.caa.co.uk/drones/open-category/moving-on-to-more-advanced-flying/first-person-view-fpv/" target="_blank" rel="noopener noreferrer">First Person View (FPV)</a>”, undated. Accessed 27 Nov 2026.</li>
+          <li id="src-59">US Federal Aviation Administration, “<a href="https://www.faa.gov/uas/recreational_flyers" target="_blank" rel="noopener noreferrer">Recreational Flyers</a>”, live page. Accessed 27 Nov 2026.</li>
+          <li id="src-60">DroneXL, “<a href="https://dronexl.co/2026/03/04/poland-fpv-no-observer-open-category/" target="_blank" rel="noopener noreferrer">Poland lets FPV pilots fly without a visual observer</a>”, 4 March 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-61">Wind Horse Tours, “<a href="https://www.windhorsetours.com/faq/can-i-bring-a-drone-into-bhutan/" target="_blank" rel="noopener noreferrer">Can I bring a drone into Bhutan?</a>”, undated. A tour operator FAQ: a weak source. Accessed 15 Nov 2026.</li>
+          <li id="src-62">Civil Aviation Authority of Sri Lanka, “<a href="https://caa.lk/en/drones" target="_blank" rel="noopener noreferrer">Drones and import</a>”, 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-63">Gulf News, “<a href="https://gulfnews.com/uae/uae-reiterates-ban-on-drones-and-light-sport-aircraft-1.500469607" target="_blank" rel="noopener noreferrer">UAE reiterates ban on drones and light sport aircraft</a>”, March 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-64">UK Civil Aviation Authority, “<a href="https://www.caa.co.uk/drones/drone-regulations/news-and-updates/" target="_blank" rel="noopener noreferrer">News and updates</a>”, 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-65">canibringto.com, “<a href="https://www.canibringto.com/can-i-bring/drones-to-united-kingdom/" target="_blank" rel="noopener noreferrer">Can I bring Drones and UAVs to United Kingdom?</a>”, undated. An aggregator site: a weaker source, so we hedge. Accessed 15 Nov 2026.</li>
+          <li id="src-66">EASA, “<a href="https://www.easa.europa.eu/en/the-agency/faqs/i-am-non-eu-visitor-and-i-want-fly-drone-europe" target="_blank" rel="noopener noreferrer">I am a non-EU visitor and I want to fly a drone in Europe</a>”, FAQ, undated. Accessed 27 Nov 2026.</li>
+          <li id="src-67">EASA, “<a href="https://www.easa.europa.eu/en/document-library/opinions/opinion-no-062026" target="_blank" rel="noopener noreferrer">Opinion No 06/2026</a>”, 18 September 2026. A proposal to the Commission, not yet law. Accessed 15 Nov 2026.</li>
+          <li id="src-68">US Federal Aviation Administration, “<a href="https://www.faa.gov/uas/getting_started/remote_id" target="_blank" rel="noopener noreferrer">Remote ID</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-69">watabi.org, “<a href="https://watabi.org/en/articles/japan-drone-rules-guide" target="_blank" rel="noopener noreferrer">Japan drone rules guide</a>”, 2026. Secondary source citing Japan’s radio authority; verify before you go. Accessed 15 Nov 2026.</li>
+          <li id="src-70">Law Alpine, “<a href="https://lawalpine.com/blog/drone-law-nepal-caan-rules-2026" target="_blank" rel="noopener noreferrer">Drone law in Nepal, CAAN rules 2026</a>”, 2026. A law-firm blog: verify with the Nepal authority. Accessed 15 Nov 2026.</li>
+          <li id="src-71">Government of Maldives, “<a href="https://one.gov.mv/services/6693c929-99ca-3887-8020-310798c1bbbe" target="_blank" rel="noopener noreferrer">Permit to Operate Drones</a>”, oneGov, 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-72">Gulf News, “<a href="https://gulfnews.com/business/aviation/gcaa-sees-spike-in-drone-use-registrations-after-lifting-ban-flags-fines-up-to-dh2m-for-violations-1.500013206" target="_blank" rel="noopener noreferrer">GCAA sees spike in drone registrations after lifting ban</a>”, undated (about 2025): the residents-only platform, before the 2026 ban. Accessed 15 Nov 2026.</li>
+          <li id="src-73">Government of Thailand, “<a href="https://thailand.go.th/useful-information-detail/flying-a-drone-in-thailand--updated-guide-for-tourists-from-6-feb-2026" target="_blank" rel="noopener noreferrer">Flying a Drone in Thailand, updated guide for tourists (from 6 Feb 2026)</a>”, a reprint of TAT News. Accessed 27 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="scenic-flying/scenic-flying.model.js"></script>
+<script src="scenic-flying/scenic-flying.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Chapter 17 "Filming your flights": interactives review (engineering reviewer, 27 Nov 2026)
+
+Scope: `#uptilt-calc` (the only interactive; model in `filming-your-flights.model.js`, wiring in `filming-your-flights.js`). `gbPerHour` in the model is exported and tested but no widget uses it.
+Checks run: `node tools/test.js` 173/173 pass. Smoke at 360 px: no console errors, no overflow (scrollWidth 360), all widget controls 44 px high, outputs update (verified by --eval for preset, altitude and extreme inputs). The ten 20x20 "touch target" notes are quiz radios, not part of this widget.
+
+## Verdicts
+- **uptilt-calc (Match your camera uptilt to your speed): REVISE (minor)**. Physics and constants are correct and match the dossier; the problems are presets that contradict the lesson, a stale preset label, unrealistic extremes shown without a warning, and thin tests.
+
+## Findings
+
+1. **medium** · `filming-your-flights.js` PRESETS (lines ~62) and default state · Presets and the first view teach the wrong thing. On load (cruise: 5 m/s, 0.4 kg, 0.012, uptilt 15) the lean is 3° and the readout says "Too much sky, 12° off level". "Fast flyby" (25 m/s, uptilt 30) needs 42° and shows "Too much ground, 12° off level"; "scenic cruise" (15 m/s, uptilt 25) needs about 18° and shows "Too much sky". Every example starts in a warning state, which looks like a bug and contradicts "match the uptilt to your speed". Fix: set each preset uptilt to the matching lean, e.g. `cruise.t: 3`, `freestyle.t: 18`, `fast.t: 42` (the slider max of 50 allows it), or compute it: `x.t = Math.round(M.tiltDeg(x.v, x.m, x.c, M.airDensity(alt.value)))` inside the preset handler. If the mismatched start is deliberate, say so in the "Try:" caption ("each example starts with a mismatched uptilt; drag Your camera uptilt to fix it"), and keep the default as a mismatch only for the first one.
+
+2. **medium** · `filming-your-flights.js` preset handler / `W.bind` · The "Start from an example" select keeps showing the preset name after the learner moves any slider (verified: select stays "fast" after changing speed, mass, drag, altitude). The label then lies about the numbers. Fix: in `update()` when `!applying`, call `applying = true; preset.set('custom'); applying = false;` (preset.on handler already returns when `PRESETS['custom']` is undefined), guarded so the preset handler's own `speed.set` calls do not trigger it (they already run under `applying`).
+
+3. **medium** · `filming-your-flights.model.js` `tiltDeg` / chart `y.max: 60` · Extreme inputs give impossible numbers with no warning: 30 m/s, 0.1 kg, drag area 0.03 gives 87° lean (the readout says "87°"; the chart is clipped at 60; the uptilt slider stops at 50, so the horizon can never be matched). A quad cannot hold level flight near 90°, and Betaflight Angle mode caps tilt at 60° (dossier K9). Fix: in the wiring, `oNeed.set(fmt.num(need,0), need > 60 ? 'warn' : null, need > 60 ? 'more than Angle mode allows (60° by default) and past what most quads can sustain' : 'camera uptilt that keeps the horizon level')`; raise slider `tilt.max` to 60 and chart `y.max` to 90 (or clamp the plotted series at 60 and say so in the note). Also consider reducing the combined extreme by narrowing cda max to 0.025.
+
+4. **low** · `filming-your-flights.js` `V_FOV = 90` · The picture preview assumes a 90 degree vertical field of view; the reader is never told, and it drives both the "level" band (+-5 degrees, fixed) and where the horizon line sits. Fix: add to the figcaption "The little picture assumes a camera that sees 90° top to bottom, and counts within 5° as level", or add `note` text to `oView`.
+
+5. **low** · `filming-your-flights.js` `oKmh` · Output unit renders as "18km/h" in text extraction (no space, unit probably a separate span; fine visually, check the screen-reader reading). Fix: pass `fmt.num(...)` and rely on `unit: 'km/h'`, or add `&nbsp;` via CSS margin on the unit span if missing.
+
+6. **low** · `filming-your-flights.model.js` `horizon`/`tiltDeg` · NaN handling is inconsistent: `tiltDeg` guards bad speed and mass but not `cdA`/`rho` (NaN cdA gives NaN); `horizon(15, NaN, 90)` returns verdict `'ground'` with y NaN; `airDensity(NaN)` is NaN; `horizon(x, y, 0)` divides by zero (clamped, OK). The UI cannot produce these (sliders), so low risk. Fix: `if (!(massKg > 0) || !(v > 0) || !(cdA > 0) || !(rho > 0)) return 0;` and `if (!isFinite(diff) || !(vFovDeg > 0)) return {diff:0,y:0.5,verdict:'level'};`.
+
+7. **low** · `filming-your-flights.model.test.js` · Coverage gaps. Dossier table checks use a loose +-0.6 degree tolerance (the model values are 1.38, 5.49, 12.20, 21.02, 40.84, 59.96, 3.86, 8.63, 15.10, 31.25, so +-0.5 is enough; the 5 m/s case 1.38 vs table 1 is the only one that needs it). Missing: speed-squared scaling (`tiltDeg(2v)` about 4x for small angles), monotonic in speed and in mass (heavier gives less lean), thin air gives less lean at every speed, the +-5 degree boundary (`horizon(17,12)` level, `horizon(17.1,12)` sky), y clamp (`horizon(50,0,0.5).y === 1.2`), `airDensity` clamp above 11 km and below 0, large-lean sanity (30 m/s, 0.1 kg, 0.03 gives under 90), and a unit test for `kmh` (`kmh(10) === 36`). Add these.
+
+8. **low** · `filming-your-flights.model.js` `gbPerHour` · Dead code for this chapter (no widget or page use; the page only mentions it in prose). Either remove it and its test, or leave a comment saying the page text relies on it. The page's storage prose is consistent with the formula (130 Mbps is 58.5 GB per hour).
+
+## Checked and fine
+- Constants: ISA density 1.225 kg/m3, 0.86 at 3,500 m, 0.74 at 5,000 m (tests agree); g = 9.81; tan(theta) = D/W with D = 0.5 rho v2 CdA, matches dossier K8 and Table 4.6; the page table and fallback numbers match model output to 1 degree (fallback: 1, 5, 12, 21, 41 at 0.010 m2: correct). Dossier "6-8 degrees less at 70-90 km/h at 3,500 m": model gives about 6 degrees at 20 m/s: consistent.
+- Sign convention: uptilt above the lean means camera above horizon, horizon moves down, "Too much sky": correct.
+- Assumptions: drag area is labelled "(assumed)", the "Try" caption and table caption say "teaching model, not measured".
+- Indian number format: no value exceeds 3 digits (km/h max 108, altitude max 5000 m), so lakh grouping is irrelevant.
+- Phone: 360 px no overflow; controls 44 px; live region present; the chart has an accessible name; the frame preview SVG has an aria-label (static, does not report the verdict; the readout text covers it, so acceptable).
+- No-JS fallback states the formula and five example numbers, enough for the gist.

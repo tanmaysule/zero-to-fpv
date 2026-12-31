@@ -1,0 +1,429 @@
+{
+  "version": "v1",
+  "note": "Lean first-version curriculum (November 2026). 17 chapters + reference pages, each chapter built from several research dossiers. The full curriculum process (competing designs, judge panel, lesson specs) is deferred to the next iteration. Updated: the learner chose the build path, so building is two chapters (18 total).",
+  "parts": [
+    {
+      "id": "a",
+      "letter": "A",
+      "title": "The map",
+      "blurb": "Every kind of drone, and the corner where FPV lives."
+    },
+    {
+      "id": "b",
+      "letter": "B",
+      "title": "How an FPV drone works",
+      "blurb": "Physics, power, radio, video and the brain — just enough to reason, not memorise."
+    },
+    {
+      "id": "c",
+      "letter": "C",
+      "title": "The rules in India",
+      "blurb": "What the law asks of a hobby pilot, and where you may fly."
+    },
+    {
+      "id": "d",
+      "letter": "D",
+      "title": "Getting your gear",
+      "blurb": "Which path, which gear, what it costs, and how to get it into your hands legally."
+    },
+    {
+      "id": "e",
+      "letter": "E",
+      "title": "Learning to fly",
+      "blurb": "Simulator first, then real flights — safely."
+    },
+    {
+      "id": "f",
+      "letter": "F",
+      "title": "Building your own",
+      "blurb": "Whether, when and how to build."
+    },
+    {
+      "id": "g",
+      "letter": "G",
+      "title": "The scenic dream",
+      "blurb": "Mountains, travel, filming, and the people who'll help you get there."
+    }
+  ],
+  "chapters": [
+    {
+      "id": "world-of-drones",
+      "part": "a",
+      "order": 1,
+      "title": "The world of drones, and where FPV fits",
+      "minutes": 25,
+      "answers": [
+        1,
+        13
+      ],
+      "summary": "Every kind of drone on one map, what makes FPV different, and the FPV styles you could fly.",
+      "dossiers": [
+        "drone-taxonomy",
+        "drone-sectors-and-india-ecosystem",
+        "fpv-vs-camera-drones",
+        "fpv-subgenres"
+      ]
+    },
+    {
+      "id": "sizes-weights-flight-times",
+      "part": "a",
+      "order": 2,
+      "title": "Tiny to huge: sizes, weights and flight times",
+      "minutes": 26,
+      "answers": [
+        2,
+        3,
+        4
+      ],
+      "summary": "From 25 g indoor whoops to 7-inch long-range quads: what each weighs, how long and how far it flies.",
+      "dossiers": [
+        "size-weight-performance-ladder",
+        "fpv-size-classes"
+      ]
+    },
+    {
+      "id": "how-a-quad-flies",
+      "part": "b",
+      "order": 3,
+      "title": "How a quadcopter flies",
+      "minutes": 24,
+      "answers": [
+        10
+      ],
+      "summary": "Thrust, tilt and the control loop: how four fixed propellers steer a drone, and what's inside one.",
+      "dossiers": [
+        "quadcopter-flight-physics",
+        "fpv-system-architecture",
+        "motors-props-escs"
+      ]
+    },
+    {
+      "id": "power-and-batteries",
+      "part": "b",
+      "order": 4,
+      "title": "Power: electricity, batteries and flight time",
+      "minutes": 27,
+      "answers": [
+        3,
+        10
+      ],
+      "summary": "Volts, amps and watt-hours in plain English — why FPV flights last minutes, and how to live safely with LiPos.",
+      "dossiers": [
+        "electricity-essentials",
+        "batteries-energy-flight-time",
+        "charging-and-lipo-safety-india"
+      ]
+    },
+    {
+      "id": "radio-video-goggles",
+      "part": "b",
+      "order": 5,
+      "title": "Radio, video and goggles",
+      "minutes": 25,
+      "answers": [
+        9,
+        10
+      ],
+      "summary": "How you control the drone and see from it: radio links, analog vs digital video, and goggles that fit you.",
+      "dossiers": [
+        "rf-antennas-fundamentals",
+        "radio-control-link-and-transmitters",
+        "fpv-video-systems-2026",
+        "goggles-fit-comfort-motion-sickness"
+      ]
+    },
+    {
+      "id": "brains-and-flight-modes",
+      "part": "b",
+      "order": 6,
+      "title": "The brain: flight controllers and flight modes",
+      "minutes": 25,
+      "answers": [
+        12
+      ],
+      "summary": "Angle, horizon, acro, GPS rescue and DJI's N/S/M modes — what each company offers and which to learn on.",
+      "dossiers": [
+        "flight-controllers-and-firmware",
+        "flight-modes-across-ecosystems",
+        "gps-failsafe-recovery",
+        "rates-stick-modes-angle-vs-acro"
+      ]
+    },
+    {
+      "id": "indian-drone-law",
+      "part": "c",
+      "order": 7,
+      "title": "Indian drone law for hobby FPV pilots",
+      "minutes": 27,
+      "answers": [
+        5
+      ],
+      "summary": "Weight classes, registration, pilot certificates, goggles and line of sight, radio rules — and what may change.",
+      "dossiers": [
+        "india-drone-law-in-force",
+        "india-drone-law-watch",
+        "india-registration-uin-egca",
+        "india-fpv-goggles-vlos-legality",
+        "india-commercial-line-and-rpc",
+        "india-wireless-wpc"
+      ]
+    },
+    {
+      "id": "where-you-can-fly",
+      "part": "c",
+      "order": 8,
+      "title": "Where you can fly in India",
+      "minutes": 27,
+      "answers": [
+        5,
+        14
+      ],
+      "summary": "The airspace map, police orders, protected places, privacy and people — and a pre-flight legal check.",
+      "dossiers": [
+        "india-airspace-map-zones",
+        "india-police-orders-and-security-areas",
+        "india-protected-places-heritage-wildlife",
+        "india-insurance-liability-privacy",
+        "flying-among-people-india"
+      ]
+    },
+    {
+      "id": "choosing-your-path",
+      "part": "d",
+      "order": 9,
+      "title": "Choosing your path: DJI or open FPV, and what to buy first",
+      "minutes": 23,
+      "answers": [
+        7,
+        8,
+        9,
+        13
+      ],
+      "summary": "The main starter paths compared, today's beginner products, and which brands have earned trust.",
+      "dossiers": [
+        "goggle-drones-and-dji-route",
+        "beginner-products-2026",
+        "brand-landscape-reviews",
+        "reference-builds-2026"
+      ],
+      "focus": "The learner has chosen to learn by building (PROJECT.md §1). Make the build path central and concrete. Present building from parts as the learner's main path (with ready-made and DJI routes as alternatives), and show what it means for this chapter's topic."
+    },
+    {
+      "id": "buying-and-importing",
+      "part": "d",
+      "order": 10,
+      "title": "Buying in India, importing, and what a friend can bring",
+      "minutes": 25,
+      "answers": [
+        6
+      ],
+      "summary": "Where to buy safely, the import ban on drones, what customs actually does at Indian airports, and legal options.",
+      "dossiers": [
+        "india-import-customs",
+        "buying-abroad-friend-import",
+        "india-buying-new-safely",
+        "india-spares-repairs-used-market",
+        "reference-builds-2026"
+      ],
+      "notes": [
+        "research/notes/friend-import-customs-evidence.md"
+      ],
+      "focus": "The learner has chosen to learn by building (PROJECT.md §1). Make the build path central and concrete. Present building from parts as the learner's main path (with ready-made and DJI routes as alternatives), and show what it means for this chapter's topic."
+    },
+    {
+      "id": "what-it-costs",
+      "part": "d",
+      "order": 11,
+      "title": "What it costs in ₹",
+      "minutes": 29,
+      "answers": [
+        9
+      ],
+      "summary": "Starting budgets for each path, the running costs nobody mentions, and how taxes and duty add up.",
+      "dossiers": [
+        "india-prices-taxes-landed-cost",
+        "beginner-products-2026",
+        "india-spares-repairs-used-market",
+        "simulators",
+        "reference-builds-2026"
+      ],
+      "focus": "The learner has chosen to learn by building (PROJECT.md §1). Make the build path central and concrete. Present building from parts as the learner's main path (with ready-made and DJI routes as alternatives), and show what it means for this chapter's topic."
+    },
+    {
+      "id": "learning-to-fly",
+      "part": "e",
+      "order": 12,
+      "title": "Learning to fly: simulator, timeline and skill ladder",
+      "minutes": 30,
+      "answers": [
+        11
+      ],
+      "summary": "How long it really takes, the simulator plan, and the first 30 flights step by step.",
+      "dossiers": [
+        "simulators",
+        "learning-curve-timeline",
+        "skill-ladder-and-practice-plan",
+        "rates-stick-modes-angle-vs-acro"
+      ]
+    },
+    {
+      "id": "first-flights-and-safety",
+      "part": "e",
+      "order": 13,
+      "title": "Day one, safety and keeping it flying",
+      "minutes": 30,
+      "answers": [
+        14
+      ],
+      "summary": "From box to first hover, the checklists that prevent accidents, and fixing what breaks.",
+      "dossiers": [
+        "first-day-setup",
+        "flight-safety-checklists",
+        "troubleshooting-and-tuning-basics",
+        "crashes-maintenance-repair",
+        "charging-and-lipo-safety-india"
+      ]
+    },
+    {
+      "id": "should-you-build",
+      "part": "f",
+      "order": 14,
+      "title": "Should you build? Skills, tools and parts",
+      "minutes": 30,
+      "answers": [
+        8,
+        9,
+        6
+      ],
+      "summary": "Why building is the learner's path, what you need to learn, the tool kit, and how to source parts legally in India.",
+      "dossiers": [
+        "first-build-skills-tools-and-time",
+        "reference-builds-2026",
+        "motors-props-escs",
+        "india-buying-new-safely",
+        "india-spares-repairs-used-market",
+        "buying-abroad-friend-import",
+        "india-prices-taxes-landed-cost"
+      ],
+      "focus": "The learner has chosen to learn by building (PROJECT.md §1). Make the build path central and concrete. Cover: build vs buy for this learner, the skills ladder (soldering, wiring, configuration), the tool kit with ₹ prices, parts lists at two or three budgets, and buying parts in India vs a friend carrying loose parts (legal, within the duty allowance)."
+    },
+    {
+      "id": "your-first-build",
+      "part": "f",
+      "order": 15,
+      "title": "Your first build, step by step",
+      "minutes": 29,
+      "answers": [
+        8
+      ],
+      "summary": "From a box of parts to a tested quad that weighs 250 g or less: this guide’s default first build, its parts in Indian shops, soldering, wiring, a safe first power-up, Betaflight setup, and how many hours it really takes.",
+      "dossiers": [
+        "first-build-skills-tools-and-time",
+        "reference-builds-2026",
+        "flight-controllers-and-firmware",
+        "radio-control-link-and-transmitters",
+        "fpv-video-systems-2026",
+        "first-day-setup",
+        "troubleshooting-and-tuning-basics"
+      ],
+      "focus": "The learner has chosen to learn by building (PROJECT.md §1). Make the build path central and concrete. Make it a practical walkthrough: step-by-step stages with time estimates for a first-timer, a wiring diagram (inline SVG), safety (smoke stopper, props off), the configuration checklist, and the common first-build mistakes."
+    },
+    {
+      "id": "scenic-flying",
+      "part": "g",
+      "order": 16,
+      "title": "Scenic flying: mountains, weather and travel",
+      "minutes": 30,
+      "answers": [
+        14,
+        5
+      ],
+      "summary": "Altitude, cold, heat and monsoon; mountain technique; carrying gear and batteries; flying abroad.",
+      "dossiers": [
+        "flying-environment-india",
+        "mountain-and-long-range-flying",
+        "travel-with-gear-and-batteries",
+        "flying-abroad-rules"
+      ]
+    },
+    {
+      "id": "scenic-india",
+      "part": "g",
+      "order": 17,
+      "title": "Scenic India: where to fly",
+      "minutes": 20,
+      "answers": [],
+      "summary": "A destination atlas: which famous scenic places in India were green, red or in the border band on the official airspace map on 27 Nov 2026, what permits and local orders apply, and the best first trips for a beginner.",
+      "dossiers": [
+        "destination-atlas-himalaya",
+        "destination-atlas-rest-of-india",
+        "first-scenic-flight-playbook",
+        "mountain-and-long-range-flying"
+      ]
+    },
+    {
+      "id": "filming-your-flights",
+      "part": "g",
+      "order": 18,
+      "title": "Filming your flights",
+      "minutes": 27,
+      "answers": [
+        14
+      ],
+      "summary": "Cinematic shots, cameras and stabilisation, and turning footage into a film in India.",
+      "dossiers": [
+        "cinematic-shot-craft",
+        "hd-cameras-and-stabilisation",
+        "editing-colour-music"
+      ]
+    },
+    {
+      "id": "community-and-growth",
+      "part": "g",
+      "order": 19,
+      "title": "Community, help and where this can lead",
+      "minutes": 25,
+      "answers": [
+        14,
+        7
+      ],
+      "summary": "Indian FPV communities, the best resources, getting unstuck, and growth paths beyond year one.",
+      "dossiers": [
+        "india-fpv-community-and-getting-help",
+        "growth-paths-and-paid-work"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "path": "index.html",
+      "title": "Home"
+    },
+    {
+      "id": "questions",
+      "path": "reference/questions.html",
+      "title": "Your questions answered"
+    },
+    {
+      "id": "roadmap",
+      "path": "reference/roadmap.html",
+      "title": "Your roadmap"
+    },
+    {
+      "id": "glossary",
+      "path": "reference/glossary.html",
+      "title": "Glossary"
+    },
+    {
+      "id": "library",
+      "path": "library/index.html",
+      "title": "Research library"
+    },
+    {
+      "id": "about",
+      "path": "reference/about.html",
+      "title": "About this guide"
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "verdict": "CHANGES_NEEDED",
+  "gaps": [
+    "Law: the law topic's list of rules leaves out Rule 3(1)(b) and Rule 30. Under them an 'accident' includes a drone that goes missing, becomes completely inaccessible or is significantly damaged, the remote pilot must report it within 48 hours, and nano drones are not exempt. Routine FPV losses may therefore be legal events, and no topic says how to file the report after the move to eGCA or whether anyone enforces it.",
+    "Law: no topic tracks Rule 12, under which the government may later require NPNT, a real-time tracking beacon and geofencing with at least six months' notice. The draft Bill's 'mandatory safety and security features' (s.8) are also untracked. A notification of either would decide whether self-built, open-source FPV quads can still fly.",
+    "Law: Rule 42 is not analysed. It exempts research, development and testing flights by educational institutions, startups recognised by DPIIT, authorised testing entities and GST-registered manufacturers, in a green zone and on their own premises. It is the route campus clubs use, and the likely source of 'I'm doing R&D, so it's fine' myths.",
+    "Law: the Rules say nothing specific about night flights, flying over people, flying from a moving car or boat, flying over water, or how 400 ft is measured over slopes. Only Rule 26's general safe-operation duty applies, and no topic is asked to say so. These are core scenic questions: golden hour, houseboats and cliff launches.",
+    "Local orders: no topic owns (a) standing city-wide police bans in the metros where the learner will practise (e.g., Mumbai's periodically renewed order — verify); (b) orders on possessing, selling or storing drones, or registering them with police, in border districts (2021 J&K district orders, Punjab — verify which still stand); or (c) where counter-drone systems are deployed. The current local-bans brief is too full to take them on.",
+    "Safety: GNSS jamming and spoofing have been reported along India's western border near Amritsar and Jammu (verify the Ministry of Civil Aviation's figures in Parliament), and counter-drone systems jam radio links. Either can make GPS Rescue, Position Hold or DJI return-to-home fly the wrong way. This is missing from gps-failsafe-recovery, mountain-and-long-range-flying and the Himalaya atlas.",
+    "Trips: connectivity planning is missing. Prepaid SIMs from other states reportedly do not work in J&K or Ladakh (verify). The Rule 21 pre-flight map check, DJI activation and firmware updates, and permits therefore have to be done, or saved for offline use, before the trip.",
+    "Recovery safety: crashes-maintenance-repair explains how to recover a downed quad but not when to leave it: power lines, transformers, railway overhead lines, roofs, wells, rivers, snakes and private land.",
+    "Fire and heat: no topic owns the fire risk of a crashed LiPo in the dry season, for example in the Himalayan foothills, or pilot heat illness and smog or high-AQI days.",
+    "Import route and fees: no topic says which international stores actually ship FPV parts and LiPos to India. AliExpress's app has reportedly been blocked in India since November 2020 (verify), so the common advice to 'order from AliExpress' may mislead. The landed-cost formula also leaves out card forex mark-ups, courier clearance and handling charges, and return shipping for warranty repairs (RMAs).",
+    "Buying in India: no topic covers scams aimed at Indian buyers (social-media ads, look-alike websites, fake 'customs clearance' calls, advance-payment frauds in WhatsApp, Telegram and OLX sales). No topic covers supply risk to Indian stock from Chinese export controls on drone parts and rare-earth magnets plus defence demand. The map gives China's export controls only to the friend-abroad topic.",
+    "Devices: no topic says what computer a learner needs, or whether someone with only a phone, or an employer-managed laptop that blocks driver installs, can set up, update and back up their gear.",
+    "Question 8: 'How long would it take me to build one?' is scoped as hours at the workbench. In India the calendar time dominates: waiting for parts and customs, learning to solder, and waiting for replacement parts.",
+    "Question 5 matrix: it is missing the most common real first purchase (a toy camera drone from Amazon or Flipkart), a 3.5-inch cinewhoop carrying an action camera (often over 250 g), FPV wings, and a column for radio legality (WPC band, power and equipment approval). Its inputs also leave out goggle-drones-and-dji-route and the two size topics.",
+    "Question 12: the cross-company modes table leaves out the beginner modes in ready-to-fly and bind-and-fly FPV kits (e.g., BetaFPV and EMAX). An Indian beginner is more likely to start with one of these than with an Antigravity or HoverAir drone.",
+    "Question 7: the brands topic leaves out goggle and camera-drone makers other than DJI, and the battery and charger brands, which is where counterfeits and fire risk concentrate.",
+    "North Star 6: no topic owns a month-by-month roadmap from day 0 to the first scenic flight. The paths are not fixed either, and costs-and-budgets and starter-paths-scenic-learner each need the other's output within wave 3.",
+    "Liability: no topic covers flying over private land and homes, getting permission from landowners or housing societies (RWAs), or whether any Indian club membership includes insurance the way US AMA membership does.",
+    "Environment and practice: no topic covers north-Indian winter smog and fog or pre-monsoon dust storms (visibility, VLOS, footage), or indoor hazards in Indian homes such as ceiling fans and pets.",
+    "Duplication: india-fpv-goggles-vlos-legality and flying-among-people-india both have to deliver a spotter protocol, so they will produce two versions.",
+    "Community: much of India's FPV scene is in WhatsApp and Telegram groups and on Instagram, but the community brief points only to organiser pages and Reddit-style sources.",
+    "Mapping: question_coverage does not match each topic's answers_learner_questions. For example, Q6 leaves out india-wireless-wpc and Q8 leaves out india-registration-uin-egca."
+  ],
+  "changes": [
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-drone-law-in-force"
+      ],
+      "detail": "Add these key questions and must_cover items. (1) Rule 3(1)(b) and Rule 30: an 'accident' includes the drone going missing, becoming completely inaccessible or being significantly damaged, the remote pilot must report it within 48 hours, and nano drones are not exempt. Does a lost or badly crashed hobby quad need a report? How is it filed after the move to eGCA? How do the Aircraft (Investigation of Accidents and Incidents) Rules 2025 change this, and is it enforced? (2) Rule 12: has any mandatory safety feature (NPNT, real-time tracking beacon, geofencing) been notified as of November 2026, and what would a notification (with at least six months' notice) mean for self-built and open-source FPV? (3) Rule 42: who the research, development and testing exemption covers (R&D entities and educational institutions recognised by government, DPIIT-recognised startups, authorised testing entities, GST-registered manufacturers; green zone, own premises or an open area they control), and why an individual hobbyist cannot rely on it. (4) A table of what the Rules say and do not say about common scenic-flying questions: night and golden-hour flights, flying over people or crowds, flying from a moving car or boat, flying over water, and how 400 ft is measured over slopes. Where the Rules are silent, the dossier should say so plainly, then say what still applies (Rule 26, local orders, any DGCA FAQs or SOPs). (5) The Rule 49(3) defence for unavoidable circumstances, and Rules 51–52 on inspection and obstruction, as they apply when police or DGCA officials stop a pilot. (6) A short guide to checking for changes yourself: the eGazette, DGCA public notices, eGCA announcements and PIB.",
+      "rationale": "Checked against the Gazette text (G.S.R. 589(E), 25 Aug 2021). The 2022 and 2023 amendments do not change these rules. A scenic FPV pilot runs into exactly these provisions: frequent losses, golden-hour and boat shots, cliff launches. The current list of rules skips them. The 'check for changes yourself' guide serves the project's durability principle."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-civil-drone-bill-watch"
+      ],
+      "detail": "Add: the draft text downloaded in this session has no recreational, model-aircraft or nano category (verify against the latest draft). It leaves classification, VLOS and BVLOS rules and all exemptions to future rules. Section 8 would apply to anyone who operates a drone without the 'mandatory safety and security features'. The draft defines security features as those that enable conspicuity, which probably means something like Remote ID. The dossier should say plainly that hobby flying under the Bill would depend on rules that have not been drafted yet, and should take Rule 12's status from india-drone-law-in-force.",
+      "rationale": "Without this, readers may assume today's exemptions for nano and non-commercial micro drones would carry over into the Bill."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-legal-status-matrix"
+      ],
+      "detail": "Add rows: a toy camera drone bought on Amazon or Flipkart; a 3.5-inch cinewhoop carrying an action camera; an FPV wing running INAV; and a bind-and-fly whoop bought from an Indian retailer compared with the same model imported. Add columns: whether the radio and video gear is legal as configured (licence-free band, power, equipment approval; from india-wireless-wpc); the accident-reporting duty (Rule 30); and exposure to standing local orders (from the new police-orders topic). Add goggle-drones-and-dji-route, fpv-size-classes and size-weight-performance-ladder to the matrix's inputs, and research it after them.",
+      "rationale": "To a beginner, 'licence' also means radio licensing and what they must do after a crash. The current rows miss the aircraft most beginners actually start with. The DJI rows depend on product facts owned by goggle-drones-and-dji-route, which the brief does not list as an input."
+    },
+    {
+      "type": "split",
+      "topic_ids": [
+        "india-local-bans-and-protected-places"
+      ],
+      "detail": "Split into two topics. (a) india-police-orders-and-security-areas covers every kind of BNSS s.163 order: standing city-wide bans, with a dated table for Delhi NCR, Mumbai, Bengaluru, Hyderabad, Chennai, Kolkata, Pune and Ahmedabad (e.g., Mumbai Police's periodically renewed order on drones and other flying objects — verify the current text); event, VIP, national-day and election orders; and the May 2025 border-district orders. It also covers orders on possessing, selling, storing or registering drones with police (e.g., the 2021 J&K district orders after the Jammu air-station attack, and Punjab's border districts — verify which still stand), where counter-drone systems are deployed, how to find current orders, and what has happened to people caught (FIRs, seizures, arrests). (b) india-protected-places-heritage-wildlife covers ASI monuments under the AMASR Act, World Heritage sites, temples and religious red zones, forests, the Wild Life (Protection) Act and tiger reserves, pilgrimage sites, permission routes, penalties, the who-to-ask table, and the existing cases (Puri, Pilibhit, Jawai, Tirumala, Kedarnath). Update every reference to the old topic: the airspace topic's out_of_scope, the order in which both atlases are researched, flying-among-people-india, question_coverage and the wave-1 list.",
+      "rationale": "The learner has to practise every week in a city. Where a standing order applies, a 'green' zone on the airspace map is misleading. In some districts, simply owning a drone can break an order. The current brief already covers two legal regimes (police and security; heritage, forest and religious sites) plus checks on eight district orders, so adding these would overload one researcher. The two halves have different authorities and sources."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "gps-failsafe-recovery",
+        "mountain-and-long-range-flying",
+        "destination-atlas-himalaya"
+      ],
+      "detail": "Add to gps-failsafe-recovery: how GNSS jamming and spoofing affect GPS Rescue, Position Hold, INAV return-to-home and DJI return-to-home. Interference has been reported near Amritsar and Jammu since late 2023 in the Ministry of Civil Aviation's replies in Parliament (verify the figures), and counter-drone systems jam radio links. Cover the symptoms and which failsafe setting is safest where GNSS cannot be trusted. Add to mountain-and-long-range-flying: apply this to failsafe planning over terrain. Add to destination-atlas-himalaya: an interference-risk column for each destination.",
+      "rationale": "Ladakh, J&K and the Punjab border are where the learner's dream overlaps with GNSS interference. A return mode that depends on GPS can fly a quad away when the signal is spoofed, and no Western guide covers this."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "destination-atlas-himalaya",
+        "first-scenic-flight-playbook"
+      ],
+      "detail": "Add connectivity planning. Prepaid SIMs from other states reportedly do not work in J&K or Ladakh (verify). The Rule 21 map check, DJI activation and firmware updates, ILP and PAP permits and any other permissions must be done before travelling. Carry dated offline proof (screenshots or PDFs of map checks and permissions), and say what to do if the check cannot be repeated at the site.",
+      "rationale": "Rule 21 makes the pre-flight check mandatory, but at many Himalayan sites it cannot be done on the spot, and DJI gear may refuse to activate without internet."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "flight-controllers-and-firmware",
+        "first-day-setup"
+      ],
+      "detail": "Add a key question and must_cover item on the minimum device needed for FPV in November 2026. Add a table of tasks (configure, update, back up, flash ESCs, set up the radio, update goggles) against devices (Windows, macOS, Linux, ChromeOS, Android, iOS). It should cover whether the Betaflight App works on Android or ChromeOS, phone apps such as SpeedyBee over Bluetooth, the ExpressLRS Wi-Fi web page and EdgeTX's on-radio menus, and what to do with an employer-managed laptop that blocks driver installs. first-day-setup's checklist should start with 'check that you have a device that works'.",
+      "rationale": "Many adult learners in India rely mainly on a phone, or have only a managed work laptop. Driver and permission failures are a classic day-one blocker, and the brief mentions only drivers, cables and a Chromium browser."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-import-customs"
+      ],
+      "detail": "Add a key question: which international stores and marketplaces actually ship FPV parts and LiPos to India in 2026, by which carriers (express courier or India Post), and whether duty is paid upfront (DDP) or collected on delivery. Note that AliExpress's app was reportedly among the apps blocked in India in November 2020 (verify, and check whether its website ships to India), so the common global advice to 'order from AliExpress' may not apply.",
+      "rationale": "Questions 6 and 9 depend on an import route that actually works. Recommending a store that does not ship to India wastes the learner's money and time."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-prices-taxes-landed-cost",
+        "costs-and-budgets"
+      ],
+      "detail": "In the landed-cost formula and calculator, add card forex mark-ups and cross-border card fees, courier duty-handling and clearance charges, and return shipping for warranty repairs (RMAs). In costs-and-budgets, add these hidden costs: compliance and permit fees (Rule 46 fees, insurance premium, ILP/PAP and park fees, and an RPC course only for paid work), plus the resale value of long-lived gear (DJI versus open-source) on the Indian used market.",
+      "rationale": "These fees can decide whether importing beats buying in India, and question 9 asks what each option costs."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-retailers-spares-used"
+      ],
+      "detail": "Add the scams aimed at Indian drone buyers: social-media ads and look-alike websites selling DJI or FPV gear far below market price, fake 'customs clearance' payment calls, and advance-payment frauds in WhatsApp, Telegram and OLX sales. Add a checklist for vetting a seller. Add the supply risk to Indian stock: Chinese export controls on drone parts since 2024 and reported later tightening, curbs on rare-earth magnets, and defence demand. Say which spares to stock early. Add the consumer-rights routes for dead-on-arrival and warranty disputes (National Consumer Helpline, e-Daakhil).",
+      "rationale": "Protecting the learner's money is part of guarding against what could hurt them. Supply shocks reach Indian shelves first because nearly all FPV parts are made in China, yet the map gives China's export controls only to the friend-abroad topic."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "first-build-skills-tools-and-time"
+      ],
+      "detail": "Add a must_cover item: the end-to-end calendar time for a first build in India, with sourced ranges. Include getting parts (domestic versus imported lead times, customs holds), learning to solder (practice sessions), workbench hours, configuration, debugging the first flight, and waiting for a replacement part, not just workbench hours.",
+      "rationale": "Question 8 asks how long a build would take. Workbench hours alone badly understate it when spares take weeks to arrive."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "crashes-maintenance-repair"
+      ],
+      "detail": "Add a key question and must_cover item on personal safety while recovering a downed quad. Never touch power lines, transformers or railway overhead lines, or poke at them with sticks; call the electricity company or railway staff instead. Do not climb onto parapets, roofs, trees or cliffs, and do not wade into wells, ponds or rivers. Watch for snakes and dogs in fields. Ask the owner before entering private land. Say when to abandon the quad and what has to be reported.",
+      "rationale": "Electrocution and falls are the realistic serious injuries during recovery. Indian streets and fields have low-hanging lines and open wells. The brief covers how to recover a quad but not when to leave it."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "flight-safety-checklists",
+        "skill-ladder-and-practice-plan"
+      ],
+      "detail": "flight-safety-checklists: add the dry-season fire risk, since a crashed or punctured LiPo can set dry grass or forest litter alight (e.g., Uttarakhand declares a fire season from mid-February to mid-June — verify), with what to carry and what to do. Add pilot heat illness and smog or high-AQI days to the hazard calendar. skill-ladder-and-practice-plan: add the indoor hazards of Indian homes (ceiling fans, pets, glass, AC drafts), and getting permission from family, neighbours and the housing society (RWA) before practising on a terrace or in a compound.",
+      "rationale": "Safety is non-negotiable. Forest fires are a known seasonal hazard in the hills where the learner wants to fly, and most first flights will be indoors under a ceiling fan."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "flying-environment-india"
+      ],
+      "detail": "Add a key question on how north-Indian winter smog and fog and pre-monsoon dust storms affect visibility (and so VLOS distance), video links, footage and the pilot's health, by region and month. Add these to the seasonal flying calendar.",
+      "rationale": "Visibility decides both whether the pilot can keep the drone in sight and how good the scenic footage is. The brief covers heat, cold, wind, monsoon, dust and salt, but not haze or smog."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-airspace-map-zones"
+      ],
+      "detail": "Add: how the 400 ft (120 m) green-zone ceiling is measured over hills, cliffs and valleys (from the ground directly below the drone, or from the take-off point), and whether DGCA has given any guidance. Also add whether cantonments, defence establishments and other sensitive sites inside cities show as red zones on the map, or are protected by other laws and orders.",
+      "rationale": "Mountain surfing and cliff launches regularly put a quad far above the valley floor while it stays close to the slope, and the Rules define zones by 'vertical distance' without saying measured from where. Cantonments sit inside Pune, Secunderabad, Bengaluru, Delhi and other cities."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "flight-modes-across-ecosystems"
+      ],
+      "detail": "Add a key question and table rows for the beginner modes that ready-to-fly and bind-and-fly FPV kits ship with, placed on the autonomy ladder with firmware versions. Examples: BetaFPV's Cetus-series kits advertise switchable beginner modes with barometer-based altitude hold (verify), and EMAX, GEPRC and Happymodel kits have their own defaults.",
+      "rationale": "Question 12 asks what each company offers. For an Indian beginner, these kits are more likely first aircraft than Antigravity or HoverAir drones."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "brand-landscape-reviews"
+      ],
+      "detail": "Widen the set of brands. Add the goggle and camera-drone makers the learner will compare (DJI, Antigravity/Insta360, HoverAir/Zero Zero Robotics, Potensic; verify whether Autel still sells consumer drones). Add battery and charger brands (e.g., Tattu, CNHL, GNB and Auline packs; ISDT, ToolkitRC and SkyRC chargers), with their counterfeit risk and availability in India. Add the house brands of Indian makers and retailers.",
+      "rationale": "Question 7 asks about 'the different companies', and counterfeit batteries and chargers are where fire risk concentrates."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "starter-paths-scenic-learner",
+        "costs-and-budgets",
+        "build-vs-buy",
+        "first-scenic-flight-playbook"
+      ],
+      "detail": "Guardians should fix four or five standard path IDs in topic-map.json now, so all four topics use the same paths. For example: P1 simulator, radio and analog whoop; P2 simulator, radio and digital whoop; P3 sub-250 g digital quad; P4 goggle drone where legal; P5 build later. Order the work so starter-paths drafts the paths, costs-and-budgets prices them, and starter-paths then finalises its recommendation. Add to starter-paths' must_cover a dated month-by-month roadmap for each path, from day 0 to the first scenic flight. It should list purchases in order, skill gates, legal steps with their lead times (registration, permissions, ILP/PAP) and Indian seasons: simulator practice during the monsoon, outdoor practice in winter, the Himalayan summer window. The playbook should cross-reference it.",
+      "rationale": "North Star 6 and the guardian checklist require a concrete roadmap. Today it is spread over five topics with no single owner of the timeline, and costs-and-budgets and starter-paths each depend on the other inside wave 3."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-fpv-goggles-vlos-legality",
+        "flying-among-people-india"
+      ],
+      "detail": "In the VLOS topic's must_cover, replace 'A spotter protocol (duties and call-outs)' with 'The legal minimum (if any) for an observer, with a confidence level, handed to flying-among-people-india'. flying-among-people-india stays the only owner of the practical spotter protocol, the call-outs and the five-minute brief.",
+      "rationale": "Two owners would produce two inconsistent protocols."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "buying-abroad-friend-import"
+      ],
+      "detail": "Add what the friend needs to know about carrying LiPos and the gear's batteries on their flight in 2026: cabin baggage only, watt-hour limits, and the airline and DGCA power-bank rules. Cross-reference travel-with-gear-and-batteries.",
+      "rationale": "In the friend scenario from question 6, things can go wrong at the departure airport, not only at Indian customs."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "charging-and-lipo-safety-india"
+      ],
+      "detail": "Add what BIS Compulsory Registration Scheme marks on adapters, power supplies, power banks and lithium cells sold in India do and do not guarantee (verify the scheme's scope), as a way to avoid counterfeit chargers and power supplies.",
+      "rationale": "It is a safety signal specific to India that a buyer can check, for the devices behind most home charging fires."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-fpv-community-and-getting-help"
+      ],
+      "detail": "Add how to find, vet and behave in WhatsApp and Telegram groups and Instagram communities, where much of India's FPV scene lives. Include scams in such groups, and Hindi and regional-language creators worth linking.",
+      "rationale": "Resource lists centred on Reddit and Discord miss where Indian pilots actually are."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-insurance-liability-privacy"
+      ],
+      "detail": "Add: whether flying over private land and homes counts as trespass or nuisance in India; whose permission is needed to take off from private, farm, temple or housing-society land; whether any Indian club or association membership includes third-party insurance, as US AMA membership does; and whether home-contents or gadget insurance covers drone gear.",
+      "rationale": "These are classic beginner questions, and the US answers (AMA cover, US aerial-trespass cases) do not apply in India."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "drone-sectors-and-india-ecosystem"
+      ],
+      "detail": "Trim the topic. Cap it at about 2,500 words, with one table of sectors plus the dated Indian figures. Name at most eight Indian firms, with sources. Keep the 'relevance to a hobbyist' line and the paragraph on how the public sees drones. Set review_intensity to standard, but keep the strictly non-operational check on defence content.",
+      "rationale": "Question 13 needs orientation, not an industry report, and review effort is better spent on the law and safety topics."
+    },
+    {
+      "type": "edit",
+      "topic_ids": [
+        "india-wireless-wpc",
+        "india-registration-uin-egca",
+        "drone-sectors-and-india-ecosystem",
+        "mountain-and-long-range-flying"
+      ],
+      "detail": "Rebuild question_coverage so it matches each topic's answers_learner_questions exactly. In particular: Q6 should include india-wireless-wpc (equipment approval for imported radios and video transmitters); Q8 should include india-registration-uin-egca (whether a self-built quad can be registered); Q1 should include drone-sectors-and-india-ecosystem; Q3 should include mountain-and-long-range-flying. Name one main owner per question for the site's 'your 13 questions' page.",
+      "rationale": "The coverage audit and the final beginner walkthrough read this table, and mismatches hide which topic owns an answer."
+    }
+  ],
+  "question_check": [
+    {
+      "question_number": 1,
+      "adequately_covered": true,
+      "note": "drone-taxonomy gives a count of drone classes on each way of classifying them, with no single magic number. It should open with a one-sentence answer. question_coverage should also list drone-sectors-and-india-ecosystem."
+    },
+    {
+      "question_number": 2,
+      "adequately_covered": true,
+      "note": "Covered by size-weight-performance-ladder (all drones) and fpv-size-classes (FPV). Both must use India's definition of weight, the maximum all-up weight including payload (Rule 5), when placing products in the nano or micro class."
+    },
+    {
+      "question_number": 3,
+      "adequately_covered": true,
+      "note": "Covered for the whole drone landscape and for each FPV class, and it separates the range a radio link allows from the range the law allows. Two additions are proposed: how 400 ft is measured over slopes (airspace topic) and how smog and haze cut visibility (environment topic)."
+    },
+    {
+      "question_number": 4,
+      "adequately_covered": true,
+      "note": "Covered by the ladder and fpv-size-classes, including how accessories such as an action camera push a nano drone into the micro class."
+    },
+    {
+      "question_number": 5,
+      "adequately_covered": false,
+      "note": "Close, but not yet complete. The matrix lacks rows for toy drones, a 3.5-inch cinewhoop with an action camera and FPV wings, and a column for radio legality. The law topic leaves out Rule 12, Rule 42, the 48-hour duty to report a missing drone (Rules 3(1)(b) and 30), and what the Rules leave unsaid (night, over people, boats). No topic owns standing city-wide police orders or orders on possessing drones. The proposed edits to the law topic and the matrix, and the split of the local-bans topic, fix this."
+    },
+    {
+      "question_number": 6,
+      "adequately_covered": true,
+      "note": "The import table for each class and the safe/risky/prohibited checklist for travellers answer it. Still to add: which international stores actually ship to India, the friend's rules for carrying batteries on the flight, and india-wireless-wpc as an owner of Q6 (equipment approval for imported radios)."
+    },
+    {
+      "question_number": 7,
+      "adequately_covered": true,
+      "note": "Covered by brand-landscape-reviews, with sourcing and a checklist for spotting bias. Widen it to goggle and camera-drone makers and to battery and charger brands."
+    },
+    {
+      "question_number": 8,
+      "adequately_covered": true,
+      "note": "build-vs-buy gives the decision and first-build-skills-tools-and-time gives the time. The time estimate must include calendar time in India (waiting for parts and customs, learning to solder, replacement parts), and india-registration-uin-egca belongs in the Q8 mapping."
+    },
+    {
+      "question_number": 9,
+      "adequately_covered": true,
+      "note": "Covered by costs-and-budgets, fed by a dated ₹ price list. Still to add: hidden import fees, compliance and permit fees, and resale value. Fixed path IDs are needed so every topic quotes consistent ₹ totals for the same paths."
+    },
+    {
+      "question_number": 10,
+      "adequately_covered": true,
+      "note": "fpv-system-architecture says what to learn deeply, at working level or only by name, tied to milestones, with six fundamentals topics behind it. This is the right depth."
+    },
+    {
+      "question_number": 11,
+      "adequately_covered": true,
+      "note": "learning-curve-timeline gives ranges of hours and months for both the DJI-assisted and the acro route. The proposed roadmap would tie these to Indian seasons and to how long legal steps take."
+    },
+    {
+      "question_number": 12,
+      "adequately_covered": false,
+      "note": "The cross-company table covers open-source firmware, DJI, Antigravity, HoverAir and toy drones, but not the beginner modes of ready-to-fly and bind-and-fly FPV kits (e.g., BetaFPV, EMAX). These are the likeliest first aircraft for an Indian beginner."
+    },
+    {
+      "question_number": 13,
+      "adequately_covered": true,
+      "note": "drone-taxonomy, fpv-vs-camera-drones and fpv-subgenres together tell the learner which sub-area they belong to, including a ranked list of which FPV styles best fit scenic flying. The sectors topic should be trimmed to the orientation the learner needs."
+    },
+    {
+      "question_number": 14,
+      "adequately_covered": false,
+      "note": "Broad, strong coverage overall, but missing: personal safety when recovering a drone (power lines and similar); dry-season fire risk, pilot heat illness and high-AQI days; GNSS spoofing and counter-drone interference; mobile connectivity in J&K and Ladakh; learners with only a phone or a managed work laptop; scams and supply-chain risk; flying over private land and RWA permission; indoor hazards; the WhatsApp-based community; and a month-by-month roadmap to the dream (North Star 6)."
+    }
+  ],
+  "notes": "Overall: the map is strong. Each of the 13 questions and 'everything else' has a named owner, Indian law is divided sensibly between topics, volatile facts are flagged for checking, the research order is explicit, and the dossier template enforces the link-or-build rule. The verdict is CHANGES_NEEDED because several legal and physical-safety items have no owner: reporting a lost drone within 48 hours, Rule 12, Rule 42, what the Rules leave unsaid, standing city-wide and possession orders, GNSS interference, safety while recovering a drone, and fire season. The roadmap to the dream (North Star 6) also has no single owner. Every change but one is an edit; the exception splits the local-bans topic into police and security orders versus protected places. No other new topics and no removals are needed.\n\nEvidence and limits: I checked the rule numbers and wording against the Gazette text of the Drone Rules 2021 (G.S.R. 589(E), 25 Aug 2021; egazette.gov.in/WriteReadData/2021/229221.pdf). I also checked the 2022 amendment (G.S.R. 108(E), 11 Feb 2022; 'licence' became 'certificate') and the 2023 amendment (G.S.R. 715(E), 27 Sep 2023; Form D-4 identity documents), and the draft Civil Drone Bill text already downloaded in this session. Neither amendment changes Rules 3(1)(b), 12, 26, 30 or 42. The web-search budget for this turn, which is shared across agents, ran out before my first query, and one page fetch (betafpv.com) was rate-limited. So I could not search beginner forums or news on this pass. Every lead in the changes that does not come from the Gazette is marked 'verify', and the researcher who owns it must confirm it before it goes into a dossier. A later coverage audit should repeat the forum scan (r/fpv 'what I wish I knew' threads, Indian WhatsApp and Facebook groups, Indian news on 2026 orders) once search budget is available.\n\nAccuracy: dated events written into must_cover lists (specific 2026 bans, orders, purchases and records) are leads, not facts. Researchers should be told to drop or relabel any they cannot verify, so a brief never pushes a dossier into repeating an unverified claim.\n\nTypos (the user's request, relayed by the harness): I ran a read-only dictionary spell-check over PROJECT.md, README.md, process/seed-topic-map.md, every file in process/roles, the four files in process/standards and both architecture proposals. It found no misspellings and no copied learner typos. The flagged words were only jargon, file names, URLs and code identifiers, plus one deliberate typo used as an example in a proposal. PROJECT.md §3 is clean, and so is the proposed map's text. I recommend adding 'no copied learner typos; use the clean §3 wording' to the fact-reviewer, teaching-reviewer and engineering-reviewer checklists so every new file gets checked, and keeping the map's rule that writers correct the learner's wording rather than quote it. I wrote no project files; I only made temporary text extracts in the session scratchpad."
+}

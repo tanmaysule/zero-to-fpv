@@ -1,0 +1,39 @@
+/* Chapter-only styles for the destination finder in scenic-india.html. Tokens only.
+   Needed because the design system has no zone-colour chip, no fact list inside a card, and its
+   .card rule (display: grid) would override the [hidden] attribute the filters use. Each card's
+   "Trip details" is a native <details> (works without JavaScript); its summary is a full-width
+   44 px touch target. */
+#dest-finder [hidden] { display: none !important; }
+#dest-finder .si-cards { margin: 0; }
+#dest-finder .si-card { align-content: start; gap: var(--sp-2); border-left-width: 5px; }
+#dest-finder .si-card:hover { box-shadow: none; }
+#dest-finder .si-card--green { border-left-color: var(--c-good); }
+#dest-finder .si-card--limited { border-left-color: var(--co-warning-line); }
+#dest-finder .si-card--red { border-left-color: var(--c-bad); }
+#dest-finder .si-card:hover.si-card--green { border-color: var(--c-border); border-left-color: var(--c-good); }
+#dest-finder .si-card:hover.si-card--limited { border-color: var(--c-border); border-left-color: var(--co-warning-line); }
+#dest-finder .si-card:hover.si-card--red { border-color: var(--c-border); border-left-color: var(--c-bad); }
+#dest-finder .si-zone { margin: 0; font-size: var(--fs--1); line-height: 1.45; }
+#dest-finder .si-chip {
+  display: inline-block; margin-inline-end: 0.35em; padding: 0 0.5em; border: 1px solid var(--c-border-strong);
+  border-radius: var(--r-pill); font-weight: 650; white-space: nowrap;
+}
+#dest-finder .si-chip--green { background: var(--co-tip-bg); color: var(--co-tip-ink); border-color: var(--co-tip-line); }
+#dest-finder .si-chip--limited { background: var(--co-warning-bg); color: var(--co-warning-ink); border-color: var(--co-warning-line); }
+#dest-finder .si-chip--red { background: var(--co-safety-bg); color: var(--co-safety-ink); border-color: var(--co-safety-line); }
+#dest-finder .si-facts { display: grid; gap: var(--sp-1); margin: 0; font-size: var(--fs--1); line-height: 1.45; }
+#dest-finder .si-facts > div { display: grid; gap: 0; }
+#dest-finder .si-facts dt { font-weight: 650; color: var(--c-text); }
+#dest-finder .si-facts dd { margin: 0; color: var(--c-text-2); }
+#dest-finder .si-alt dt { color: var(--co-tip-ink); }
+#dest-finder .si-empty { font-style: italic; color: var(--c-text-2); }
+#dest-finder .si-more { font-size: var(--fs--1); }
+#dest-finder .si-more > summary {
+  display: flex; align-items: center; min-height: 44px; cursor: pointer;
+  font-weight: 650; color: var(--c-link);
+}
+#dest-finder .si-more > .si-facts { padding-block-end: var(--sp-1); }
+#dest-finder > .callout { margin-block: var(--sp-2); }
+#dest-finder .si-more > summary::-webkit-details-marker { display: none; }
+#dest-finder .si-more > summary::before { content: "▸"; margin-inline-end: 0.4em; }
+#dest-finder .si-more[open] > summary::before { content: "▾"; }

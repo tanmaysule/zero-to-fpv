@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Component gallery · Zero to FPV</title>
+<meta name="description" content="Every component of the Zero to FPV site kit, rendered, with copyable markup.">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-page="gallery">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+      <header class="chapter-head" id="c-chapter-head">
+        <p class="kicker"><span>Site kit v1</span><span aria-hidden="true">·</span><span>For chapter authors</span></p>
+        <h1>Component gallery</h1>
+        <p class="lede">Every building block of a chapter, rendered live, with the exact markup to copy. Start from <a href="template.html">the chapter template</a>; the rules are in <code>process/standards/site-v1-handbook.md</code>.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 14 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+          <li><span class="badge badge--draft">v1 draft</span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>That this box is the chapter header: part label, title, lede, reading time and outcomes.</li>
+            <li>That everything below can be copied from its “Markup” panel.</li>
+          </ul>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--draft">v1 draft</span><span>The draft status note. Keep it near the top of every v1 chapter, right after the chapter header.</span></p>
+
+      <h2 id="c-chapter-header">Chapter header</h2>
+      <p>The block at the top of this page. The kicker names the part and chapter number; the lede is the curriculum summary; “What you’ll learn” lists 3–5 outcomes.</p>
+      <script type="text/html" data-specimen data-show="code">
+<header class="chapter-head">
+  <p class="kicker"><span>Part B · How an FPV drone works</span><span aria-hidden="true">·</span><span>Chapter 4</span></p>
+  <h1>Power: electricity, batteries and flight time</h1>
+  <p class="lede">ONE-SENTENCE SUMMARY.</p>
+  <ul class="chapter-meta">
+    <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 14 minutes</li>
+    <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+  </ul>
+  <div class="learn">
+    <p class="learn__title label">What you’ll learn</p>
+    <ul><li>OUTCOME.</li><li>OUTCOME.</li></ul>
+    <p class="learn__answers">Answers your questions: “…”</p>
+  </div>
+</header>
+<p class="status-note"><span class="badge badge--draft">v1 draft</span><span>Written in November 2026 from research still being fact-checked.</span></p>
+      </script>
+
+      <h2 id="c-callouts">Callouts</h2>
+      <p>Ten types. The label text is visible; colour and icon come from the type. Use <code>safety</code> for anything that can hurt someone, <code>legal</code> for the law, <code>asof</code> for facts that change quickly. Optional: a short title after the label, in a <code>&lt;span&gt;</code>.</p>
+      <script type="text/html" data-specimen>
+<div class="callout callout--tip" role="note">
+  <p class="callout__title">Tip</p>
+  <p>Fly your first packs in a simulator with the radio you will actually use.</p>
+</div>
+<div class="callout callout--note" role="note">
+  <p class="callout__title">Note</p>
+  <p>Neutral background information that helps but is not essential.</p>
+</div>
+<div class="callout callout--warning" role="note">
+  <p class="callout__title">Warning <span>Cheap chargers</span></p>
+  <p>Something that can cost you money or a drone if ignored.</p>
+</div>
+<div class="callout callout--safety" role="note">
+  <p class="callout__title">Safety</p>
+  <p>Never charge a LiPo unattended. Charge on a non-flammable surface, away from anything that can burn.</p>
+</div>
+<div class="callout callout--legal" role="note">
+  <p class="callout__title">Legal</p>
+  <p>What the law requires, with the rule cited.</p>
+</div>
+<div class="callout callout--money" role="note">
+  <p class="callout__title">Money</p>
+  <p>A ₹ figure or cost trade-off, e.g. a spare set of props costs about ₹300–₹600.</p>
+</div>
+<div class="callout callout--india" role="note">
+  <p class="callout__title">In India</p>
+  <p>How this differs in India: retailers, climate, rules, culture.</p>
+</div>
+<div class="callout callout--asof" role="note">
+  <p class="callout__title">Time-sensitive <span>As of November 2026</span></p>
+  <p>Prices, firmware and rules change. Re-check before you rely on this.</p>
+</div>
+<div class="callout callout--community" role="note">
+  <p class="callout__title">From the community</p>
+  <p>What experienced pilots commonly say, clearly marked as opinion.</p>
+</div>
+      </script>
+
+      <h2 id="c-myth">Myth vs reality</h2>
+      <script type="text/html" data-specimen>
+<div class="myth" role="note">
+  <p class="myth__head">Myth vs reality</p>
+  <div class="myth__pair">
+    <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>Bigger batteries always mean longer flights.</p></div>
+    <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Past a point, the extra weight eats the extra energy, and flight time stops rising.</p></div>
+  </div>
+</div>
+      </script>
+
+      <h2 id="c-link-card">“Go read / watch this” link card</h2>
+      <p>For excellent existing material. Kicker: “Go watch this” for video, “Go read this” for text. Give exact title, creator, kind, duration, date, why, what to look for and any caveat. External links always open in a new tab with <code>rel="noopener noreferrer"</code>.</p>
+      <script type="text/html" data-specimen>
+<article class="link-card">
+  <p class="link-card__kicker kicker">Go watch this <span class="badge">Video · 12 min</span></p>
+  <p class="link-card__title"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">EXACT TITLE OF THE VIDEO</a></p>
+  <p class="link-card__meta">CREATOR · Published MONTH YEAR</p>
+  <dl class="link-card__notes">
+    <div><dt>Why</dt><dd>The clearest beginner explanation of this topic we found.</dd></div>
+    <div><dt>Look for</dt><dd>The part where the presenter compares the two modes side by side.</dd></div>
+    <div class="caveat"><dt>Caveat</dt><dd>US-centric: the legal advice at the end does not apply in India.</dd></div>
+  </dl>
+</article>
+      </script>
+
+      <h2 id="c-expanders">“Go deeper” and “nerd box”</h2>
+      <p>Optional depth. The chapter must read well with both closed.</p>
+      <script type="text/html" data-specimen>
+<details class="deeper">
+  <summary><span class="deeper__kind">Go deeper</span> Why a battery’s voltage sags under load</summary>
+  <div class="deeper__body"><p>Every battery has a little internal resistance…</p></div>
+</details>
+<details class="deeper deeper--nerd">
+  <summary><span class="deeper__kind">Nerd box</span> The maths of C ratings</summary>
+  <div class="deeper__body"><p>Maximum current = capacity (Ah) × C. A 1.3 Ah pack rated 100C claims 130 A…</p></div>
+</details>
+      </script>
+
+      <h2 id="c-figure">Figure with caption (inline SVG)</h2>
+      <p>Draw diagrams as inline SVG with a <code>viewBox</code> about 400 units wide (so 16-unit text stays readable on a 360 px phone); colour them only with the role classes (<code>s-*</code> stroke, <code>f-*</code> fill, <code>t-*</code> text) so they recolour in dark mode. Always give <code>&lt;title&gt;</code> and <code>&lt;desc&gt;</code>. Never draw India’s national outline or borders.</p>
+      <script type="text/html" data-specimen>
+<figure class="figure" id="fig-axes">
+  <div class="figure__art">
+    <svg viewBox="0 0 400 230" role="img" aria-labelledby="fig-axes-t fig-axes-d">
+      <title id="fig-axes-t">The three ways a quadcopter rotates</title>
+      <desc id="fig-axes-d">A top view of a quad with its nose pointing up the page. Roll tilts it left or right, pitch tips the nose up or down, and yaw turns it flat on the spot.</desc>
+      <defs><marker id="fig-axes-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" class="f-journey"/></marker></defs>
+      <path d="M150 70 L250 170 M250 70 L150 170" class="s-ink" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="150" cy="70" r="30" class="f-accent-soft s-accent" stroke-width="2"/><circle cx="250" cy="70" r="30" class="f-accent-soft s-accent" stroke-width="2"/>
+      <circle cx="150" cy="170" r="30" class="f-accent-soft s-accent" stroke-width="2"/><circle cx="250" cy="170" r="30" class="f-accent-soft s-accent" stroke-width="2"/>
+      <rect x="180" y="100" width="40" height="40" rx="6" class="f-paper s-ink" stroke-width="2"/>
+      <text x="200" y="125" text-anchor="middle" class="t-small t-bold">FC</text>
+      <path d="M200 30 V 12" class="s-muted w-2"/><text x="200" y="10" text-anchor="middle" class="t-small t-muted" dy="-2">nose</text>
+      <path d="M30 120 H 110" class="s-force w-3 dashed"/><text x="30" y="108" class="t-small">roll axis</text>
+      <path d="M200 205 V 225" class="s-force w-3 dashed"/><text x="214" y="222" class="t-small">pitch axis</text>
+      <path d="M318 96 a 34 34 0 1 1 -6 48" class="s-journey w-3 f-none" marker-end="url(#fig-axes-arrow)"/><text x="340" y="190" text-anchor="middle" class="t-small t-journey">yaw</text>
+    </svg>
+  </div>
+  <figcaption><strong>Figure 1.</strong> A quad rotates in three ways. Notice that none of them needs any moving part except the motors.</figcaption>
+</figure>
+      </script>
+
+      <h2 id="c-table">Comparison table</h2>
+      <p>Always inside a <code>.table-wrap</code>, which scrolls sideways on phones (with a hint and edge shadows). Add <code>data-sortable</code> to let readers sort; mark number columns with <code>class="num"</code>; give sort values with <code>data-value</code> when the text is not a plain number.</p>
+      <script type="text/html" data-specimen>
+<div class="table-wrap">
+  <table class="table table--compare" data-sortable>
+    <caption>FPV sizes at a glance (illustrative values)</caption>
+    <thead><tr><th scope="col">Class</th><th scope="col" class="num">Typical weight</th><th scope="col" class="num">Flight time</th><th scope="col" class="num">Starter cost</th><th scope="col" data-sort="none">Best for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Tiny whoop</th><td class="num" data-value="30">~30 g</td><td class="num" data-value="3">3–4 min</td><td class="num" data-value="9000">₹9,000</td><td>Indoor practice</td></tr>
+      <tr><th scope="row">Cinewhoop</th><td class="num" data-value="300">~300 g</td><td class="num" data-value="5">4–6 min</td><td class="num" data-value="45000">₹45,000</td><td>Smooth shots near things</td></tr>
+      <tr><th scope="row">5-inch</th><td class="num" data-value="650">~650 g</td><td class="num" data-value="4">3–5 min</td><td class="num" data-value="60000">₹60,000</td><td>Freestyle, mountains</td></tr>
+    </tbody>
+  </table>
+</div>
+      </script>
+
+      <h2 id="c-steps">Steps</h2>
+      <script type="text/html" data-specimen>
+<ol class="steps">
+  <li><p class="steps__title">Charge the radio and the goggles.</p><p>Both use their own batteries; check them the night before.</p></li>
+  <li><p class="steps__title">Bind the radio to the drone.</p><p>Follow the maker’s binding steps once; it remembers.</p></li>
+  <li><p class="steps__title">Check the failsafe — props off.</p><p>Switch the radio off and confirm the motors stop.</p></li>
+</ol>
+      </script>
+
+      <h2 id="c-timeline">Timeline</h2>
+      <script type="text/html" data-specimen>
+<ol class="timeline">
+  <li><p class="timeline__when">Weeks 1–2</p><p><strong>Simulator basics.</strong> Hover, gentle circles, landing on a spot.</p></li>
+  <li><p class="timeline__when">Weeks 3–6</p><p><strong>Acro in the simulator.</strong> Figure-eights, then flying through gaps.</p></li>
+  <li><p class="timeline__when">Month 2</p><p><strong>First real flights.</strong> An open green-zone field, a spotter, low and slow.</p></li>
+</ol>
+      </script>
+
+      <h2 id="c-checklist">Checklist (saved in the browser)</h2>
+      <p>Needs a unique <code>id</code> on the page; ticks are saved in this browser. Add <code>checklist--columns</code> for two columns on wide screens.</p>
+      <script type="text/html" data-specimen>
+<div class="checklist" data-component="checklist" id="check-preflight-demo">
+  <p class="checklist__title">Before every flight</p>
+  <ul>
+    <li><label><input type="checkbox"> Props tight, no chips or cracks</label></li>
+    <li><label><input type="checkbox"> Battery strap tight; battery not puffy or dented</label></li>
+    <li><label><input type="checkbox"> Airspace map checked: green zone</label></li>
+    <li><label><input type="checkbox"> No people under the flight path</label></li>
+    <li><label><input type="checkbox"> Inline markup flows as text: <em>emphasis</em>, <strong>strong</strong> and <a href="#c-checklist">a link</a> in one long line that must wrap at 360 px</label></li>
+  </ul>
+</div>
+      </script>
+
+      <h2 id="c-quiz">Quiz</h2>
+      <p>Single choice. One <code>data-correct</code> option per question; every option has its own explanation (why it is tempting, and why it is right or wrong). Without JavaScript, all explanations show and the right answer is labelled.</p>
+      <script type="text/html" data-specimen>
+<div class="quiz" data-component="quiz" id="quiz-demo">
+  <p class="quiz__kicker kicker">Quick check</p>
+  <fieldset class="quiz__item">
+    <legend class="quiz__q">Which number tells you how much energy a battery stores?</legend>
+    <ul class="quiz__options">
+      <li class="quiz__opt"><label><input type="radio" name="quiz-demo-1"> Volts (V)</label><p class="quiz__why">Voltage is the “push”, not the amount. Two packs at the same voltage can store very different energy.</p></li>
+      <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-demo-1"> Watt-hours (Wh)</label><p class="quiz__why">Watt-hours combine voltage and capacity into energy — which is why airlines use them.</p></li>
+      <li class="quiz__opt"><label><input type="radio" name="quiz-demo-1"> C rating</label><p class="quiz__why">The C rating is about how fast a pack can be drained, not how much is in it.</p></li>
+    </ul>
+  </fieldset>
+  <fieldset class="quiz__item">
+    <legend class="quiz__q">You let go of the sticks in acro mode. What does the drone do?</legend>
+    <ul class="quiz__options">
+      <li class="quiz__opt"><label><input type="radio" name="quiz-demo-2"> Levels itself and hovers</label><p class="quiz__why">That is angle mode. Acro never levels itself.</p></li>
+      <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-demo-2"> Keeps whatever angle it was at</label><p class="quiz__why">Right: in acro the drone holds its attitude until you move the sticks.</p></li>
+    </ul>
+  </fieldset>
+</div>
+      </script>
+
+      <h2 id="c-flashcards">Flashcards</h2>
+      <p>A plain definition list without JavaScript; a flip-card deck with it.</p>
+      <script type="text/html" data-specimen>
+<div class="flashcards" data-component="flashcards" id="cards-demo">
+  <p class="flashcards__title kicker">Flashcards: battery words</p>
+  <dl class="flashcards__list">
+    <div class="flashcard"><dt>mAh</dt><dd>How much charge a battery holds.</dd></div>
+    <div class="flashcard"><dt>S (cell count)</dt><dd>How many cells in series; sets the voltage.</dd></div>
+    <div class="flashcard"><dt>C rating</dt><dd>Claimed maximum drain rate, as a multiple of capacity.</dd></div>
+  </dl>
+</div>
+      </script>
+
+      <h2 id="c-glossary">Glossary terms and citations</h2>
+      <p>Mark a term with <code>class="term"</code> and its glossary key; it opens a definition on tap, focus or hover, and links to the glossary without JavaScript. Cite sources with numbered links to the list at the end of the page.</p>
+      <script type="text/html" data-specimen>
+<p>A <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> pack is rated in <a class="term" data-term="mah" href="../reference/glossary.html#term-mah">mAh</a>, and its voltage depends on the <a class="term" data-term="cell-count" href="../reference/glossary.html#term-cell-count">cell count</a>.<a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a></p>
+      </script>
+
+      <h2 id="c-badges">Badges: as-of and draft</h2>
+      <script type="text/html" data-specimen>
+<p>Liftoff costs ₹899 on Steam India <span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span> <span class="badge badge--draft">v1 draft</span></p>
+      </script>
+
+      <h2 id="c-interactive">Interactive (widgets.js)</h2>
+      <p>A figure with a no-JavaScript fallback, filled by a short script. This demo uses a slider, a select, a toggle, readouts, a bar chart and an animated canvas stage. The numbers are rules of thumb for the demo only.</p>
+      <figure class="widget" id="twr-demo" aria-labelledby="twr-demo-title">
+        <div class="widget__head"><p class="kicker">Interactive</p><p class="widget__title" id="twr-demo-title">Thrust-to-weight: will it fly, and how will it feel?</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: divide the motors’ total maximum thrust by the drone’s weight; below about 2 it struggles, higher numbers feel livelier.</p>
+        <figcaption>Try: make the drone heavier (add a GoPro) and watch the ratio and the hover throttle change.</figcaption>
+      </figure>
+      <script type="text/html" data-specimen data-show="code">
+<figure class="widget" id="twr-demo" aria-labelledby="twr-demo-title">
+  <div class="widget__head"><p class="kicker">Interactive</p><p class="widget__title" id="twr-demo-title">Thrust-to-weight</p></div>
+  <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: …</p>
+  <figcaption>Try: make the drone heavier and watch the ratio change.</figcaption>
+</figure>
+<script>
+(function () {
+  var W = FPV.widgets, fmt = FPV.fmt;
+  var p = W.panel('#twr-demo');
+  var weight = W.slider(p.controls, { label: 'Drone weight (with battery)', min: 20, max: 1200, step: 10, value: 650, unit: 'g' });
+  var thrust = W.slider(p.controls, { label: 'Max thrust per motor', min: 20, max: 2000, step: 10, value: 1100, unit: 'g' });
+  var motors = W.select(p.controls, { label: 'Motors', options: [['4', '4 (quad)'], ['6', '6 (hexa)'], ['8', '8 (octo)']], value: '4' });
+  var gopro = W.toggle(p.controls, { label: 'Carry a GoPro (+150 g)', value: false });
+  var ratio = W.output(p.outputs, { label: 'Thrust-to-weight', unit: ': 1', primary: true });
+  var hover = W.output(p.outputs, { label: 'Hover needs about', unit: '% of max thrust' });
+  var chart = W.chart(p.view, { type: 'bar', title: 'Weight versus total thrust', height: 220, y: { label: 'grams', min: 0 } });
+  W.bind([weight, thrust, motors, gopro], function (v) {
+    var w = v[0] + (v[3] ? 150 : 0), total = v[1] * Number(v[2]), r = total / w;
+    ratio.set(fmt.num(r, 1), r < 2 ? 'bad' : r < 4 ? 'warn' : 'good', r < 2 ? 'Struggles to climb' : r < 4 ? 'Calm, cinematic' : 'Lively, freestyle');
+    hover.set(fmt.num(Math.min(100, w / total * 100), 0));
+    chart.update([{ data: [['Weight', w, { series: 2 }], ['Total thrust', total, { series: 1 }]] }]);
+  });
+})();
+<\/script>
+      </script>
+
+      <h2 id="c-ending">Key takeaways and “What this means for you”</h2>
+      <p>Every chapter ends with these two, then Sources. Their headings appear in the on-page contents.</p>
+      <script type="text/html" data-specimen>
+<section class="takeaways" aria-labelledby="takeaways">
+  <h2 id="takeaways">Key takeaways</h2>
+  <ul>
+    <li>Energy (Wh) decides flight time; voltage decides punch.</li>
+    <li>Heavier is not always longer.</li>
+  </ul>
+</section>
+<section class="for-you" aria-labelledby="for-you">
+  <h2 id="for-you">What this means for you</h2>
+  <p>Start with 1S whoop packs: cheap, forgiving, and safe to charge on a USB charger at your desk.</p>
+</section>
+      </script>
+
+      <h2 id="c-sources">Sources list</h2>
+      <p>Number sources in the order they are first cited. Each item has <code>id="src-N"</code> matching its position (the checker verifies this). Citation popovers show the entry; a ↩ link returns to the text.</p>
+      <script type="text/html" data-specimen data-show="code">
+<section class="sources-section" aria-labelledby="sources">
+  <h2 id="sources">Sources</h2>
+  <ol class="sources">
+    <li id="src-1">Ministry of Civil Aviation, “<a href="https://…" target="_blank" rel="noopener noreferrer">Drone Rules, 2021</a>”, Gazette of India G.S.R. 589(E), 25 Aug 2021. Accessed 15 Nov 2026.</li>
+    <li id="src-2">…</li>
+  </ol>
+</section>
+      </script>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Example source one: the gallery’s citation demo points here. Accessed 15 Nov 2026.</li>
+          <li id="src-2">Example source two, with a <a href="../index.html">link</a>. Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer"><p>Site kit v1 · component gallery (not part of the guide).</p></footer>
+<script>
+/* Gallery: render each specimen live, and show its markup with a copy button. */
+(function () {
+  function dedent(s) {
+    var lines = s.replace(/^\s*\n|\s+$/g, '').split('\n');
+    var min = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^ */)[0].length; }));
+    return lines.map(function (l) { return l.slice(min); }).join('\n');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('script[data-specimen]'), function (src) {
+    var code = dedent(src.textContent).replace(/<\\\/script>/g, '</' + 'script>');
+    var box = document.createElement('div');
+    box.className = 'specimen wide';
+    if (src.getAttribute('data-show') !== 'code') {
+      var live = document.createElement('div');
+      live.className = 'specimen__live prose';
+      live.innerHTML = code;
+      box.appendChild(live);
+    }
+    var det = document.createElement('details');
+    det.className = 'deeper specimen__code';
+    if (src.getAttribute('data-show') === 'code') det.open = true;
+    det.innerHTML = '<summary><span class="deeper__kind">Markup</span> copy and adapt</summary><div class="deeper__body"><pre><code></code></pre><button type="button" class="btn btn--small">Copy markup</button></div>';
+    det.querySelector('code').textContent = code;
+    det.querySelector('button').addEventListener('click', function (e) {
+      var b = e.currentTarget;
+      function ok() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy markup'; }, 1500); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, function () { b.textContent = 'Select the text and copy'; });
+      else b.textContent = 'Select the text and copy';
+    });
+    box.appendChild(det);
+    src.parentNode.insertBefore(box, src);
+  });
+})();
+/* The thrust-to-weight demo (same code as shown in its Markup panel), with a canvas stage added. */
+(function () {
+  var W = FPV.widgets, fmt = FPV.fmt;
+  var p = W.panel('#twr-demo');
+  var weight = W.slider(p.controls, { label: 'Drone weight (with battery)', min: 20, max: 1200, step: 10, value: 650, unit: 'g' });
+  var thrust = W.slider(p.controls, { label: 'Max thrust per motor', min: 20, max: 2000, step: 10, value: 1100, unit: 'g' });
+  var motors = W.select(p.controls, { label: 'Motors', options: [['4', '4 (quad)'], ['6', '6 (hexa)'], ['8', '8 (octo)']], value: '4' });
+  var gopro = W.toggle(p.controls, { label: 'Carry a GoPro (+150 g)', value: false });
+  var ratio = W.output(p.outputs, { label: 'Thrust-to-weight', unit: ': 1', primary: true });
+  var hover = W.output(p.outputs, { label: 'Hover needs about', unit: '% of max thrust' });
+  var share = 0.25, count = 4;
+  var stage = W.stage(p.view, { height: 170, animate: true, label: 'Top view of the drone with spinning propellers; they spin faster when hovering needs more of the available thrust.', draw: function (ctx, w, h, t) {
+    var cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.32, r = R * 0.42;
+    ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.strokeStyle = stage.color('--svg-ink');
+    for (var i = 0; i < count; i++) {
+      var a = Math.PI / count + i * 2 * Math.PI / count, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      ctx.save(); ctx.translate(x, y); ctx.rotate(t * (6 + share * 40) * (i % 2 ? -1 : 1));
+      ctx.fillStyle = stage.color('--svg-accent-soft'); ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = stage.color('--svg-accent'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke(); ctx.restore();
+      ctx.strokeStyle = stage.color('--svg-ink'); ctx.lineWidth = 6;
+    }
+    ctx.fillStyle = stage.color('--svg-paper'); ctx.strokeStyle = stage.color('--svg-ink'); ctx.lineWidth = 2;
+    ctx.fillRect(cx - 16, cy - 16, 32, 32); ctx.strokeRect(cx - 16, cy - 16, 32, 32);
+  } });
+  var chart = W.chart(p.view, { type: 'bar', title: 'Weight versus total thrust', height: 220, y: { label: 'grams', min: 0 } });
+  W.bind([weight, thrust, motors, gopro], function (v) {
+    var w = v[0] + (v[3] ? 150 : 0), total = v[1] * Number(v[2]), r = total / w;
+    count = Number(v[2]); share = Math.min(1, w / total);
+    ratio.set(fmt.num(r, 1), r < 2 ? 'bad' : r < 4 ? 'warn' : 'good', r < 2 ? 'Struggles to climb' : r < 4 ? 'Calm, cinematic' : 'Lively, freestyle');
+    hover.set(fmt.num(Math.min(100, share * 100), 0));
+    chart.update([{ data: [['Weight', w, { series: 2 }], ['Total thrust', total, { series: 1 }]] }]);
+    stage.redraw();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,515 @@
+[
+  {
+    "id": "batteries-energy-flight-time",
+    "title": "Batteries and flight-time maths: LiPo, LiHV, Li-ion and the energy budget",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 19,
+    "key_facts": 23,
+    "has_open_issues": false
+  },
+  {
+    "id": "beginner-products-2026",
+    "title": "Beginner FPV kits, whoops and quads on sale in late 2026",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 44,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "brand-landscape-reviews",
+    "title": "Brands and reputations, fairly sourced",
+    "status": "draft-v1 (unreviewed) — FAST TRACK. Evidence depth is uneven; section 2 and section 7 say where it is thin.",
+    "last_verified": "2026-11-15",
+    "sources": 23,
+    "key_facts": 21,
+    "has_open_issues": false
+  },
+  {
+    "id": "buying-abroad-friend-import",
+    "title": "What a friend abroad can and cannot bring: Baggage Rules 2026, the FCC action and where to shop",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 55,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "charging-and-lipo-safety-india",
+    "title": "Charging and living safely with LiPos in an Indian home",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 46,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "cinematic-shot-craft",
+    "title": "Cinematic FPV shot craft: shots, smooth flying, scouting and one-take planning",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 57,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "crashes-maintenance-repair",
+    "title": "Crashes, maintenance and repairs: keeping a quad flying",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 73,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "drone-sectors-and-india-ecosystem",
+    "title": "Who flies drones and why: sectors worldwide and India's drone ecosystem in 2026",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 58,
+    "key_facts": 29,
+    "has_open_issues": false
+  },
+  {
+    "id": "drone-taxonomy",
+    "title": "The drone map: definitions, classification axes and where FPV sits",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 17,
+    "key_facts": 23,
+    "has_open_issues": false
+  },
+  {
+    "id": "editing-colour-music",
+    "title": "From footage to film in India: editing tools, grading, music licensing and time",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 83,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "electricity-essentials",
+    "title": "Electricity for FPV pilots: voltage, current, power, energy and sag",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 21,
+    "key_facts": 26,
+    "has_open_issues": false
+  },
+  {
+    "id": "first-build-skills-tools-and-time",
+    "title": "Your first build: soldering, tools, wiring, first power-up and how long it takes",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 67,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "first-day-setup",
+    "title": "Day one: from box to first hover",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 67,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "flight-controllers-and-firmware",
+    "title": "Flight controllers, firmware, update tools and the devices you need (as of Nov 2026)",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 84,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "flight-modes-across-ecosystems",
+    "title": "Flight modes across Betaflight, INAV, ArduPilot, DJI and other makers",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 69,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "flight-safety-checklists",
+    "title": "Flight safety: pre- and post-flight checks, bench safety and Indian field hazards",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 61,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "flying-abroad-rules",
+    "title": "Flying FPV abroad: the UK, EU, US and destinations popular with Indian travellers",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 22,
+    "key_facts": 21,
+    "has_open_issues": false
+  },
+  {
+    "id": "flying-among-people-india",
+    "title": "Spotters, crowds, culture and police: flying among people in India",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 56,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "flying-environment-india",
+    "title": "How Indian conditions change your drone: altitude, heat, cold, wind, monsoon, dust and salt",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 69,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "fpv-size-classes",
+    "title": "FPV size classes in real use, frames included",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 76,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "fpv-subgenres",
+    "title": "FPV flying styles, including FPV wings, and which fit scenic flying",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 62,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "fpv-system-architecture",
+    "title": "Inside an FPV drone: the control, video and power chains, and what to learn how deeply",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 16,
+    "key_facts": 24,
+    "has_open_issues": false
+  },
+  {
+    "id": "fpv-video-systems-2026",
+    "title": "Video systems and goggles in 2026: analog, DJI, Walksnail, HDZero and newcomers",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 62,
+    "key_facts": 29,
+    "has_open_issues": false
+  },
+  {
+    "id": "fpv-vs-camera-drones",
+    "title": "What \"FPV\" really means: how you see × who controls",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 55,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "goggle-drones-and-dji-route",
+    "title": "Goggle and 360 camera drones, and whether the DJI route works in India",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 47,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "goggles-fit-comfort-motion-sickness",
+    "title": "Goggles and your body: glasses, IPD, heat, fogging and motion sickness",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 45,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "gps-failsafe-recovery",
+    "title": "GPS, failsafe and recovery: what your drone does when things go wrong",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 46,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "growth-paths-and-paid-work",
+    "title": "Beyond year one: growth paths, paid FPV work and drone careers in India",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 47,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "hd-cameras-and-stabilisation",
+    "title": "Recording cameras, settings and stabilisation, including 360 capture",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 64,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-airspace-map-zones",
+    "title": "India's drone airspace map: zones, distances, permissions and the pre-flight check",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 34,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-buying-new-safely",
+    "title": "Buying new in India: retailers, counterfeits, scams, warranty and consumer rights",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 51,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-commercial-line-and-rpc",
+    "title": "When hobby becomes commercial, and the Remote Pilot Certificate route",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 47,
+    "key_facts": 28,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-drone-law-in-force",
+    "title": "Indian drone law in force as of November 2026: a primary-text walkthrough for hobby pilots",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 34,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-drone-law-watch",
+    "title": "What may change: the draft Civil Drone Bill, Rule 12 safety features and how to track Indian drone law",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 50,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-fpv-community-and-getting-help",
+    "title": "The Indian FPV community, the best resources, and how to get unstuck",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 54,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-fpv-goggles-vlos-legality",
+    "title": "Is flying with goggles legal in India? VLOS, spotters and the model-RPAS definition",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 36,
+    "key_facts": 28,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-import-customs",
+    "title": "Importing drones and parts into India: the DGFT prohibition, classification, couriers and seizures",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 37,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-insurance-liability-privacy",
+    "title": "Insurance, liability, land and privacy: flying over property, filming people and publishing in India",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 46,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-police-orders-and-security-areas",
+    "title": "Police and district orders: city-wide bans, event and border orders, possession rules and counter-drone areas",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 89,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-prices-taxes-landed-cost",
+    "title": "Dated ₹ price basket and tax arithmetic: GST, customs duty and landed cost",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 34,
+    "key_facts": 28,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-protected-places-heritage-wildlife",
+    "title": "Monuments, temples, forests and wildlife areas: drone rules at protected places",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 49,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-registration-uin-egca",
+    "title": "Registering a hobby drone in late 2026: UIN on eGCA, the non-TC suspension, model RPAS, nano and self-built drones",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 41,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-spares-repairs-used-market",
+    "title": "Spares, repairs, supply risk and the used market in India",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 59,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "india-wireless-wpc",
+    "title": "India's radio rules for FPV: licence-free bands, power limits, equipment approval and legal settings",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 56,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "learning-curve-timeline",
+    "title": "How long it really takes to learn to fly, and why people quit or stay",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 44,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "motors-props-escs",
+    "title": "Motors, propellers and ESCs: how thrust is made, matched and kept healthy",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 17,
+    "key_facts": 24,
+    "has_open_issues": false
+  },
+  {
+    "id": "mountain-and-long-range-flying",
+    "title": "Mountain surfing and longer flights for scenic FPV: technique, links, failsafe and limits",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 42,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "quadcopter-flight-physics",
+    "title": "How a quad flies and stays stable: thrust, tilt, momentum and the control loop",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 20,
+    "key_facts": 26,
+    "has_open_issues": false
+  },
+  {
+    "id": "radio-control-link-and-transmitters",
+    "title": "The radio link and your transmitter: ExpressLRS, versions, failsafe, choosing a radio and EdgeTX",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 74,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "rates-stick-modes-angle-vs-acro",
+    "title": "Stick modes, rates and expo, and the angle-vs-acro decision",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 21,
+    "key_facts": 19,
+    "has_open_issues": false
+  },
+  {
+    "id": "reference-builds-2026",
+    "title": "Reference first builds with ₹ parts lists (November 2026)",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 24,
+    "key_facts": 27,
+    "has_open_issues": false
+  },
+  {
+    "id": "rf-antennas-fundamentals",
+    "title": "Radio intuition for pilots: line of sight, frequency, power, polarisation and interference",
+    "status": "draft-v1 (unreviewed)",
+    "last_verified": "2026-11-15",
+    "sources": 20,
+    "key_facts": 23,
+    "has_open_issues": false
+  },
+  {
+    "id": "simulators",
+    "title": "Simulators on Indian hardware, plus a practice curriculum",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 68,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "size-weight-performance-ladder",
+    "title": "Tiny to huge: weights, flight times, ranges and speeds across all drones",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 94,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "skill-ladder-and-practice-plan",
+    "title": "The first 30 flights and the skill ladder: drills, readiness gates and where to practise",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 49,
+    "key_facts": 30,
+    "has_open_issues": false
+  },
+  {
+    "id": "travel-with-gear-and-batteries",
+    "title": "Travelling with FPV gear: flights, trains, road trips, and taking your drone abroad and back",
+    "status": "v1-checked",
+    "last_verified": "2026-11-15",
+    "sources": 44,
+    "key_facts": 28,
+    "has_open_issues": false
+  },
+  {
+    "id": "troubleshooting-and-tuning-basics",
+    "title": "Troubleshooting by symptom, and how much tuning a beginner needs",
+    "status": "in-review",
+    "last_verified": "2026-11-15",
+    "sources": 73,
+    "key_facts": 30,
+    "has_open_issues": false
+  }
+]

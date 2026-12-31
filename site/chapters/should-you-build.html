@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Should you build? Skills, tools and parts · Zero to FPV</title>
+<meta name="description" content="Why building is the learner's path, what you need to learn, the tool kit, and how to source parts legally in India.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="should-you-build/should-you-build.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/data/glossary/should-you-build.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-chapter="should-you-build">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Part F · Building your own</span><span aria-hidden="true">·</span><span>Chapter 14</span></p>
+        <h1>Should you build? Skills, tools and parts</h1>
+        <p class="lede">Why building is your path, what you need to learn, the tool kit, and how to source parts legally in India.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 30 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11">As of Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll learn</p>
+          <ul>
+            <li>Decide when to build and when to buy, using real rupee and calendar numbers.</li>
+            <li>Know your default first build (a sub-250 g 3-inch analog quad) and why the 5-inch is the alternative.</li>
+            <li>Name the three skills of a build (soldering, wiring, configuring) and a practice plan for the first.</li>
+            <li>Price a tool kit, the parts and your whole path in ₹, and plan your own build with a calculator.</li>
+            <li>Source parts safely in India, and know what a friend travelling to India may and may not carry.</li>
+          </ul>
+          <p class="learn__answers">Answers your questions: “Should I build one myself? How long would it take me to build one?”, “What does each option cost? How long would it take to learn, and to build one?” and “Which ones can be imported, or brought in from abroad?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Fact-checked and revised on 27 November 2026. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <!-- HOOK -->
+      <p>Picture a viewpoint above a Himalayan valley. Goggles on, the world falls away, and you are suddenly the one gliding along the ridge. That is the dream, and it comes later: your first scenic trips will be below about 2,000 m. Before any of it, a drone has to exist, and for you it will be a drone you wired yourself.</p>
+      <p>That is a good choice, but not a free one. India bans importing complete drones, yet it lets you import the parts.<a class="cite" href="#src-1">[1]</a> So building is a natural path here, and this chapter makes it concrete.</p>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Short answers</p>
+        <ul>
+          <li><strong>Should I build?</strong> Yes, it is your path. But build to learn, not to save: the parts cost about the same as a ready-made drone. Build after the simulator, alongside or after a ready-made whoop.</li>
+          <li><strong>What do I build first?</strong> A 3-inch analog quad that stays under 250 g, so it is in India’s lightest (nano) class. A 5-inch is the alternative.</li>
+          <li><strong>How long?</strong> Three 1–2 hour soldering practice sessions, then about 3 to 7 hours of work plus fault-finding for the 3-inch (a first 5-inch takes 8 to 20). On the calendar: 2 to 4 weeks if every part is in stock in India, 3 to 11 weeks if key parts come by post.</li>
+          <li><strong>What does it cost?</strong> Tools ₹5,900 to ₹9,650. The 3-inch is about ₹31,000 to ₹32,000 in parts, or ₹40,000 to ₹47,000 with tools and a charger. Your whole analog path, from radio and simulator to whoop and build, is about ₹88,000 to ₹1.02 lakh.</li>
+          <li><strong>When can I fly it?</strong> Only once it has a registration number (<a class="term" data-term="uin" href="../reference/glossary.html#term-uin">UIN</a>), and registration is suspended today: see <a href="#flying-today">Flying lawfully today</a>.</li>
+          <li><strong>Can a friend bring parts?</strong> Loose parts, yes: duty-free up to ₹75,000 for a resident, NRI or OCI cardholder. A complete drone, never.</li>
+        </ul>
+      </div>
+
+      <!-- 1 BUILD OR BUY -->
+      <h2 id="build-or-buy">Build or buy? The honest answer</h2>
+      <p>You have chosen to learn by building. The guide’s path is: <a class="term" data-term="simulator" href="../reference/glossary.html#term-simulator">simulator</a> first, then a ready-made <a class="term" data-term="tiny-whoop" href="../reference/glossary.html#term-tiny-whoop">tiny whoop</a> bought in India, then your own build from parts. A drone you wired yourself is a drone you can repair after a crash.</p>
+
+      <div class="callout callout--legal" role="note" id="flying-today">
+        <p class="callout__title">Legal <span>Flying lawfully today</span></p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+
+      <p>Beginners do manage to build. In a 2020 survey of 515 pilots, 93% had built a drone, and 147 of the 515 (28.5%) started with no electronics background.<a class="cite" href="#src-2">[2]</a> Only people who stayed in the hobby answered, so it shows that beginners <em>can</em> learn this, not how many give up.</p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Building is the cheap way to get a drone.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Often it is not. Oscar Liang found a ready-to-fly analog 5-inch at US$236.99, slightly cheaper than his US$256.16 parts list.<a class="cite" href="#src-3">[3]</a> Build to learn, not to save.</p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--unsure" role="note">
+        <p class="callout__title">If unsure</p>
+        <p>Do not start with the build. Spend your first weeks in the simulator, then get a ready-made whoop, then build. Our whoop pick is the BetaFPV Aquila20 FPV Kit (₹38,849 at Zbotic, in stock on 27 Nov 2026), whose VR04 analog goggles carry over to your build.<a class="cite" href="#src-4">[4]</a> If an Air65 II or Air75 II, its 1S packs, a 1S charger and analog goggles are all in stock in India when you buy, buy that set instead. How to buy it and where it may fly: <a href="#for-you">What this means for you</a>; flying lessons are in <a href="learning-to-fly.html">chapter 12</a>.</p>
+      </div>
+
+      <p>Your first build need not even be the 3-inch. An <a class="term" data-term="aio" href="../reference/glossary.html#term-aio">AIO</a> whoop (flight controller and ESC on one board) has only the motor wires to solder, or none with plug-in motors, and takes 2 to 7 hours. It is a gentle first project, though not a saving.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 20 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/how-to-build-tiny-whoop/" target="_blank" rel="noopener noreferrer">How to Build a Tiny Whoop From Scratch for Only $130</a></p>
+        <p class="link-card__meta">Oscar Liang · 31 Oct 2024</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The simplest real build, with photos of every joint.</dd></div>
+          <div><dt>Look for</dt><dd>Soldering the motors, and his note that a bind-and-fly whoop is often cheaper.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>2024 parts picks, US prices and affiliate links. The technique is current.<a class="cite" href="#src-5">[5]</a></dd></div>
+        </dl>
+      </article>
+
+      <h3 id="what-you-get">What building gives you, and what it costs</h3>
+      <ul>
+        <li><strong>You get:</strong> a drone you understand and the skill to fix it. A crashed drone is mostly cheap parts, and you will know which one failed.</li>
+        <li><strong>It costs:</strong> time (see <a href="#time">How long will it take?</a>), a tool kit of ₹5,900 to ₹9,650, and a few weeks of waiting for parts.</li>
+        <li><strong>It does not give you:</strong> a warranty on crashes. Makers such as DJI, iFlight and GEPRC exclude crash damage, and Indian shops give 24 hours to 7 days for dead-on-arrival claims.<a class="cite" href="#src-6">[6]</a></li>
+      </ul>
+
+      <!-- 2 SKILLS -->
+      <h2 id="skills">The skills ladder: solder, wire, configure</h2>
+      <p>A build is three crafts in a row. Each has a check you must pass before you climb to the next rung, so a mistake never hides behind the next job.</p>
+
+      <figure class="figure" id="fig-ladder">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 230" role="img" aria-labelledby="fig-ladder-t fig-ladder-d">
+            <title id="fig-ladder-t">Three skills, each with a check</title>
+            <desc id="fig-ladder-d">Three steps rising left to right. Step 1, solder, check: ten clean joints in a row. Step 2, wire, check: the multimeter beep stops. Step 3, configure, check: the props-off motor test passes.</desc>
+            <rect x="8" y="130" width="120" height="90" rx="8" class="f-soft s-muted" stroke-width="2"/>
+            <rect x="140" y="95" width="120" height="125" rx="8" class="f-soft s-muted" stroke-width="2"/>
+            <rect x="272" y="60" width="120" height="160" rx="8" class="f-accent-soft s-accent" stroke-width="2"/>
+            <text x="68" y="156" text-anchor="middle" class="t-bold">1 Solder</text>
+            <text x="200" y="121" text-anchor="middle" class="t-bold">2 Wire</text>
+            <text x="332" y="86" text-anchor="middle" class="t-bold">3 Configure</text>
+            <text x="68" y="182" text-anchor="middle" class="t-small t-muted">Check:</text>
+            <text x="68" y="200" text-anchor="middle" class="t-small">10 clean joints</text>
+            <text x="68" y="216" text-anchor="middle" class="t-small">in a row</text>
+            <text x="200" y="147" text-anchor="middle" class="t-small t-muted">Check:</text>
+            <text x="200" y="165" text-anchor="middle" class="t-small">continuity beep</text>
+            <text x="200" y="181" text-anchor="middle" class="t-small">stops, no short</text>
+            <text x="332" y="112" text-anchor="middle" class="t-small t-muted">Check:</text>
+            <text x="332" y="130" text-anchor="middle" class="t-small">props-off motor</text>
+            <text x="332" y="146" text-anchor="middle" class="t-small">test passes</text>
+            <path d="M68 118 Q 104 70 140 84" class="s-journey w-2 f-none dashed"/>
+            <path d="M200 83 Q 236 36 272 49" class="s-journey w-2 f-none dashed"/>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> The skills ladder. Notice that every rung ends in a check you can do with a cheap meter or a laptop, long before any flight.</figcaption>
+      </figure>
+
+      <h3 id="soldering">Rung 1: soldering</h3>
+      <p><a class="term" data-term="soldering" href="../reference/glossary.html#term-soldering">Soldering</a> joins a wire to a metal pad with melted metal. The idea that helps most: <em>heat the job, not the solder</em>. The iron heats the pad and the wire, and the solder then flows to the heat like water running downhill.<a class="cite" href="#src-7">[7]</a> A big battery pad is like a heat bucket: a weak iron empties into it as fast as it fills. That is why iron power and tip size matter more than a higher temperature setting.<a class="cite" href="#src-8">[8]</a></p>
+      <p>The default 3-inch has 12 small motor joints on its all-in-one board, plus the battery, receiver, camera and video wires. Small pads lift off the board if heated too long, and too little heat makes that worse, because the iron stays on longer.<a class="cite" href="#src-7">[7]</a> A 5-inch has bigger pads; there the battery pads are hardest, and Oscar Liang calls the <a class="term" data-term="xt60" href="../reference/glossary.html#term-xt60">XT60</a> (the battery plug) “the most challenging step”.<a class="cite" href="#src-8">[8]</a></p>
+      <p>Practise on scrap first: three 1–2 hour sessions while your parts are in the post, ending with ten clean joints in a row. The plan is in <a href="your-first-build.html#practice">chapter 15</a>. A practice XT60 pair costs ₹29.<a class="cite" href="#src-9">[9]</a> Never learn on the real <a class="term" data-term="flight-controller" href="../reference/glossary.html#term-flight-controller">flight controller</a>.</p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> What temperature should the iron be set to?</summary>
+        <div class="deeper__body">
+          <p>The sources disagree, and the reason is power. With leaded solder, Oscar Liang suggests about 380 °C for signal wires and 450 °C for motor wires, XT60 and battery pads on a portable iron.<a class="cite" href="#src-7">[7]</a> A UK repair shop gives 350 to 390 °C for signal wires and 400 to 450 °C for battery pads in one article, but 320 to 350 °C with a chisel tip in another.<a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-11">[11]</a> Joshua Bardwell, using a powerful iron, tins thick 12 <a class="term" data-term="awg" href="../reference/glossary.html#term-awg">AWG</a> wire at only 325 °C.<a class="cite" href="#src-12">[12]</a></p>
+          <p>The lower figures go with strong irons and large tips; the higher with weaker portable irons. Do not simply turn the dial up: fix the tip, the flux and the iron’s power first.<a class="cite" href="#src-7">[7]</a></p>
+        </div>
+      </details>
+
+      <h3 id="wiring">Rung 2: wiring, or “which wire goes where”</h3>
+      <p>Wiring is mostly three ideas. First, power: the battery feeds the <a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESC</a>, which feeds the motors and, through small regulators on the <a class="term" data-term="stack" href="../reference/glossary.html#term-stack">stack</a>, the rest. Second, voltage: each device accepts a range, and a wrong match can destroy it. Third, conversation: devices talk to the flight controller over a <a class="term" data-term="uart" href="../reference/glossary.html#term-uart">UART</a>.</p>
+      <p><strong>The UART crossover.</strong> Think of a UART as a two-lane road with no overtaking. One lane carries your commands, the other carries replies, so the receiver’s TX (transmit) wire must meet the controller’s RX (receive) wire, and the other way round. Joining TX to TX is the classic beginner error; nothing burns, the sticks just do nothing.<a class="cite" href="#src-13">[13]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The capacitor and voltage rails in numbers</summary>
+        <div class="deeper__body">
+          <p><strong>Power.</strong> A full <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> cell is 4.2 V, so a full 4S pack (the 3-inch) is 16.8 V and a full 6S pack (the 5-inch) is 25.2 V; the <a class="term" data-term="cell-count" href="../reference/glossary.html#term-cell-count">cell count</a> sets the voltage. A <a class="term" data-term="capacitor" href="../reference/glossary.html#term-capacitor">capacitor</a> soldered at the ESC battery pads absorbs electrical spikes. For 6S it should be a low-resistance one of 680 to 1,000 µF rated at 35 V or 50 V, with leads as short as possible (30 mm at most). Fit it the right way round: the stripe marks the negative leg.<a class="cite" href="#src-14">[14]</a><a class="cite" href="#src-8">[8]</a></p>
+          <p><strong>Voltage rails.</strong> The flight controller makes smaller supplies (a <a class="term" data-term="voltage-rail" href="../reference/glossary.html#term-voltage-rail">voltage rail</a>): 3.3 V for its own chip, usually 5 V for the receiver and a standard camera, and 9 V or 12 V for some video gear. The DJI O4 Air Unit Pro accepts 7.4 to 26.4 V, so it can run straight from a 4S or 6S pack. The two lighter O4 units accept only 3.7 to 13.2 V and must not be wired to battery voltage.<a class="cite" href="#src-15">[15]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>The first power-up</span></p>
+        <p>Do these in order, every time. 1) Look at every joint. 2) Put the meter on <a class="term" data-term="continuity-test" href="../reference/glossary.html#term-continuity-test">continuity</a> across the battery pads: a short beep that stops is the capacitors charging, but a continuous beep means a short, so do not connect a battery.<a class="cite" href="#src-16">[16]</a> 3) Take the propellers off. 4) Connect the first battery through a <a class="term" data-term="smoke-stopper" href="../reference/glossary.html#term-smoke-stopper">smoke stopper</a>, a gadget that cuts the current if there is a short (set it to 1 A for the 3-inch).<a class="cite" href="#src-17">[17]</a> 5) Never power a video transmitter without its antenna: it can destroy the amplifier in seconds.<a class="cite" href="#src-11">[11]</a> The full routine is in <a href="your-first-build.html">chapter 15</a>.</p>
+      </div>
+
+      <h3 id="configuring">Rung 3: configuring</h3>
+      <p>Configuring means plugging the finished drone into a computer, telling the software which wire is which, checking that each motor spins the right way, binding the receiver to your radio, and running the bench checks. Motor direction is fixed in software, not by re-soldering wires.<a class="cite" href="#src-8">[8]</a> The <a class="term" data-term="betaflight" href="../reference/glossary.html#term-betaflight">Betaflight</a> setup guide covers the props-off motor test; the software is now called the “App” where many older tutorials say “Configurator”.<a class="cite" href="#src-18">[18]</a> <a href="brains-and-flight-modes.html">Chapter 6</a> explains what the flight controller does. A 50-minute soldering video and a complete 5-inch build tutorial are linked in <a href="your-first-build.html">chapter 15</a>, where you will use them.</p>
+
+      <!-- 3 TIME -->
+      <h2 id="time">How long will it take?</h2>
+      <p>There are two clocks: the hours at your bench, and the weeks on the calendar. Beginners fear the first and are surprised by the second.</p>
+
+      <h3 id="bench-hours">The bench clock</h3>
+      <p>Experts take under an hour for a plug-in whoop and 2 to 3 hours for a 5-inch.<a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-20">[20]</a> Oscar Liang warns that a first build “may take hours, or even days”.<a class="cite" href="#src-8">[8]</a> Plan on that. The figures below are our planning estimates from those sources, not a measured result.</p>
+
+      <div class="table-wrap">
+        <table class="table" data-sortable>
+          <caption>Planning estimates, with the practice sessions done and a good written guide open</caption>
+          <thead><tr><th scope="col">Build</th><th scope="col" class="num">Your first time (work + setup)</th><th scope="col" class="num">Experienced</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Whoop, plug-in motors</th><td class="num" data-value="2">2 to 5 h</td><td class="num" data-value="0.5">about 0.5 h</td></tr>
+            <tr><th scope="row">Whoop, motors soldered</th><td class="num" data-value="3">3 to 7 h</td><td class="num" data-value="0.75">0.5 to 1 h</td></tr>
+            <tr><th scope="row">3-inch all-in-one (our default)</th><td class="num" data-value="3.1">3 to 7 h, fiddlier; allow a weekend</td><td class="num" data-value="0">not measured</td></tr>
+            <tr><th scope="row">5-inch digital</th><td class="num" data-value="8">8 to 20 h</td><td class="num" data-value="2.5">2 to 3 h</td></tr>
+            <tr><th scope="row">5-inch analog</th><td class="num" data-value="8.1">8 to 20 h</td><td class="num" data-value="2.5">2 to 3 h</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Add 0 to 10 or more hours of fault-finding: most faults take minutes to fix once found, and finding them can take days.<a class="cite" href="#src-11">[11]</a> Your second and third builds go much faster.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Joint counts, repeat builds and the four faults behind most repairs</summary>
+        <div class="deeper__body">
+          <p>Joint counts: a plug-in whoop has 0 to 2, a soldered whoop about 14, a digital 5-inch about 20 (12 motor wires, 2 battery-lead wires, 2 capacitor legs and 4 receiver wires) and an analog 5-inch about 27.<a class="cite" href="#src-8">[8]</a> A second or third 5-inch takes roughly 3 to 7 hours.</p>
+          <p>Joshua Bardwell built a plug-in BetaFPV Matrix P1 whoop in about 23 minutes of recording, and Oscar Liang put a 1S 3-inch <a class="term" data-term="toothpick" href="../reference/glossary.html#term-toothpick">toothpick</a> together in 30 minutes, neither needing any soldering.<a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-20">[20]</a> First-timers are slower mostly because of faults. A UK repair shop’s own tally says cold joints, reversed motor wires, wrong propeller direction and loose battery straps cause roughly 70% of “my drone won’t fly” repairs. Treat that figure as a single, unaudited source, but the list is a good checklist.<a class="cite" href="#src-11">[11]</a> <a href="your-first-build.html#mistakes">Chapter 15</a> covers the common mistakes in detail.</p>
+        </div>
+      </details>
+
+      <h3 id="calendar-clock">The calendar clock</h3>
+      <p>In India the calendar, or <a class="term" data-term="lead-time" href="../reference/glossary.html#term-lead-time">lead time</a>, matters more than the bench. Parts in stock at an Indian shop reach you in 1 to 3 days in big cities, 3 to 7 elsewhere. Imported parts take one to seven weeks, plus customs paperwork.<a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-22">[22]</a> For the default build, expect to import a frame or props (see <a href="#default-build">Parts</a>). Our model, with the customs delay assumed at 0 to 1 week because no Indian data exist, gives these totals from the day you order to a finished, bench-tested drone:</p>
+
+      <figure class="figure" id="fig-calendar">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 190" role="img" aria-labelledby="fig-calendar-t fig-calendar-d">
+            <title id="fig-calendar-t">Weeks from order to a bench-tested drone, three ways of sourcing parts</title>
+            <desc id="fig-calendar-d">Horizontal range bars on a scale of 0 to 12 weeks. All parts from Indian shops: about 2 to 4 weeks. Key parts imported by express courier: about 2 to 7.5 weeks. Key parts imported by post: about 3 to 11 weeks.</desc>
+            <line x1="20" y1="150" x2="380" y2="150" class="s-grid"/>
+            <g class="t-small t-muted" text-anchor="middle">
+              <text x="20" y="170">0</text><text x="80" y="170">2</text><text x="140" y="170">4</text><text x="200" y="170">6</text><text x="260" y="170">8</text><text x="320" y="170">10</text><text x="380" y="170">12 weeks</text>
+            </g>
+            <text x="20" y="22" class="t-bold">All from Indian shops</text>
+            <rect x="80" y="30" width="60" height="16" rx="4" class="f-good s-good"/>
+            <text x="150" y="43" class="t-small">2 to 4</text>
+            <text x="20" y="76" class="t-bold">Express import</text>
+            <rect x="80" y="84" width="165" height="16" rx="4" class="f-warn s-warn"/>
+            <text x="255" y="97" class="t-small">2 to 7.5</text>
+            <text x="20" y="123" class="t-bold">Import by post</text>
+            <rect x="110" y="131" width="250" height="16" rx="4" class="f-bad s-bad"/>
+            <text x="318" y="124" class="t-small" text-anchor="end">3 to 11</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 2.</strong> Waiting for parts, not building, is the long part. One broken or missing part adds about 1 week from an Indian shop, 1½ to 3½ weeks by express or 2 to 8½ weeks by post, plus any customs hold. Our estimates, from shops’ delivery promises.<a class="cite" href="#src-23">[23]</a><a class="cite" href="#src-24">[24]</a></figcaption>
+      </figure>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Festivals and customs</span></p>
+        <p>Shops slow down around Diwali, and GEPRC, for one, shipped nothing for two weeks (10 to 23 February) at Chinese New Year 2026.<a class="cite" href="#src-25">[25]</a> Customs asks importers for KYC (Aadhaar, passport, PAN or voter ID), and courier parcels not cleared within 30 days of arrival can, after a notice, be sold or disposed of.<a class="cite" href="#src-26">[26]</a><a class="cite" href="#src-22">[22]</a></p>
+      </div>
+
+      <!-- 4 TOOLKIT -->
+      <h2 id="toolkit">Your tool kit, in rupees</h2>
+      <p>Buy the tools before the parts, because practice comes first. These are Indian listings read on 15 November 2026, GST included except at ThinkRobotics and Quartz, which did not say.<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-27">[27]</a><a class="cite" href="#src-28">[28]</a></p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Tool kit with ₹ prices, read 15 Nov 2026 (one example listing per item)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">What to look for</th><th scope="col" class="num">Example price</th></tr></thead>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="3">Essential</th></tr>
+            <tr><th scope="row">Mains soldering iron</th><td>Temperature control, 60 W or more, 400 °C or more, swappable tips. Yihua 908D (65 W)</td><td class="num">₹2,150</td></tr>
+            <tr><th scope="row">Solder</th><td>60/40 or 63/37 leaded, rosin-core, 0.6 to 0.8 mm. Noel 60/40, 50 g</td><td class="num">₹358</td></tr>
+            <tr><th scope="row"><a class="term" data-term="flux" href="../reference/glossary.html#term-flux">Flux</a> pen</th><td>Electronics flux, no-clean or rosin</td><td class="num">₹164</td></tr>
+            <tr><th scope="row"><a class="term" data-term="desoldering-wick" href="../reference/glossary.html#term-desoldering-wick">Desoldering wick</a></th><td>Fluxed copper braid</td><td class="num">₹28</td></tr>
+            <tr><th scope="row"><a class="term" data-term="multimeter" href="../reference/glossary.html#term-multimeter">Multimeter</a></th><td>Continuity buzzer, DC volts. Mastech MS830L</td><td class="num">₹840</td></tr>
+            <tr><th scope="row">Smoke stopper</th><td>VIFLY ShortSaver 2 (1 A for small drones such as the 3-inch, if the video transmitter is not too power-hungry; 2 A for a 5-inch)<a class="cite" href="#src-17">[17]</a></td><td class="num">₹1,399</td></tr>
+            <tr><th scope="row"><a class="term" data-term="heat-shrink" href="../reference/glossary.html#term-heat-shrink">Heat-shrink</a></th><td>Assortment, 2 to 30 mm</td><td class="num">₹265</td></tr>
+            <tr><th scope="row">XT60 plugs, 4 pairs</th><td>Genuine Amass, for practice and spares</td><td class="num">₹116</td></tr>
+          </tbody>
+          <tbody>
+            <tr><th scope="rowgroup" colspan="3">Recommended or nice to have</th></tr>
+            <tr><th scope="row">Tool kit</th><td>Hex drivers 1.5, 2, 2.5 mm, 8 mm prop wrench, cutters, tweezers. FlyFishRC 9-piece</td><td class="num">₹2,999</td></tr>
+            <tr><th scope="row">Helping hands</th><td>Clips or magnetic arms, to hold the work</td><td class="num">₹436</td></tr>
+            <tr><th scope="row">Heat gun</th><td>Small, 300 W is enough</td><td class="num">₹899</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Add them up and you get three kits (our sums of in-stock items):</p>
+      <ul>
+        <li><strong>Bare minimum, about ₹5,900.</strong> Mains iron, solder, flux, wick, meter, smoke stopper, cheap hex keys, cutter, tweezers and heat-shrink.</li>
+        <li><strong>Recommended, about ₹9,650.</strong> Swap the cheap tools for the 9-piece kit, and add helping hands, XT60 plugs and a heat gun.</li>
+        <li><strong>Portable-iron kit, about ₹17,600,</strong> plus a USB-C power charger or bench supply that we did not price. A branded portable iron such as the HGLRC RC2 alone costs ₹6,499 to ₹7,402; nice, but not needed.<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-9">[9]</a></li>
+      </ul>
+      <p>For the 3-inch, add a 1 g kitchen scale (to check the 250 g line) and consider a fine-tip iron: the Miniware TS21 (₹1,999 at TujoRC) suits drones of 3 inches and smaller, but needs a 100 W USB-C PD charger and struggles on big joints.<a class="cite" href="#src-29">[29]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Any soldering iron will do.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Use a temperature-controlled iron of at least 30 W, preferably 60 W or more, that reaches at least 400 °C. Battery pads defeat weak irons, and the plain ₹89 to ₹434 irons sold for household repairs are the wrong tool.<a class="cite" href="#src-30">[30]</a><a class="cite" href="#src-9">[9]</a></p></div>
+        </div>
+      </div>
+
+      <div class="callout callout--india" role="note">
+        <p class="callout__title">India <span>Mains voltage</span></p>
+        <p>Indian mains is 220 to 230 V. The Yihua 908D is made for 220 V and the Noel for 230 V. Never plug an iron made only for 110 to 120 V into Indian mains.<a class="cite" href="#src-9">[9]</a><a class="cite" href="#src-27">[27]</a></p>
+      </div>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Why a 110 V iron burns out on 230 V</summary>
+        <div class="deeper__body">
+          <p>A heater’s power rises with the square of the voltage, so 230 V on a 115 V element gives (230 ÷ 115)² = 4 times its rated power. Portable irons dodge the question, because their charger does the conversion; check its input rating and plug.<a class="cite" href="#src-9">[9]</a></p>
+        </div>
+      </details>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Prices and stock-outs</summary>
+        <div class="deeper__body">
+          <p>FPV-brand portable irons cost about 1.6 to 1.9 times the US price in India. The smoke stopper, by contrast, was cheaper in India (₹1,399 against about ₹1,648 in the US). Stock-outs are normal: on 15 November several Indian FPV tools were out of stock, and one portable iron had a single unit left.<a class="cite" href="#src-28">[28]</a><a class="cite" href="#src-9">[9]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Solder smoke is not harmless</span></p>
+        <p>Rosin flux smoke can cause asthma; bench fume boxes help little without a HEPA filter.<a class="cite" href="#src-31">[31]</a> Solder by an open window with a fan blowing the fumes away from you, never on a kitchen or dining table; wash your hands afterwards<a class="cite" href="#src-32">[32]</a> and keep children away. In a power cut, switch the iron off at the wall.</p>
+      </div>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://www.fpvknowitall.com/ultimate-fpv-shopping-list-tools/" target="_blank" rel="noopener noreferrer">FPV Shopping List: Must-Have Tools</a></p>
+        <p class="link-card__meta">Joshua Bardwell · Updated November 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The most current expert picks and reasons for irons, fume handling and practice boards.</dd></div>
+          <div><dt>Look for</dt><dd>Why temperature control is “the most important feature”, and his note on fume.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>US-centric, with affiliate links and no Indian prices or stock. Our table above is the India version.<a class="cite" href="#src-12">[12]</a></dd></div>
+        </dl>
+      </article>
+
+      <!-- 5 PARTS -->
+      <h2 id="parts">Parts lists: the default and the alternative</h2>
+      <p>For a first build, choose proven parts, so that videos and forum answers match what is on your bench. Our default is small and light; the 5-inch builds further down are the documented alternative.</p>
+
+      <h3 id="default-build">Our default: a sub-250 g 3-inch analog build</h3>
+      <p>The default first build is a 3-inch quad with <a class="term" data-term="analog-video" href="../reference/glossary.html#term-analog-video">analog video</a> that stays under 250 g (a <a class="term" data-term="nano-drone" href="../reference/glossary.html#term-nano-drone">nano drone</a>), with an all-in-one board and 4S packs on a small XT30 plug.<a class="cite" href="#src-29">[29]</a></p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Default build parts, ₹ including GST, read 27 Nov 2026 (in stock unless noted)</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">Example pick</th><th scope="col" class="num">₹</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Frame</th><td>HSKRC 3-inch 140 mm (Robu)</td><td class="num">1,261</td></tr>
+            <tr><th scope="row">Four motors</th><td>RCINPOWER GTS V3 1404 3850 KV (FPV Guru, 2 in stock)</td><td class="num">7,145</td></tr>
+            <tr><th scope="row">Flight controller and ESC</th><td>SpeedyBee F405 AIO V2 35A (TujoRC)</td><td class="num">9,499</td></tr>
+            <tr><th scope="row">Camera</th><td>1200 TVL analog camera</td><td class="num">1,543–1,845</td></tr>
+            <tr><th scope="row">Video transmitter</th><td>HGLRC Zeus 800 mW, set to 25 mW (Robocraze)</td><td class="num">3,843</td></tr>
+            <tr><th scope="row">Receiver</th><td>SpeedyBee Nano 2.4 GHz <a class="term" data-term="elrs" href="../reference/glossary.html#term-elrs">ELRS</a></td><td class="num">1,399</td></tr>
+            <tr><th scope="row">Props, antenna, small parts</th><td>Three sets of 3-inch props (often imported), XT30 lead, strap, screws</td><td class="num">about 1,500–1,800</td></tr>
+            <tr><th scope="row">Two batteries</th><td>Tattu R-Line 4S 850 mAh (TujoRC)</td><td class="num">4,598</td></tr>
+            <tr><th scope="row"><strong>Total</strong></th><td></td><td class="num"><strong>about 31,000–32,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>It should weigh about 214 g with its pack.<a class="cite" href="#src-29">[29]</a> Few light 3-inch frames or props are in Indian stock: import a frame or props alone if you must, never every part of a drone in one parcel. Keep the receiver and your Pocket radio on ELRS 3.x: version 4.x will not bind to 3.x.</p>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Video power</span></p>
+        <p>Set the <a class="term" data-term="vtx" href="../reference/glossary.html#term-vtx">video transmitter</a> to 25 mW before its first power-up and use only channels A2–A7, B2–B7, F1–F7 or R4–R6. 25 mW <a class="term" data-term="eirp" href="../reference/glossary.html#term-eirp">e.i.r.p.</a> in 5725–5875 MHz is the clearly lawful setting in India; never use R1, R2, R7, R8, F8 or band E.<a class="cite" href="#src-33">[33]</a> The same applies to the 5-inch analog build. Why: <a href="indian-drone-law.html#radio">chapter 7</a>.</p>
+      </div>
+
+      <div class="callout callout--note" role="note">
+        <p class="callout__title">Check before you order</p>
+        <p>The frame’s stack and motor hole patterns are not stated: confirm 25.5 mm (or 20×20 mm) and 9×9 mm before buying. Check the camera’s width against the 19 mm mount. The Zeus’s input voltage is not on the shop page, so read HGLRC’s specification before you wire it.<a class="cite" href="#src-29">[29]</a></p>
+      </div>
+
+      <p>The <a class="term" data-term="digital-video" href="../reference/glossary.html#term-digital-video">digital</a> version (sub-250 Build A, DJI O4 Pro, about 217 g) is about ₹53,000 to ₹55,000 in parts and comes second, as your scenic camera.<a class="cite" href="#src-29">[29]</a></p>
+
+      <h3 id="weight-class">Weight and class</h3>
+      <p>A drone’s class is set by its all-up weight, including everything it carries: nano is 250 g or less; micro is over 250 g and up to 2 kg (Rule 5).<a class="cite" href="#src-34">[34]</a> Weigh your 3-inch on a 1 g scale with the pack you will fly; it must stay at or under 250 g. A nano drone skips only the type certificate, the pilot certificate and third-party insurance. A home-built drone still needs a UIN, and DGCA has suspended registration of drones like it;<a class="cite" href="#src-35">[35]</a> see <a href="indian-drone-law.html#registration">chapter 7</a>.</p>
+      <p>The 5-inch builds weigh about 550–576 g, so they are <a class="term" data-term="micro-drone" href="../reference/glossary.html#term-micro-drone">micro</a>, and a 5-inch on 6S cannot realistically get under 250 g.<a class="cite" href="#src-36">[36]</a> The Rules require third-party insurance for micro drones (Rule 44); we found no enforcement against hobbyists. Flying a micro drone on goggles alone fails the “model” line-of-sight condition, and goggles with a spotter is unsettled. That is the main reason our default is the sub-250 build.</p>
+
+      <h3 id="five-inch">The alternative: two 5-inch builds</h3>
+      <p>A 5-inch is easier to solder, best documented, better in wind and at altitude, and every part was in Indian stock. Our two 5-inch builds share one frame, stack and motors, so you could go analog first and move to digital by changing only the video parts. The drone costs about ₹29,800 (5-inch Build A, analog, one battery), ₹34,500 (with a second battery and two more prop sets) or ₹57,200 (5-inch Build B, digital, with two batteries).<a class="cite" href="#src-36">[36]</a> Its video transmitter, too, must be set to 25 mW.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The two 5-inch parts lists</summary>
+        <div class="deeper__body">
+      <div class="table-wrap">
+        <table class="table table--compare">
+          <caption>The alternative: two 5-inch builds, ₹ including GST, read 15 Nov 2026 (about ₹ totals, rounded)</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col" class="num">5-inch Build A: analog</th><th scope="col" class="num">5-inch Build B: digital</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Frame (TBS Source One V6, 5-inch)</th><td class="num">3,999</td><td class="num">3,999</td></tr>
+            <tr><th scope="row">Flight controller and ESC (GEPRC Taker 60 A)</th><td class="num">7,499</td><td class="num">7,499</td></tr>
+            <tr><th scope="row">Four motors (iFlight XING-E Pro 2207 1800 KV)</th><td class="num">6,300</td><td class="num">6,300</td></tr>
+            <tr><th scope="row">Video</th><td class="num">3,799 + 1,543</td><td class="num">24,750</td></tr>
+            <tr><th scope="row">Receiver (ELRS)</th><td class="num">1,399</td><td class="num">1,399</td></tr>
+            <tr><th scope="row">6S 1200 mAh batteries</th><td class="num">3,999 (one)</td><td class="num">7,998 (two)</td></tr>
+            <tr><th scope="row">Propellers</th><td class="num">349 (one set)</td><td class="num">1,047 (three sets)</td></tr>
+            <tr><th scope="row"><a class="term" data-term="nd-filter" href="../reference/glossary.html#term-nd-filter">ND filters</a>, microSD card</th><td class="num">not needed</td><td class="num">1,299 + 2,000</td></tr>
+            <tr><th scope="row">Strap, capacitor, XT60, wire (estimate)</th><td class="num">950</td><td class="num">950</td></tr>
+            <tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>about 29,800</strong></td><td class="num"><strong>about 57,200</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The video row for 5-inch Build A is a HGLRC Zeus 800 mW transmitter (set to 25 mW) plus a 1200 TVL camera; for 5-inch Build B it is the DJI O4 Air Unit Pro. A second battery and two more sets of propellers add about ₹4,700 to Build A. We did not verify that the Zeus’s antenna connector or the camera’s width fit this frame; Oscar Liang notes that a 14 mm “Nano” camera needs an adapter in it.<a class="cite" href="#src-3">[3]</a></p>
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/cheapest-fpv-drone-build/" target="_blank" rel="noopener noreferrer">The Cheapest 5″ FPV Drone Build in 2026</a></p>
+        <p class="link-card__meta">Oscar Liang · Updated October 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>Current parts lists and an honest note on build versus buy.</dd></div>
+          <div><dt>Look for</dt><dd>How the two lists differ, and what he says about bind-and-fly.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>US prices, affiliate links and no Indian stock. Use it for the ideas and our lists for the rupees.<a class="cite" href="#src-3">[3]</a></dd></div>
+        </dl>
+      </article>
+        </div>
+      </details>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> A 3.5-inch cinewhoop instead?</summary>
+        <div class="deeper__body">
+          <p>A 3.5-inch digital <a class="term" data-term="cinewhoop" href="../reference/glossary.html#term-cinewhoop">cinewhoop</a> (SpeedyBee Bee35 PRO frame at ₹5,499) would come to roughly ₹48,000 to ₹58,500, but we could not confirm a motor and stack set for it in Indian stock. Treat it as an outline.<a class="cite" href="#src-36">[36]</a></p>
+        </div>
+      </details>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Why these motors, propellers and batteries agree</summary>
+        <div class="deeper__body">
+          <p>The motors, propellers and battery in both lists were chosen to agree. Get the match right and the drone is smooth and cool; get it wrong and you get hot motors and short flights.</p>
+          <ul>
+            <li><strong>Motor code.</strong> 2207 means a <a class="term" data-term="stator" href="../reference/glossary.html#term-stator">stator</a> 22 mm wide and 7 mm tall. A bigger stator means more torque and more weight.<a class="cite" href="#src-37">[37]</a></li>
+            <li><strong><a class="term" data-term="kv" href="../reference/glossary.html#term-kv">KV</a></strong> is “rpm per volt with no propeller”, not a quality score. A 5-inch typically uses roughly 1,600 to 2,100 KV on 6S, or 2,300 to 2,800 KV on 4S.<a class="cite" href="#src-37">[37]</a></li>
+            <li><strong>Propeller code.</strong> 5×4.3×3 means 5 inches across, 4.3 inches of <a class="term" data-term="prop-pitch" href="../reference/glossary.html#term-prop-pitch">pitch</a>, 3 blades. Lower pitch is usually smoother; higher pitch loads the motor harder.<a class="cite" href="#src-37">[37]</a></li>
+            <li><strong>ESC rating.</strong> The amp number is a ceiling, not what the motors will draw. A typical 5-inch 4-in-1 ESC (one board driving all four motors) is rated 45 to 65 A per motor.<a class="cite" href="#src-37">[37]</a></li>
+            <li><strong>ESC firmware.</strong> BLHeli_32 development ended in June 2024. Buy an ESC that already has the firmware it needs, and leave it alone for now.<a class="cite" href="#src-38">[38]</a></li>
+          </ul>
+          <div class="myth" role="note">
+            <p class="myth__head">Myth vs reality</p>
+            <div class="myth__pair">
+              <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Higher KV means a faster, better motor.”</p></div>
+              <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>On the same propeller and voltage, higher KV draws more current, runs hotter and is less efficient. The right KV falls as battery voltage or propeller size rises.<a class="cite" href="#src-37">[37]</a></p></div>
+            </div>
+          </div>
+          <div class="callout callout--warning" role="note">
+            <p class="callout__title">Warning <span>Motor screws</span></p>
+            <p>Too-long motor screws can touch the windings and wreck the motor. The rule of thumb is a screw about 2 mm longer than the arm is thick (a 5 mm arm takes a 7 mm screw). Check with the meter that no screw beeps against a motor wire.<a class="cite" href="#src-39">[39]</a></p>
+          </div>
+          <p><strong>Two formulas.</strong> Unloaded speed = KV × volts: a 2,300 KV motor on a full 3S pack (12.6 V) would spin at about 2,300 × 12.6 = 28,980 rpm with no propeller, a ceiling that falls sharply with a propeller on. Thrust-to-weight = 4 × thrust per motor ÷ weight: you need at least 2:1 to fly at all, about 3:1 to 4:1 for slow cinematic flying, and 5:1 or more for freestyle.<a class="cite" href="#src-37">[37]</a> <a href="how-a-quad-flies.html">Chapter 3</a> shows why this ratio matters.</p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 25 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/motors/" target="_blank" rel="noopener noreferrer">How to Choose FPV Drone Motors</a></p>
+            <p class="link-card__meta">Oscar Liang · Updated August 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>The best single page on motor codes, KV, voltage and screws. His companion pages on propellers and ESCs are just as good.</dd></div>
+              <div><dt>Look for</dt><dd>The KV-by-voltage table and the section on screws.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>Long, with affiliate links and US or European shop picks. It says nothing about Indian stock, which is why our parts lists exist.<a class="cite" href="#src-37">[37]</a></dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h3 id="whole-hobby">The whole hobby, not just the drone</h3>
+      <p>You also need a radio, goggles, a charger, tools and a simulator. On our default path you buy them in steps, and the whoop-stage radio, goggles and simulator carry over to the build.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Our default path, step by step, ₹ (Nov 2026)</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col" class="num">Cost</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Now: Pocket radio, two 18650 cells, Liftoff simulator</th><td class="num">9,000–12,100</td></tr>
+            <tr><th scope="row">Whoop: Aquila20 FPV Kit (VR04 goggles included)</th><td class="num">38,849, plus 3,415 for spare packs when in stock</td></tr>
+            <tr><th scope="row">First build: sub-250 parts, tools, 4S charger with a <a class="term" data-term="lihv" href="../reference/glossary.html#term-lihv">LiHV</a> mode</th><td class="num">40,000–47,000, plus a LiPo bag</td></tr>
+            <tr><th scope="row"><strong>The analog path in all</strong></th><td class="num"><strong>about 88,000–1.02 lakh</strong></td></tr>
+            <tr><th scope="row">Later: digital upgrade (sub-250 Build A parts and DJI goggles)</th><td class="num">about 86,000–1.03 lakh more, less the parts you move across</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These are sums of the prices in this chapter.<a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-29">[29]</a> Taking the 5-inch alternative from scratch instead costs about ₹59,000 to ₹74,000 for everything in analog, or ₹1.16 to ₹1.33 lakh in digital. Crash spares come on top; budget for propellers first.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The 5-inch alternative, item by item</summary>
+        <div class="deeper__body">
+      <div class="table-wrap">
+        <table class="table">
+          <caption>The 5-inch alternative: everything a beginner needs, ₹, read 15 Nov 2026</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="num">5-inch Build A (analog)</th><th scope="col" class="num">5-inch Build B (digital)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Drone parts</th><td class="num">29,800 to 34,500</td><td class="num">57,200</td></tr>
+            <tr><th scope="row">Radio (RadioMaster Pocket ELRS; two 18650 cells about 600 more)</th><td class="num">7,504 to 10,559</td><td class="num">7,504 to 10,559</td></tr>
+            <tr><th scope="row">Goggles</th><td class="num">about 11,000 to 11,500 (Eachine EV800; or the VR04 from the whoop kit)</td><td class="num">about 33,000 to 47,999 (DJI; total uses Integra or Goggles 2)</td></tr>
+            <tr><th scope="row">Charger</th><td class="num">3,399 to 5,499</td><td class="num">3,399 to 5,499</td></tr>
+            <tr><th scope="row">Tools</th><td class="num">5,900 to 9,650</td><td class="num">5,900 to 9,650</td></tr>
+            <tr><th scope="row">Simulator (Liftoff, Steam India)</th><td class="num">899</td><td class="num">899</td></tr>
+            <tr><th scope="row">LiPo bag and small extras</th><td class="num">0 to 1,500</td><td class="num">0 to 1,500</td></tr>
+            <tr><th scope="row"><strong>Total</strong></th><td class="num"><strong>about 59,000 to 74,000</strong></td><td class="num"><strong>about 1.16 to 1.33 lakh</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The goggles are the big swing: about ₹11,000 to ₹11,500 for analog against about ₹33,000 to ₹48,000 for DJI goggles (the N3 is the cheapest that works with the O4). The Aquila20 kit’s VR04 goggles work with the analog builds. The Pocket’s price differed between two shops, so shop around.<a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-40">[40]</a></p>
+        </div>
+      </details>
+
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Two expensive mistakes</span></p>
+        <p>Do not buy a cheap beginner radio such as the FS-i6 first: it cannot fly ELRS drones. And the O4 air unit works only with DJI goggles, so choose the video system before the goggles.<a class="cite" href="#src-15">[15]</a> And the two lighter O4 units take only 3.7 to 13.2 V, so never wire them to a 4S or 6S pack. How to choose is in <a href="choosing-your-path.html">chapter 9</a>.</p>
+      </div>
+
+
+      <div class="callout callout--asof" role="note">
+        <p class="callout__title">As of <time datetime="2026-11-27">27 Nov 2026</time></p>
+        <p>Prices are one-day snapshots from Indian shops (5-inch lists 15 November, default build and whoop 27 November), and many items had only one to three units left. Buy the frame, board and motors in one order from one seller. We re-check prices on 11 December 2026 and after the Budget on 1 February 2027.<a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-29">[29]</a></p>
+      </div>
+
+      <!-- 6 PLANNER -->
+      <h2 id="planner">Plan your build: cost and calendar</h2>
+      <p>Pick a build, a tool kit and a way of sourcing the parts. The planner adds up the rupees, hours and weeks from the tables above: a planning calculator, not a quote.</p>
+
+      <figure class="widget" id="build-planner" aria-labelledby="build-planner-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="build-planner-title">Build planner: what it costs and how long it takes</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: the default sub-250 analog build, with the whoop-stage radio, goggles and simulator already in hand, costs about ₹40,000 to ₹47,000 for parts, tools and a charger, and takes about 3 to 7 hours of work. The 5-inch analog alternative bought from scratch costs about ₹59,000 to ₹74,000 and takes 8 to 20 hours of work; the 5-inch digital build is about ₹1.16 to ₹1.33 lakh because of the goggles and air unit. With every part from Indian shops, expect 2 to 4 weeks on the calendar to a bench-tested drone; importing key parts by post stretches that to about 3 to 11 weeks. It can fly only once it has a UIN, and DGCA has suspended registration (Nov 2026).</p>
+        <figcaption>Try: change “Where do the key parts come from?” from Indian shops to post, and watch the weeks jump while the hours stay put. Then switch off “I already have the whoop-stage radio…” to see what starting from scratch costs.</figcaption>
+      </figure>
+
+      <p>What to notice: digital builds add DJI goggles, the biggest single cost; sourcing barely changes the hours, but it changes the weeks.</p>
+
+      <!-- 7 BUYING IN INDIA -->
+      <h2 id="buy-india">Buying parts in India</h2>
+      <p>Buying new in India is mostly safe if you control three things: who you buy from, how you pay, and what evidence you keep.</p>
+
+      <h3 id="who-and-how">Who to buy from, and how to pay</h3>
+      <p>Look the shop up on the maker’s own dealer page: an <a class="term" data-term="authorised-dealer" href="../reference/glossary.html#term-authorised-dealer">authorised dealer</a> is the best authenticity check you can do yourself.<a class="cite" href="#src-41">[41]</a> Check the exact web address: GEPRC’s “FPVStore” is a Colombian shop, not fpvstore.in. Pay by credit card, not UPI: a card issuer can <a class="term" data-term="chargeback" href="../reference/glossary.html#term-chargeback">dispute</a> a purchase that never arrives, while a UPI payment you approve counts as authorised.<a class="cite" href="#src-42">[42]</a> Couriers never ask for your OTP or for “customs fees” through a link; for fraud, call 1930.<a class="cite" href="#src-43">[43]</a> More in <a href="buying-and-importing.html#buy-in-india">chapter 10</a>.</p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Dealer lists, counterfeits and dispute windows</summary>
+        <div class="deeper__body">
+          <p>iFlight, GEPRC, Team BlackSheep and ToolkitRC all publish dealer lists. Quadkart, for example, is on four of them, and TujoRC on two.<a class="cite" href="#src-41">[41]</a> SpeedyBee has reported counterfeit copies of one of its flight controllers.<a class="cite" href="#src-44">[44]</a> Dealer lists are undated and can lag reality, so use them as one signal, not proof. We did not assess Quadkart’s pages; Robu and Zbotic were read only for prices and stock, not policies. We make no endorsement of any shop.</p>
+          <p>Dispute windows vary: SBI Card gives 90 days for Visa, Mastercard and Amex, but only 30 days for domestic RuPay transactions; other issuers differ.<a class="cite" href="#src-42">[42]</a> Keep the invoice, order page and your unboxing video.</p>
+        </div>
+      </details>
+
+      <h3 id="policies">The small print: tiny windows</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>What four shops promise if a part arrives dead (their own pages, read 15 Nov 2026)</caption>
+          <thead><tr><th scope="col">Shop</th><th scope="col">Dead on arrival</th><th scope="col">Change of mind</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">TujoRC</th><td>Missing items within 24 h; faults go to the maker</td><td>Unopened within 7 days, 10 to 15% restocking fee, store credit</td></tr>
+            <tr><th scope="row">FPV Guru</th><td>48 h; 2-day warranty on flight controllers, ESCs, video transmitters and cameras</td><td>Unopened within 3 days, less fees</td></tr>
+            <tr><th scope="row">Robocraze</th><td>7 days</td><td>Allowed, ₹150 fee</td></tr>
+            <tr><th scope="row">Fioparts</th><td>7 days; a bench power-up does not void it</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>So test fast: film the unboxing in one take, and plug the flight controller into your computer over USB before you solder anything to it.<a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-8">[8]</a></p>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“The shop says ‘all sales final’, so I have no rights if it arrives dead.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>Under India’s E-Commerce Rules, an online seller may not refuse to take back or refund goods that are defective, fake or not as advertised.<a class="cite" href="#src-45">[45]</a> If a seller refuses, call the National Consumer Helpline on 1915.<a class="cite" href="#src-46">[46]</a> Beyond that, you can file on e-Jagriti (which replaced e-Daakhil in January 2025)<a class="cite" href="#src-47">[47]</a>, with no fee for claims up to ₹5 lakh.<a class="cite" href="#src-48">[48]</a></p></div>
+        </div>
+      </div>
+
+      <h3 id="spares">Spares: the weeks matter more than the rupees</h3>
+      <p>Stocked in India, a part is a week away; out of stock, it is an import. In November the things beginners use up fastest were the hardest to find: propellers, whoop motors, frames and <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> batteries. One big Indian shop listed 68 propeller models for 3 to 7 inch drones, but only five were in stock.<a class="cite" href="#src-21">[21]</a></p>
+      <p>The rule: <em>stock = how fast you use it up × (the realistic wait + 1 week)</em>. Break one set of four props a week, wait five weeks for an import, and you need 1 × (5 + 1) = 6 sets. Propellers cost ₹108 to ₹285 a set in India, so buy several with your first order.<a class="cite" href="#src-21">[21]</a> Batteries age on the shelf: buy for three to six months, and never buy a used LiPo.<a class="cite" href="#src-49">[49]</a></p>
+
+      <div class="callout callout--warning" role="note">
+        <p class="callout__title">Warning <span>Buy LiPos in India</span></p>
+        <p>Makers such as BetaFPV and RadioMaster won’t post LiPos to India. Buy them from an Indian shop with your first order; they come by road, so allow about a week.<a class="cite" href="#src-22">[22]</a><a class="cite" href="#src-24">[24]</a></p>
+      </div>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Did China ban drone parts in November 2026?</summary>
+        <div class="deeper__body">
+          <p>No. China’s new export licences cover motors of 48 V and 3 kW or more, matching ESCs, and carbon blades of 648 to 762 mm or more. A 6S pack is about 25 V and a 5-inch blade is about 63.5 mm long, far below those lines. The realistic hobby risks are slower customs checks, fewer shipping routes and higher prices.<a class="cite" href="#src-50">[50]</a><a class="cite" href="#src-23">[23]</a></p>
+        </div>
+      </details>
+
+      <h3 id="import-or-india">Import or buy in India?</h3>
+      <p>Ordering from abroad costs at least 1.35 times the foreign price: 30.98% customs charges on a personal import by post or courier, plus your card’s foreign-currency fee (typically 4.13%), shipping and handling.<a class="cite" href="#src-51">[51]</a><a class="cite" href="#src-52">[52]</a><a class="cite" href="#src-26">[26]</a> India was cheaper for the air unit, the radio and a whole 5-inch parts list. Imports win only on a few parts, such as some motors and ELRS receivers at factory prices (Indian ELRS receivers cost 1.4 to 1.8 times the factory price, at the 13 Nov rate).<a class="cite" href="#src-21">[21]</a><a class="cite" href="#src-36">[36]</a> A whoop is a complete drone, so it cannot be imported at all.<a class="cite" href="#src-1">[1]</a> Buy in India unless the import saves a lot; imports have no Indian warranty.</p>
+
+      <details class="deeper deeper--nerd">
+        <summary><span class="deeper__kind">Nerd box</span> Where 30.98% comes from, and four real comparisons</summary>
+        <div class="deeper__body">
+          <p>Customs value is the cost plus insurance and freight. On personal imports by post or courier: 10% basic duty, plus a surcharge of one-tenth of that duty (1%), plus 18% GST (IGST) on the total so far. For a value of 100: duty 10 + surcharge 1 = 11; IGST = 18% × 111 = 19.98; total = 30.98. Before 22 September 2025 IGST was 28%, so the total was 42.08%.<a class="cite" href="#src-51">[51]</a><a class="cite" href="#src-26">[26]</a> Adding the card fee gives our “floor”: 1 + 0.3098 + 0.0413 = 1.351 times the foreign price, before any shipping.<a class="cite" href="#src-52">[52]</a></p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>India price against the cheapest possible import, prices read 15 Nov 2026, at ₹94.20 per US$ (13 Nov 2026; ₹92.91 on 27 Nov, so import floors are about 1.4% lower today)<a class="cite" href="#src-53">[53]</a><a class="cite" href="#src-36">[36]</a></caption>
+              <thead><tr><th scope="col">Item</th><th scope="col" class="num">In India</th><th scope="col" class="num">Import, at least</th><th scope="col">Cheaper</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">DJI O4 Air Unit Pro (US$289)</th><td class="num">₹24,750</td><td class="num">₹36,782</td><td>India</td></tr>
+                <tr><th scope="row">RadioMaster Pocket (US$71.50)</th><td class="num">₹7,504</td><td class="num">₹9,100</td><td>India</td></tr>
+                <tr><th scope="row">Oscar Liang’s US$256.16 parts list</th><td class="num">about ₹29,800</td><td class="num">about ₹32,600</td><td>India</td></tr>
+                <tr><th scope="row">Liftoff simulator (US$19.99)</th><td class="num">₹899</td><td class="num">not an import</td><td>India (Steam charges Indians about half)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>What GST means for your parts.</strong> Indian shop prices already include GST. Since 22 September 2025, complete drones and drone-specific parts are taxed at 5%, and most electronics (motors, batteries, chargers, radios, cameras, goggles and tools) at 18%. Which FPV parts count as “drone parts” is a judgement call, so shops differ.<a class="cite" href="#src-51">[51]</a></p>
+        </div>
+      </details>
+
+      <!-- 8 FRIEND -->
+      <h2 id="friend-abroad">What a friend travelling to India can carry</h2>
+      <p>A friend flying in can bring parts and accessories. Two separate gates decide what is allowed, and passing one does not pass the other.</p>
+
+      <h3 id="gate-one">Gate 1: is it a drone?</h3>
+      <p>Since 9 February 2022, importing a <em>complete</em> drone is prohibited for private individuals, from a 25 g <a class="term" data-term="rtf-bnf-pnp" href="../reference/glossary.html#term-rtf-bnf-pnp">bind-and-fly</a> whoop to a DJI Neo. There is no “nano” exception. Drone <em>components</em> are “Free” to import: no import licence is needed, though duty can apply.<a class="cite" href="#src-1">[1]</a> A “combo” that includes an aircraft is a drone, so it is also prohibited.</p>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>The allowance cannot make a drone legal</span></p>
+        <p>The duty-free allowance is a tax concession. It does not make a prohibited import legal: a 25 g camera whoop is a drone too, and the allowance only changes tax. The arrival form asks “Drones: Yes or No”. Declared, the best outcome is a detention receipt; undeclared, confiscation and a penalty up to its value or ₹5,000, whichever is greater. DGCA has also begun proceedings to cancel the registration of drones imported without authorisation.<a class="cite" href="#src-54">[54]</a><a class="cite" href="#src-55">[55]</a> Do not carry a drone for anyone.</p>
+      </div>
+
+      <h3 id="gate-two">Gate 2: tax above the allowance</h3>
+      <p>Under the Baggage Rules 2026, an Indian resident, an NRI or an OCI cardholder may bring ₹75,000 of goods duty-free, and a foreign tourist ₹25,000, with no pooling between people; above that, duty is 35% of the excess (38.5% is out of date).<a class="cite" href="#src-54">[54]</a><a class="cite" href="#src-56">[56]</a> Worked examples: <a href="buying-and-importing.html#allowance">chapter 10</a>.</p>
+
+      <h3 id="what-to-carry">What to ask your friend to carry</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>What a friend can carry, as of Nov 2026</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Motors, ESCs, flight controllers, frames, props, antennas</th><td><span class="badge">Low risk</span> Components are “Free”; they count towards the allowance</td></tr>
+            <tr><th scope="row">Analog video transmitter and camera, receiver, goggles, radio</th><td><span class="badge">Low risk at customs</span> Since 23 Jun 2026 radio gear needs an authorisation or exemption; licence-free gear used within the limits (2.4 GHz control; 5.8 GHz video at 25 mW) is exempt. Prefer models with Indian ETA (equipment type approval). Never 900 MHz ELRS or Crossfire.<a class="cite" href="#src-33">[33]</a></td></tr>
+            <tr><th scope="row">Chargers, tools, soldering iron, multimeter</th><td><span class="badge">Low risk</span> Check mains items say 100 to 240 V</td></tr>
+            <tr><th scope="row">A full matched kit for one drone in one bag</th><td><span class="badge">Risky</span> Could be treated as an unfinished (<a class="term" data-term="ckd-skd" href="../reference/glossary.html#term-ckd-skd">CKD</a>) drone; no published line</td></tr>
+            <tr><th scope="row">Any complete drone, or a “combo” with an aircraft</th><td><span class="badge">Do not carry</span> Prohibited at any weight</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Ask for what India lacks or prices high: 3-inch frames, props in bulk, analog cameras and video transmitters, a LiPo safety bag. Keep it to a few unmatched items; never a frame, board, four motors, video transmitter and receiver together. Buy batteries in India: that avoids airline battery rules.<a class="cite" href="#src-36">[36]</a><a class="cite" href="#src-54">[54]</a></p>
+      <p>Do not assume the US is cheapest: since 22 December 2025 the US FCC no longer approves new foreign-made drones and key drone parts, and DJI gives no global warranty (more in <a href="buying-and-importing.html#shop-abroad">chapter 10</a>).<a class="cite" href="#src-57">[57]</a><a class="cite" href="#src-58">[58]</a></p>
+
+      <!-- CHECK YOURSELF -->
+      <h2 id="check-yourself">Check yourself</h2>
+      <div class="quiz" data-component="quiz" id="quiz-build">
+        <p class="quiz__kicker kicker">Quick check</p>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">A friend from Singapore offers to carry a ₹9,000 ready-to-fly tiny whoop. His baggage total is under ₹75,000. What is true?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-1"> A complete drone is a prohibited import whatever its price or the allowance.</label><p class="quiz__why">Right. Import of complete drones has been prohibited since February 2022, with no nano exception. The allowance is only a tax concession on legal goods.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-1"> It is fine, because it is under ₹75,000.</label><p class="quiz__why">Tempting, but the allowance covers duty, not legality. A prohibited item stays prohibited.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-1"> He pays 35% duty and the whoop is legal.</label><p class="quiz__why">The 35% rate applies to legal goods above the allowance. Paying it cannot legalise a prohibited drone.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-1"> It is fine if he takes it out of the box and hides the battery.</label><p class="quiz__why">No. Undeclared, it risks confiscation and a penalty up to its value or ₹5,000, whichever is greater.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You are buying your first soldering iron. Which is the best choice?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-2"> A temperature-controlled 230 V iron of 60 W or more, around ₹2,150.</label><p class="quiz__why">Right. Temperature control and power matter most for battery pads, and this kind of iron costs about a third of a branded portable one such as the HGLRC RC2 (₹6,499 to ₹7,402).</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-2"> A ₹300 unregulated 25 to 35 W iron from the electronics shop.</label><p class="quiz__why">Cheap but wrong: no temperature control and not enough power for battery pads.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-2"> A 110 V iron a friend can bring from the US, because it is cheaper there.</label><p class="quiz__why">Dangerous. On 230 V a 115 V element gets about four times its rated power. Never plug it into Indian mains.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-2"> A 30 W maximum portable iron, because it is small.</label><p class="quiz__why">Small irons are fine for tiny boards but underpowered for battery plugs, where 60 W or more is better.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">The meter beeps once and then stops when you touch the battery pads in continuity mode. What does it mean?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-3"> The capacitors are charging, which is normal; a continuous beep would mean a short.</label><p class="quiz__why">Right. A brief beep that stops is normal. Only a continuous beep means a short circuit.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-3"> There is a short circuit, so do not connect a battery.</label><p class="quiz__why">That is the right action for a continuous beep, but a short beep that stops is just the capacitors.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-3"> The smoke stopper is broken.</label><p class="quiz__why">The smoke stopper is not part of this test; the meter is checking the pads with no battery connected.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Every part you need is in stock at Indian shops and you order today. About how long until the drone is built and bench-tested?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-4"> About 2 to 4 weeks.</label><p class="quiz__why">Right: up to a week for parts, 1 to 2 weeks of bench work, and up to a week of fixes. It is our planning estimate. It can fly only once it has a UIN, and DGCA has suspended registration (Nov 2026).</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-4"> One afternoon.</label><p class="quiz__why">Quick-build claims of an afternoon assume you can already solder well. Plan 8 to 20 hours of work after practice (about 3 to 7 for a 3-inch all-in-one).</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-4"> 3 to 11 weeks.</label><p class="quiz__why">That is the range if key parts come by post from abroad, not from Indian stock.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">You break about 2 sets of props a week, and an out-of-stock set takes 3 weeks to import. How many sets should you keep?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-5"> 8: 2 × (3 + 1).</label><p class="quiz__why">Right. Stock = how fast you use it up × (the realistic wait + 1 week of safety).</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-5"> 2: one week’s use.</label><p class="quiz__why">That ignores the wait: you would be grounded for three weeks after the first bad week.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-5"> 6: 2 × 3.</label><p class="quiz__why">Close, but it forgets the extra safety week, and imports often run late.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-5"> 3: one per week of waiting.</label><p class="quiz__why">That ignores how fast you use them: at 2 a week, three sets last a week and a half.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your receiver is wired and bound, but Betaflight shows no stick movement and nothing is hot. What is most likely?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-6"> TX is joined to TX; swap the two signal wires.</label><p class="quiz__why">Right. The classic crossover mistake: nothing burns, the sticks just do nothing. TX must meet RX.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-6"> The receiver is dead.</label><p class="quiz__why">Possible, but rare. It is bound, so it is alive; check the classic crossover first.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-6"> A motor spins backwards.</label><p class="quiz__why">That is fixed in software, and it does not stop the sticks showing in Betaflight.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-6"> The capacitor is in backwards.</label><p class="quiz__why">A reversed capacitor fails violently, with heat or smoke, not silently.</p></li>
+          </ul>
+        </fieldset>
+
+        <fieldset class="quiz__item">
+          <legend class="quiz__q">Your finished 3-inch weighs 214 g with its pack and passes every bench test. Where may you fly it today (Nov 2026)?</legend>
+          <ul class="quiz__options">
+            <li class="quiz__opt" data-correct><label><input type="radio" name="quiz-build-7"> Nowhere outdoors until it has a UIN; indoor flying is legally unsettled.</label><p class="quiz__why">Right. As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-7"> In any green zone, because it is under 250 g.</label><p class="quiz__why">Nano skips the type certificate, pilot certificate and insurance, not the UIN.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-7"> On private land with the owner’s permission.</label><p class="quiz__why">The Rules apply to every drone flown in or over India, private land included.</p></li>
+            <li class="quiz__opt"><label><input type="radio" name="quiz-build-7"> Anywhere, because you built it yourself.</label><p class="quiz__why">Building needs no certificate, but flying a home build still needs a UIN.</p></li>
+          </ul>
+        </fieldset>
+      </div>
+
+      <div class="flashcards" data-component="flashcards" id="cards-build">
+        <p class="flashcards__title kicker">Flashcards</p>
+        <dl class="flashcards__list">
+          <div class="flashcard"><dt>Continuous beep across the battery pads?</dt><dd>A short. Don’t connect a battery.</dd></div>
+          <div class="flashcard"><dt>Build to save money?</dt><dd>No, to learn and repair; parts cost about the same as ready-made.</dd></div>
+          <div class="flashcard"><dt>Your default first build?</dt><dd>A sub-250 g 3-inch analog quad (nano), about ₹31,000–32,000 in parts. The 5-inch is the alternative.</dd></div>
+          <div class="flashcard"><dt>O4 Air Unit (non-Pro) on 4S or 6S?</dt><dd>No: 3.7–13.2 V only.</dd></div>
+          <div class="flashcard"><dt>Video transmitter setting in India?</dt><dd>25 mW on A2–A7, B2–B7, F1–F7 or R4–R6.</dd></div>
+          <div class="flashcard"><dt>Where to buy LiPos?</dt><dd>An Indian shop; makers such as BetaFPV and RadioMaster won’t post them to India.</dd></div>
+          <div class="flashcard"><dt>Friend, ₹9,000 whoop, under ₹75,000?</dt><dd>No: a complete drone is prohibited.</dd></div>
+          <div class="flashcard"><dt>Iron for XT60 pads?</dt><dd>Temperature-controlled, 60 W or more.</dd></div>
+        </dl>
+      </div>
+
+      <!-- ENDING -->
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>Build to learn, not to save. Three skills in order, each with a check: soldering (practise first), wiring (meter and smoke stopper) and configuring (props off).</li>
+          <li>Budget about ₹5,900 to ₹9,650 for tools and about ₹31,000–32,000 for the default sub-250 analog build; the whole analog path (radio, whoop kit, build, tools, charger) is about ₹88,000–1.02 lakh. The 5-inch alternative is ₹59,000–74,000 (analog) or ₹1.16–1.33 lakh (digital) for everything.</li>
+          <li>Plan about 3 to 7 hours of work for the 3-inch (8 to 20 for a 5-inch), but 2 to 4 weeks (Indian stock) or 3 to 11 weeks (imports by post) on the calendar.</li>
+          <li>Buy in India by default: it is cheaper for the big items, makers such as BetaFPV and RadioMaster won’t post LiPos to India, and you get some consumer protection. A friend may carry loose parts, never a complete drone.</li>
+          <li>Build and bench-test now; fly only once the drone has a UIN.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <div class="callout callout--legal" role="note">
+          <p class="callout__title">Legal <span>Flying lawfully today</span></p>
+          <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="indian-drone-law.html#registration">Indian drone law</a>.</p>
+        </div>
+        <ol class="steps">
+          <li><p class="steps__title">Now (about 4 to 8 weeks)</p><p>Buy the RadioMaster Pocket, two 18650 cells and Liftoff (about ₹9,000 to ₹12,100); keep the radio’s ELRS on 3.x. Fly the simulator to the drill gates in <a href="learning-to-fly.html">chapter 12</a>. Buy the recommended tool kit (about ₹9,650) and do the three soldering practice sessions.</p></li>
+          <li><p class="steps__title">The whoop</p><p>After the simulator gates, buy the Aquila20 FPV Kit (₹38,849) from an Indian shop with a GST invoice, and ask for its DGFT import authorisation. Outdoors only once it has a UIN. Indoors is legally unsettled; if you choose to fly before registration reopens, keep to a large clear room on premises you control, with nobody in the flight area. That is your judgement on an unsettled point, not something this guide calls lawful. If you will not fly on that footing, stay in the simulator and go on to step 3.</p></li>
+          <li><p class="steps__title">Your first build: buy and build now, fly later</p><p>Order the sub-250 parts and a 4S charger with a LiHV mode: about ₹40,000 to ₹47,000 with tools. Set the video transmitter to 25 mW, weigh the drone with its pack (at or under 250 g), and bench-test with props off and a smoke stopper at 1 A. Then write to drone.dgca@gov.in asking whether a home-built nano qualifies for registration, and keep the reply. No flight before a UIN.</p></li>
+          <li><p class="steps__title">The dream</p><p>Once the analog build holds a UIN and flies well, build the digital sub-250 version (DJI O4 Pro and DJI goggles) as your scenic camera: about ₹86,000 to ₹1.03 lakh more, less the parts you move across. Plan the first scenic trips below about 2,000 m: the <a href="scenic-india.html">scenic India atlas</a> helps you choose, and the <a href="../reference/field-cards.html">field cards</a> are the checklists to print.</p></li>
+        </ol>
+        <p>If you prefer the 5-inch alternative, read <a href="indian-drone-law.html#registration">registration</a> and <a href="indian-drone-law.html#goggles">goggles</a> in chapter 7 first: a 5-inch is a micro drone, and flying it on goggles alone fails the “model” line-of-sight condition. If a friend is travelling, ask only for a few unmatched parts. When your parts arrive, go on to <a href="your-first-build.html">chapter 15</a>.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Directorate General of Foreign Trade, “<a href="https://content.dgft.gov.in/Website/dgftprod/7d5fd1eb-ad39-4c99-b760-014223657469/Eng-Notification%2054%20dated%209%20Feb%202022%20ITC(HS)%202022%20_with%20Annexures.pdf" target="_blank" rel="noopener noreferrer">Notification No. 54/2015-2020 (ITC(HS) 2022, Schedule I, import policy)</a>”, 9 Feb 2022 (complete drones “Prohibited”, drone components “Free”). Accessed 15 Nov 2026.</li>
+          <li id="src-2">Tezza, Laesker, Caprio and Andujar, “<a href="https://ceur-ws.org/Vol-2617/paper6.pdf" target="_blank" rel="noopener noreferrer">Let’s Fly! An Analysis of Flying FPV Drones Through an Online Survey</a>”, CEUR Workshop Proceedings vol. 2617, 2020 (self-selected online survey of 515 pilots). Accessed 15 Nov 2026.</li>
+          <li id="src-3">Oscar Liang, “<a href="https://oscarliang.com/cheapest-fpv-drone-build/" target="_blank" rel="noopener noreferrer">The Cheapest 5″ FPV Drone Build in 2026: The $100 Budget Build Is No More</a>”, oscarliang.com, 6 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-4">Zbotic, <a href="https://zbotic.in/shop/brand/betafpv/" target="_blank" rel="noopener noreferrer">BetaFPV brand page</a>, live listing (BetaFPV Aquila20 FPV Kit ₹38,849 including 5% GST, in stock; Air75 II, Meteor65 Pro II and Aquila16 out of stock), read 27 Nov 2026 for the beginner-products-2026 dossier. Accessed 27 Nov 2026.</li>
+          <li id="src-5">Oscar Liang, “<a href="https://oscarliang.com/how-to-build-tiny-whoop/" target="_blank" rel="noopener noreferrer">How to Build a Tiny Whoop From Scratch for Only $130</a>”, oscarliang.com, 31 Oct 2024 (“Bind and Fly (BNF) models … are often cheaper than building your own”). Accessed 27 Nov 2026.</li>
+          <li id="src-6">Shop policy pages: <a href="https://tujorc.com/shipping-policy/" target="_blank" rel="noopener noreferrer">TujoRC</a>, <a href="https://fpvguru.in/return-refund-policy/" target="_blank" rel="noopener noreferrer">FPV Guru</a>, <a href="https://robocraze.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer">Robocraze</a> and <a href="https://fioparts.com/returns" target="_blank" rel="noopener noreferrer">Fioparts</a>; live pages. Accessed 15 Nov 2026; FPV Guru and Robocraze re-read 27 Nov 2026.</li>
+          <li id="src-7">Oscar Liang, “<a href="https://oscarliang.com/soldering-guide/" target="_blank" rel="noopener noreferrer">A Beginner’s Guide to Soldering for FPV Drones</a>”, oscarliang.com, 12 Mar 2023, updated 9 Nov 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-8">Oscar Liang, “<a href="https://oscarliang.com/how-to-build-fpv-drone/" target="_blank" rel="noopener noreferrer">How to Build an FPV Drone Tutorial (DJI O4 Pro Air Unit)</a>”, oscarliang.com, published 31 Mar 2026, updated 17 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-9">Robocraze catalogue pages (<a href="https://robocraze.com/collections/soldering-irons" target="_blank" rel="noopener noreferrer">soldering irons</a>, <a href="https://robocraze.com/collections/multimeters" target="_blank" rel="noopener noreferrer">multimeters</a> and related collections), live listings, snapshot 15 Nov 2026 (prices include GST; HGLRC RC2 ₹7,402 on 27 Nov 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-10">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-solder-fpv-drone-components-beginner-guide" target="_blank" rel="noopener noreferrer">How to Solder FPV Drone Components (beginner guide)</a>”, 20 Apr 2026 (a UK retailer; temperature figures given as starting points). Accessed 15 Nov 2026.</li>
+          <li id="src-11">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-drone-build-mistakes-common-errors-after-200-repairs" target="_blank" rel="noopener noreferrer">After 200 Repairs, These Are the FPV Build Mistakes We See Every Week</a>”, 9 May 2026 (a UK retailer’s own unaudited tally of its repairs). Accessed 15 Nov 2026.</li>
+          <li id="src-12">Joshua Bardwell, “<a href="https://www.fpvknowitall.com/ultimate-fpv-shopping-list-tools/" target="_blank" rel="noopener noreferrer">FPV Shopping List: Must-Have Tools</a>”, fpvknowitall.com, first published 28 Oct 2019, updated 12 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-13">ExpressLRS project, “<a href="https://www.expresslrs.org/quick-start/receivers/wiring-up/" target="_blank" rel="noopener noreferrer">Receiver Wiring</a>”, expresslrs.org, live page (last modified 14 Nov 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-14">Oscar Liang, “<a href="https://oscarliang.com/capacitors-mini-quad/" target="_blank" rel="noopener noreferrer">Why Capacitors Are Important For FPV Drones</a>”, oscarliang.com, 18 Feb 2026, updated 17 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-15">DJI, “<a href="https://www.hobbydrone.cz/user/related_files/dji_o4_air_unit_series_user_manual_v1_en.pdf" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Series User Manual v1.0</a>”, Jan 2025 (retailer-hosted copy of DJI’s manual; input voltages). Accessed 15 Nov 2026.</li>
+          <li id="src-16">Oscar Liang, “<a href="https://oscarliang.com/multimeter-fpv/" target="_blank" rel="noopener noreferrer">Tutorial: How to Use a Multimeter to Test Your FPV Drone</a>”, oscarliang.com, 25 Sep 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-17">Oscar Liang, “<a href="https://oscarliang.com/vifly-short-saver-2/" target="_blank" rel="noopener noreferrer">Review: Vifly Short Saver V2</a>”, oscarliang.com, 18 Feb 2021, updated 20 Nov 2024; and “<a href="https://oscarliang.com/smoke-stopper/" target="_blank" rel="noopener noreferrer">Build a Smoke Stopper for Mini Quad and Drones</a>”, 15 May 2018, updated 14 Apr 2021. Accessed 15 Nov 2026.</li>
+          <li id="src-18">Betaflight, “<a href="https://betaflight.com/docs/wiki/getting-started/setup-guide" target="_blank" rel="noopener noreferrer">Setup Guide</a>”, betaflight.com, live page (latest Betaflight App 2026.6.2, 16 Sep 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-19">Joshua Bardwell, “<a href="https://www.fpvknowitall.com/betafpv-matrix-p1-whoop-build/" target="_blank" rel="noopener noreferrer">I Built a BetaFPV Matrix P1 Whoop. How Much Slower Is Digital?</a>”, fpvknowitall.com, 5 Oct 2026, updated 25 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-20">Oscar Liang, “<a href="https://oscarliang.com/1s-3inch-analog-build/" target="_blank" rel="noopener noreferrer">Building a 1S 3inch Toothpick Under 30 Minutes</a>”, oscarliang.com, 27 Sep 2026, updated 11 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-21">Indian stock snapshots, 15 Nov 2026: <a href="https://robu.in/refund-policy/" target="_blank" rel="noopener noreferrer">Robu.in</a> (shipping policy and category pages), <a href="https://zbotic.in/shipping-return-policy/" target="_blank" rel="noopener noreferrer">Zbotic</a> and <a href="https://fpvguru.in/shipping-order-cancellation/" target="_blank" rel="noopener noreferrer">FPV Guru</a>. Stock counts change daily. Accessed 15 Nov 2026.</li>
+          <li id="src-22">BETAFPV, “<a href="https://betafpv.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer">Shipping Policy</a>”, live page (India on the battery-restricted list; express service “temporarily suspended”; KYC for India). Accessed 15 Nov 2026.</li>
+          <li id="src-23">iFlight, “<a href="https://shop.iflight.com/help-center-shipping.html" target="_blank" rel="noopener noreferrer">Shipping and Delivery help centre</a>”, latest dated note 28 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-24">RadioMaster, “<a href="https://radiomasterrc.com/pages/shipping-delivery" target="_blank" rel="noopener noreferrer">Shipping & Delivery</a>”, live page. Accessed 15 Nov 2026.</li>
+          <li id="src-25">GEPRC, “<a href="https://geprc.com/shipping-policy/" target="_blank" rel="noopener noreferrer">Shipping Policy</a>” and Chinese New Year 2026 holiday shipping notice, Feb 2026 (no shipping 10 to 23 Feb 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-26">CBIC, “<a href="https://taxinformation.cbic.gov.in/content/html/tax_repository/customs/regulations/courier_imports_and_export_regulations_2010/active/regulation5_v1.00.html" target="_blank" rel="noopener noreferrer">Courier Imports and Exports (Electronic Declaration and Processing) Regulations, 2010, regulation 5</a>” (goods not cleared within 30 days may, after notice, be sold or disposed of); and Chennai Customs, “<a href="https://chennaicustoms.gov.in/wp-content/uploads/2025/10/FAQs-on-Import-through-Postal-Mode.pdf" target="_blank" rel="noopener noreferrer">FAQs on Imports through Postal Mode</a>”, Oct 2025 (KYC; duty on personal imports). Accessed 15 Nov 2026.</li>
+          <li id="src-27">ThinkRobotics, <a href="https://thinkrobotics.com/products/947-soldering-iron-kit" target="_blank" rel="noopener noreferrer">Yihua 908D soldering station</a> and <a href="https://thinkrobotics.com/collections/soldering-tools-online" target="_blank" rel="noopener noreferrer">soldering collection</a>, live listings, snapshot 15 Nov 2026 (the pages do not say whether GST is included). Accessed 15 Nov 2026.</li>
+          <li id="src-28">TujoRC, <a href="https://tujorc.com/product/vifly-shortsaver-2-smart-smoke-stopper-xt60-xt30/" target="_blank" rel="noopener noreferrer">VIFLY ShortSaver 2</a>, <a href="https://tujorc.com/product/flyfishrc-tool-kit-9pcs/" target="_blank" rel="noopener noreferrer">FlyFishRC 9-piece tool kit</a> and <a href="https://tujorc.com/product/hglrc-rc2-soldering-iron/" target="_blank" rel="noopener noreferrer">HGLRC RC2 soldering iron</a> (₹6,499), live listings, snapshot 15 Nov 2026 (prices “inc GST”). Accessed 15 Nov 2026.</li>
+          <li id="src-29">Sub-250 build price and stock snapshot, read 27 Nov 2026 for the sub-250-build-2026 dossier: Robu.in, <a href="https://robu.in/?s=3+inch+frame&post_type=product" target="_blank" rel="noopener noreferrer">3-inch frame search</a> (HSKRC 140 mm ₹1,261; frame specifications on <a href="https://zbotic.in/product/hskrc-3-inch-140mm-carbon-fiber-racing-frame/" target="_blank" rel="noopener noreferrer">Zbotic’s HSKRC page</a>); FPV Guru, <a href="https://fpvguru.in/product/rcinpower-gts-v3-1404-plus-3850kv-fpv-drone-motor/" target="_blank" rel="noopener noreferrer">RCINPOWER GTS V3 1404 3850 KV</a>; TujoRC, <a href="https://tujorc.com/product/speedybee-f405-aio-v2-35-bluejay-25-5x25-5-3-6s-flight-controller/" target="_blank" rel="noopener noreferrer">SpeedyBee F405 AIO V2 35A</a>, <a href="https://tujorc.com/product/tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-pack-with-xt30u-f-plug/" target="_blank" rel="noopener noreferrer">Tattu R-Line V5 4S 850 mAh</a>, <a href="https://tujorc.com/product/betafpv-lava-ii-4s-battery/" target="_blank" rel="noopener noreferrer">BetaFPV LAVA II 4S</a> and <a href="https://tujorc.com/product/ts21-precision-soldering-iron/" target="_blank" rel="noopener noreferrer">Miniware TS21 iron</a> (₹1,999); Robocraze, <a href="https://robocraze.com/products/hglrc-zeus-800mw-smart-mounting-20-20-30-30-vtx" target="_blank" rel="noopener noreferrer">HGLRC Zeus VTX</a> (₹3,843). Weights are listed weights plus our estimates; parts totals are our sums. Accessed 27 Nov 2026.</li>
+          <li id="src-30">Oscar Liang, “<a href="https://oscarliang.com/soldering-iron-buyers-guide/" target="_blank" rel="noopener noreferrer">Soldering Tools 101: A Comprehensive Buyer’s Guide for FPV Drone Pilots</a>”, oscarliang.com, 11 Mar 2023, updated 9 Jul 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-31">UK Health and Safety Executive, “<a href="https://www.hse.gov.uk/asthma/solderers.htm" target="_blank" rel="noopener noreferrer">Solderer (Asthma: your trade)</a>”, 9 Sep 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-32">Joshua Bardwell, “<a href="https://www.fpvknowitall.com/fpv-shopping-list-supplies/" target="_blank" rel="noopener noreferrer">FPV Shopping List: Essential Materials and Supplies</a>”, fpvknowitall.com, updated 12 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-33">Department of Telecommunications, <a href="https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44bcd5f2d238.pdf" target="_blank" rel="noopener noreferrer">compilation of WPC licence-exemption rules</a> (G.S.R. 45(E), 1047(E) and 1048(E): 2.4 GHz control; 25 mW e.i.r.p. in 5725–5875 MHz), and <a href="https://www.dot.gov.in/static/uploads/2026/06/35e1d307f3cbb6396b4c48802ed4b044.pdf" target="_blank" rel="noopener noreferrer">S.O. 3368(E)</a> (possession authorisation in force from 23 Jun 2026). The channel list is our reading of the band edges (india-wireless-wpc dossier). Accessed 15 Nov 2026.</li>
+          <li id="src-34">Ministry of Civil Aviation, “<a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">The Drone Rules, 2021</a>” (G.S.R. 589(E)), 25 Aug 2021 (Rule 5 classes; Rules 13, 36 and 44 nano exemptions; Rule 14 UIN). Accessed 27 Nov 2026.</li>
+          <li id="src-35">Directorate General of Civil Aviation, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Registration%20of%20Non-Type%20Certified%20UAS.pdf" target="_blank" rel="noopener noreferrer">Registration of Non-Type Certified (non-TC) UAS</a>”, undated notice (file dated 19 Nov 2025): registration “temporarily suspended until further notice”; the same banner was live on DGCA’s home page on 27 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-36">Reference-price snapshot for this chapter, read on 15 Nov 2026 and converted at ₹94.1997 per US$ (FBIL, 13 Nov 2026, published on the <a href="https://www.rbi.org.in/" target="_blank" rel="noopener noreferrer">Reserve Bank of India</a> home page; ₹92.91 on 27 Nov 2026): India prices from TujoRC (e.g. <a href="https://tujorc.com/product/tbs-source-one-v6-5inch-fpv-drone-frame-kit/" target="_blank" rel="noopener noreferrer">TBS Source One V6 frame</a>, <a href="https://tujorc.com/product/tattu-r-line-version-5-0-1200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/" target="_blank" rel="noopener noreferrer">Tattu 6S 1200 mAh pack</a>, <a href="https://tujorc.com/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>, <a href="https://tujorc.com/product/eachine-ev800-800x480-fpv-goggles/" target="_blank" rel="noopener noreferrer">Eachine EV800 goggles</a>, <a href="https://tujorc.com/product/dji-goggles-integra/" target="_blank" rel="noopener noreferrer">DJI Goggles Integra</a>), FPV Guru (<a href="https://fpvguru.in/product/geprc-taker-f405-bls-60a-v2-stack/" target="_blank" rel="noopener noreferrer">GEPRC Taker stack</a>, <a href="https://fpvguru.in/product/iflight-xing-e-pro-2207-1800kv-2450kv-2-6s-fpv-motor/" target="_blank" rel="noopener noreferrer">iFlight XING-E Pro motor</a>), Robocraze (<a href="https://robocraze.com/products/hglrc-zeus-800mw-smart-mounting-20-20-30-30-vtx" target="_blank" rel="noopener noreferrer">HGLRC Zeus VTX</a>, <a href="https://robocraze.com/products/1200tvl-cmos-fpv-camera-with-2-1mm-lens-for-rc-drones-and-multicopters" target="_blank" rel="noopener noreferrer">1200 TVL camera</a>) and Indian Robo Store (<a href="https://indianrobostore.com/product/radiomaster-pocket-24ghz-elrs-radio-controller-m2-for-fpv-drones-and-rc-charcoal" target="_blank" rel="noopener noreferrer">RadioMaster Pocket ELRS</a>). Shop prices include GST where the shop says so. Weights of the 5-inch builds are sums of listed weights. Accessed 15 Nov 2026; key prices re-checked 27 Nov 2026 for the canonical register.</li>
+          <li id="src-37">Oscar Liang, “<a href="https://oscarliang.com/motors/" target="_blank" rel="noopener noreferrer">How to Choose FPV Drone Motors</a>”, oscarliang.com, updated 14 Aug 2026; “<a href="https://oscarliang.com/propellers/" target="_blank" rel="noopener noreferrer">FPV Drone Propellers</a>”, 17 Sep 2026; “<a href="https://oscarliang.com/esc/" target="_blank" rel="noopener noreferrer">ESC for FPV drones, how to choose</a>”, 22 Jun 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-38">Oscar Liang, “<a href="https://oscarliang.com/end-of-blheli_32/" target="_blank" rel="noopener noreferrer">The End of BLHeli_32</a>”, oscarliang.com, June 2024; and “<a href="https://oscarliang.com/identify-esc-firmware/" target="_blank" rel="noopener noreferrer">How to identify ESC firmware</a>”, Nov 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-39">Oscar Liang, “<a href="https://oscarliang.com/check-motor-screws-touching-winding" target="_blank" rel="noopener noreferrer">Check if motor screws are touching motor winding</a>”, oscarliang.com, 2017, updated Sep 2020. Accessed 15 Nov 2026.</li>
+          <li id="src-40">Valve, <a href="https://store.steampowered.com/api/appdetails?appids=410340,1432320,1682970,1881200,641780&cc=in&filters=price_overview" target="_blank" rel="noopener noreferrer">Steam store API, regional price overview (India and US)</a>, read 15 Nov 2026 (Liftoff ₹899 in India against US$19.99). Accessed 15 Nov 2026.</li>
+          <li id="src-41">Authorised-dealer lists: <a href="https://www.iflight.com/en-where-to-buy" target="_blank" rel="noopener noreferrer">iFlight</a>, <a href="https://geprc.com/where-to-buy/" target="_blank" rel="noopener noreferrer">GEPRC</a>, <a href="https://www.team-blacksheep.com/map" target="_blank" rel="noopener noreferrer">Team BlackSheep</a> and <a href="https://www.toolkitrc.com/category/where-to-buy/" target="_blank" rel="noopener noreferrer">ToolkitRC</a>; undated live pages. Accessed 15 Nov 2026.</li>
+          <li id="src-42">SBI Card, “<a href="https://www.sbicard.com/en/faq/transaction-dispute.page" target="_blank" rel="noopener noreferrer">Credit Card Transaction Disputes</a>”, live FAQ (90 days for Visa, Mastercard and Amex; 30 days for domestic RuPay; one issuer, other banks differ). Accessed 27 Nov 2026.</li>
+          <li id="src-43">Delhivery, “<a href="https://www.delhivery.com/fraud-disclaimer" target="_blank" rel="noopener noreferrer">Fraud Disclaimer</a>”, 2026; Blue Dart, “<a href="https://www.bluedart.com/web/guest/fraudawareness" target="_blank" rel="noopener noreferrer">Fraud Awareness</a>”, live page. Accessed 27 Nov 2026.</li>
+          <li id="src-44">Zhuhai SpeedyBee Technology, “<a href="https://www.speedybee.com/product_images/header_images/Solemn%20Statement%20on%20the%20Prevention%20of%20Counterfeit%20Products.pdf" target="_blank" rel="noopener noreferrer">Solemn Statement on the Prevention of Counterfeit Products</a>”, 30 May 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-45">Department of Consumer Affairs, “<a href="https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf" target="_blank" rel="noopener noreferrer">Consumer Protection (E-Commerce) Rules, 2020</a>” (G.S.R. 462(E)), 23 Jul 2020 (online sellers may not refuse to take back or refund defective, spurious or not-as-advertised goods). Accessed 27 Nov 2026.</li>
+          <li id="src-46">Department of Consumer Affairs, <a href="https://consumerhelpline.gov.in/public/" target="_blank" rel="noopener noreferrer">National Consumer Helpline</a> (1915, WhatsApp 8800001915), live page. Accessed 27 Nov 2026.</li>
+          <li id="src-47">Press Information Bureau, “<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269994&reg=48&lang=2" target="_blank" rel="noopener noreferrer">e-Jagriti Wins Silver Award at National Awards for e-Governance 2026</a>”, 7 Jun 2026 (e-Jagriti replaced e-Daakhil on 1 Jan 2025). Accessed 27 Nov 2026.</li>
+          <li id="src-48">Department of Consumer Affairs, “<a href="https://egazette.gov.in/WriteReadData/2023/248158.pdf" target="_blank" rel="noopener noreferrer">G.S.R. 606(E)</a>”, 17 Aug 2023, amending Rule 7(2) of the Consumer Protection (Consumer Disputes Redressal Commissions) Rules, 2020 (fee nil where the consideration paid is up to ₹5 lakh). Accessed 27 Nov 2026.</li>
+          <li id="src-49">Oscar Liang, “<a href="https://oscarliang.com/when-retire-lipo-battery/" target="_blank" rel="noopener noreferrer">When to Retire/Dispose LiPo Battery?</a>”, oscarliang.com, 20 Feb 2020 (page updated 2025); Battery University, “<a href="https://batteryuniversity.com/article/bu-702-how-to-store-batteries" target="_blank" rel="noopener noreferrer">BU-702: How to Store Batteries</a>”. Accessed 15 Nov 2026.</li>
+          <li id="src-50">Ministry of Commerce of China, General Administration of Customs and CMC Equipment Development Department, “<a href="https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_f71c27f81b8f4097b876818abbd19851.html" target="_blank" rel="noopener noreferrer">Announcement No. 49 of 2026 (drone-related export controls)</a>”, 19 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-51">Press Information Bureau, “<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2163555&reg=48&lang=2" target="_blank" rel="noopener noreferrer">Recommendations of the 56th Meeting of the GST Council</a>”, 3 Sep 2025; Notification No. 9/2025-Integrated Tax (Rate), 17 Sep 2025 (drones and drone parts 5%, most electronics 18%, from 22 Sep 2025). Accessed 15 Nov 2026.</li>
+          <li id="src-52">SBI Cards and Payment Services, “<a href="https://www.sbicard.com/en/most-important-terms-and-conditions.page" target="_blank" rel="noopener noreferrer">Most Important Terms and Conditions</a>” (foreign-currency mark-up 3.5% plus 18% GST on the fee; one issuer), live page. Accessed 15 Nov 2026.</li>
+          <li id="src-53">US list prices read 15 Nov 2026: RadioMaster, <a href="https://radiomasterrc.com/products/pocket-radio-controller-m2" target="_blank" rel="noopener noreferrer">Pocket Radio Controller M2</a> (US$71.50), and RaceDayQuads, a US retailer (<a href="https://www.racedayquads.com/" target="_blank" rel="noopener noreferrer">racedayquads.com</a>), for the DJI O4 Air Unit Pro (US$289). Accessed 15 Nov 2026.</li>
+          <li id="src-54">CBIC, “<a href="https://www.indiabudget.gov.in/doc/cen/cus1426.pdf" target="_blank" rel="noopener noreferrer">Baggage Rules, 2026</a>” (Notification 14/2026-Customs (N.T.)), in force 2 Feb 2026; “<a href="https://www.indiabudget.gov.in/doc/cen/cus1526.pdf" target="_blank" rel="noopener noreferrer">Customs Baggage (Declaration and Processing) Regulations, 2026</a>” (Notification 15/2026-Customs (N.T.)); and CBIC Circular 04/2026-Customs, 1 Feb 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-55">Directorate General of Civil Aviation, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Public-Notice-Cancellation-of-Registration.pdf" target="_blank" rel="noopener noreferrer">Initiation of Proceedings for Cancellation of Registration of UAS for False Declaration in Form D-2</a>”, public notice, 12 Aug 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-56">CBIC, <a href="https://taxinformation.cbic.gov.in/" target="_blank" rel="noopener noreferrer">Notification No. 26/2016-Customs</a> (baggage duty, heading 9803) and Notification No. 07/2025-Customs (social welfare surcharge exemption from 2 Feb 2025), via the CBIC tax information portal. Accessed 15 Nov 2026.</li>
+          <li id="src-57">US Federal Communications Commission, “<a href="https://docs.fcc.gov/public/attachments/DA-25-1086A1.txt" target="_blank" rel="noopener noreferrer">DA 25-1086: addition of UAS and UAS critical components produced abroad to the Covered List</a>”, 22 Dec 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-58">DJI, “<a href="https://www.dji.com/global/service/policy" target="_blank" rel="noopener noreferrer">After-Sales Service Policies</a>”, live page (“DJI does not provide global warranty”). Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+    <nav class="pager" aria-label="Previous and next chapter"></nav>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script src="should-you-build/should-you-build.model.js"></script>
+<script src="should-you-build/should-you-build.js"></script>
+</body>
+</html>

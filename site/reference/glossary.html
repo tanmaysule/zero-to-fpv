@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary · Zero to FPV</title>
+<meta name="description" content="Plain-English meanings for FPV drone words: LiPo, KV, ESC, ELRS, acro mode and more.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-page="glossary">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose" data-no-toc>
+      <header class="chapter-head">
+        <p class="kicker">Reference</p>
+        <h1>Glossary</h1>
+        <p class="lede">Every FPV word used in the guide, in plain English. Tap a dotted word in any chapter to see its meaning without leaving the page.</p>
+      </header>
+      <form class="search" role="search" id="glossary-filter-form">
+        <label class="visually-hidden" for="glossary-filter">Filter the glossary</label>
+        <input type="search" id="glossary-filter" placeholder="Filter terms, e.g. battery" autocomplete="off">
+        <p class="search__status" id="glossary-count" aria-live="polite"></p>
+      </form>
+      <dl class="glossary-list" id="glossary-list">
+        <div><dt>Loading the glossary…</dt><dd>This list needs JavaScript. Every term is also explained where it first appears in a chapter.</dd></div>
+      </dl>
+    </article>
+  </main>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+</footer>
+<script>
+(function () {
+  var list = document.getElementById('glossary-list'), input = document.getElementById('glossary-filter'), count = document.getElementById('glossary-count');
+  document.getElementById('glossary-filter-form').addEventListener('submit', function (e) { e.preventDefault(); });
+  function render() {
+    var g = FPV.data.glossary || {}, keys = Object.keys(g).sort(function (a, b) { return g[a].term.localeCompare(g[b].term, 'en-IN', { sensitivity: 'base' }); });
+    var course = (FPV.data.course && FPV.data.course.chapters) || [], titles = {};
+    course.forEach(function (c) { titles[c.id] = c; });
+    list.innerHTML = '';
+    keys.forEach(function (k) {
+      var t = g[k], row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+      row.id = 'term-' + k; row.setAttribute('data-text', (t.term + ' ' + t.def + ' ' + (t.aka || []).join(' ')).toLowerCase());
+      dt.textContent = t.term;
+      if (titles[t.source]) {
+        var a = document.createElement('a'); a.href = '../chapters/' + t.source + '.html'; a.textContent = 'Chapter ' + titles[t.source].order;
+        var sm = document.createElement('small'); sm.appendChild(a); dt.appendChild(sm);
+      }
+      dd.textContent = t.def;
+      row.appendChild(dt); row.appendChild(dd); list.appendChild(row);
+    });
+    filter();
+    if (location.hash) { var target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
+  }
+  function filter() {
+    var q = input.value.trim().toLowerCase(), shown = 0, rows = list.children;
+    for (var i = 0; i < rows.length; i++) { var hit = !q || rows[i].getAttribute('data-text').indexOf(q) >= 0; rows[i].hidden = !hit; if (hit) shown++; }
+    count.textContent = shown + ' term' + (shown === 1 ? '' : 's') + (q ? ' match “' + input.value.trim() + '”' : '');
+  }
+  input.addEventListener('input', filter);
+  render();
+  FPV.whenGlossaryReady(render);
+})();
+</script>
+</body>
+</html>

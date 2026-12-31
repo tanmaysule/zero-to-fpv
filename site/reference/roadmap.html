@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your roadmap · Zero to FPV</title>
+<meta name="description" content="A concrete plan from zero to a first scenic FPV flight in India: the simulator now, a whoop, your own sub-250 g build made on the bench while registration is suspended, first outdoor flights once you hold a UIN, then the scenic camera. With weeks, ₹ budgets, legal checks and checklists that remember your progress.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/js/widgets.js"></script>
+<script src="../assets/js/site.js"></script>
+</head>
+<body data-page="roadmap">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker"><span>Reference</span><span aria-hidden="true">·</span><span>The build path</span></p>
+        <h1>Your roadmap: from zero to your first scenic flight</h1>
+        <p class="lede">An honest plan for learning FPV by building, in India: the simulator now, a whoop, your own first quad built on the bench, then, once you hold a registration number, your first outdoor and scenic flights. With realistic weeks, ₹ budgets, the legal check before each step and checklists that remember your progress.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 30 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span></li>
+        </ul>
+        <div class="learn">
+          <p class="learn__title label">What you’ll get</p>
+          <ul>
+            <li>The five steps from zero to a scenic flight, in order, how long each takes, and the gate you pass before the next.</li>
+            <li>What you can do lawfully while drone registration is suspended, and which steps wait for a registration number.</li>
+            <li>What to buy at each step, what it costs in rupees, and what <em>not</em> to buy yet.</li>
+            <li>A checklist for every step that you can tick; it is saved in this browser.</li>
+          </ul>
+          <p class="learn__answers">Answers your questions: “Should I build one myself? How long would it take me to build one?”, “What does each option cost? How long would it take to learn, and to build one?” and “How long does it take to learn to fly?”</p>
+        </div>
+      </header>
+
+      <p class="status-note"><span class="badge badge--asof">v2 · Nov 2026</span><span>Revised on 27 November 2026 against the guide’s canonical facts. Prices are Indian shop prices read on 27 November 2026 unless a caption says 15 November. Laws, prices and stock change: check the dated notes before you act. This is a guide, not legal advice.</span></p>
+
+      <p>Picture the end first. A clear October morning, a green hillside you checked on the official map that day, a friend beside you as your spotter, goggles on, and a quad you soldered yourself lifting gently over the trees. This page is the route from today to that morning, one step at a time.</p>
+
+      <p>You have chosen to learn by building. That suits India: complete drones may not be imported, but parts may.<a class="cite" href="#src-1">[1]</a> So the path is a simulator, then a whoop bought from an Indian shop, then your own quad built from parts.</p>
+
+      <div class="callout callout--legal" role="note" id="flying-today">
+        <p class="callout__title">Read this first <span>Registration, 27 Nov 2026</span></p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India’s Drone Rules require every drone, even a 25 g whoop, to have a registration number (<a class="term" data-term="uin" href="glossary.html#term-uin">UIN</a>) before it flies, and they exempt no hobby drone (Rule 14).<a class="cite" href="#src-2">[2]</a> Since November 2025 DGCA has “temporarily suspended” registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026.<a class="cite" href="#src-3">[3]</a><a class="cite" href="#src-4">[4]</a> So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA’s drone page once a month, and fly only once you hold a UIN. Details: <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>.</p>
+        <p>So this roadmap does the work that raises no legal question first (the simulator, then building on the bench) and puts every outdoor flight behind a UIN. One door remains: an email to DGCA for “locally manufactured” nano drones. Its form is written for companies, and whether it accepts an individual’s home build is uncertain.<a class="cite" href="#src-3">[3]</a></p>
+      </div>
+
+      <h2 id="journey">The whole journey on one page</h2>
+      <p>Five steps, in this order. Each ends at a <a class="term" data-term="readiness-gate" href="glossary.html#term-readiness-gate">readiness gate</a>: a test you pass, plus the legal check for the next step. Steps 1 and 3 are lawful today. Step 2 indoors is legally unsettled. Steps 4 and 5 wait for a UIN.</p>
+
+      <figure class="figure" id="fig-roadmap">
+        <div class="figure__art">
+          <svg viewBox="0 0 400 436" role="img" aria-labelledby="fig-roadmap-t fig-roadmap-d">
+            <title id="fig-roadmap-t">The five steps of the build path</title>
+            <desc id="fig-roadmap-d">A vertical route with five stops: simulator and soldering, a whoop, building your own sub-250 g quad, first outdoor flights, and the scenic camera with a first trip. Diamond-shaped gates mark the tests between stops. A shaded band between step 3 and step 4 marks the registration gate: nothing flies outdoors until you hold a UIN.</desc>
+            <path d="M34 34 V 400" class="s-journey w-3 dashed" fill="none"/>
+            <circle cx="34" cy="34" r="16" class="f-paper s-journey" stroke-width="3"/>
+            <text x="34" y="40" text-anchor="middle" class="t-bold t-journey">1</text>
+            <text x="62" y="32" class="t-bold">Simulator and soldering</text>
+            <text x="62" y="51" class="t-small t-muted">Now, 4–8 weeks · ₹9,000–12,100</text>
+            <path d="M34 66 L44 76 L34 86 L24 76 Z" class="f-paper s-warn" stroke-width="2"/>
+            <text x="62" y="81" class="t-small t-muted">Gate: simulator drill test</text>
+            <circle cx="34" cy="118" r="16" class="f-paper s-journey" stroke-width="3"/>
+            <text x="34" y="124" text-anchor="middle" class="t-bold t-journey">2</text>
+            <text x="62" y="116" class="t-bold">Whoop (Aquila20 kit)</text>
+            <text x="62" y="135" class="t-small t-muted">After step 1 · ₹38,849</text>
+            <text x="62" y="153" class="t-small t-muted">Indoors: legally unsettled</text>
+            <circle cx="34" cy="196" r="16" class="f-paper s-journey" stroke-width="3"/>
+            <text x="34" y="202" text-anchor="middle" class="t-bold t-journey">3</text>
+            <text x="62" y="194" class="t-bold">Build your sub-250 g quad</text>
+            <text x="62" y="213" class="t-small t-muted">Any time after step 1 · ₹40,000–47,000</text>
+            <text x="62" y="231" class="t-small t-muted">Bench tests only, propellers off</text>
+            <rect x="8" y="250" width="384" height="38" rx="6" class="f-soft s-warn" stroke-width="2"/>
+            <path d="M34 259 L44 269 L34 279 L24 269 Z" class="f-paper s-warn" stroke-width="2"/>
+            <text x="62" y="275" class="t-bold">Gate: you hold a UIN</text>
+            <circle cx="34" cy="316" r="16" class="f-paper s-journey" stroke-width="3"/>
+            <text x="34" y="322" text-anchor="middle" class="t-bold t-journey">4</text>
+            <text x="62" y="314" class="t-bold">First outdoor flights</text>
+            <text x="62" y="333" class="t-small t-muted">Green zone, spotter, low and slow</text>
+            <path d="M34 348 L44 358 L34 368 L24 358 Z" class="f-paper s-warn" stroke-width="2"/>
+            <text x="62" y="363" class="t-small t-muted">Gate: 20+ packs + a local rehearsal</text>
+            <circle cx="34" cy="400" r="16" class="f-journey s-journey" stroke-width="3"/>
+            <text x="34" y="406" text-anchor="middle" class="t-bold f-paper">5</text>
+            <text x="62" y="398" class="t-bold">Scenic camera, first trip</text>
+            <text x="62" y="417" class="t-small t-muted">Below 2,000 m · Oct–Feb season</text>
+          </svg>
+        </div>
+        <figcaption><strong>Figure 1.</strong> The path at a glance. The diamonds are gates: you move on when you pass a test, not when a date arrives. The shaded gate is the registration number: nothing flies outdoors before it. Costs are what you spend at each step, from Indian shop prices on 27 November 2026.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>The five steps (₹, 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">When</th><th scope="col" class="num">₹ (about)</th><th scope="col">Today</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#phase-1">1. Simulator</a></th><td>Now, 4–8 weeks</td><td class="num">9,000–12,100</td><td>Lawful</td></tr>
+            <tr><th scope="row"><a href="#phase-2">2. Whoop</a></th><td>After step 1</td><td class="num">38,849</td><td>Indoors unsettled; outdoors needs a UIN</td></tr>
+            <tr><th scope="row"><a href="#phase-3">3. First build</a></th><td>Any time after step 1</td><td class="num">40,000–47,000</td><td>Build and bench-test: lawful. Flying: UIN</td></tr>
+            <tr><th scope="row"><a href="#phase-4">4. Outdoors</a></th><td>Once you hold a UIN</td><td class="num">spares</td><td>Needs a UIN</td></tr>
+            <tr><th scope="row"><a href="#phase-5">5. Scenic</a></th><td>Skill: months 6–12</td><td class="num">86,000–1.03 lakh</td><td>Needs a UIN</td></tr>
+            <tr><th scope="row">Steps 1–3</th><td></td><td class="num"><strong>88,000–1.02 lakh</strong></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The steps 1–3 total includes the whoop’s spare pack pair; step 5 costs less if you move motors, receiver and tools across. Full breakdown: <a href="../chapters/what-it-costs.html#short-answer">What it costs in ₹</a>.</p>
+
+      <p>“Steady” practice means five 30-minute simulator sessions a week, plus one or two real sessions of about eight <a class="term" data-term="pack" href="glossary.html#term-pack">packs</a> once you can fly. Experts suggest 5–20 hours in a simulator before a first real flight.<a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-6">[6]</a> After that the numbers are planning ranges: community reports run from about 25 to more than 150 packs before acro flying feels controlled.<a class="cite" href="#src-7">[7]</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Why the ranges are so wide</summary>
+        <div class="deeper__body">
+          <p>Nobody has measured how long FPV takes to learn. The simulator hours come from expert guides that agree with each other. The real-flight figures come from forum threads, where some pilots “fly like a god” in the simulator and still crash on their first real packs.<a class="cite" href="#src-7">[7]</a> Oscar Liang says getting truly confident “usually takes much longer” than the basics.<a class="cite" href="#src-8">[8]</a> The later milestones (smooth orbits, a first cinematic line, a first scenic flight) are our estimates, placed after the measured ones. Judge yourself by the gates, not the calendar.</p>
+          <p>Three things move you along faster than extra hours: short sessions on most days rather than one long one, sticking with the same rates and quad, and a friend who flies with you. The <a href="../chapters/learning-to-fly.html#how-long">Learning to fly</a> chapter explains why.</p>
+        </div>
+      </details>
+
+      <h2 id="waiting">While registration is suspended</h2>
+      <p>Registration has been shut for about a year, and nobody has said when it will reopen. Use the wait like this:</p>
+      <ul>
+        <li><strong>Lawful now:</strong> the simulator; soldering practice; buying a radio, goggles and parts in India; building your quad, weighing it and bench-testing it with the propellers off. That is all of steps 1 and 3.</li>
+        <li><strong>Your call, legally unsettled:</strong> flying the whoop indoors (step 2). If you would rather not, skip it: go from step 1 to step 3 and buy the whoop when registration reopens.</li>
+        <li><strong>Waits for a UIN:</strong> every outdoor flight, so steps 4 and 5. Buy the digital scenic camera only once a UIN looks realistic.</li>
+      </ul>
+      <p>Check DGCA’s home page on the first of every month.<a class="cite" href="#src-4">[4]</a> When your build is finished, write to drone.dgca@gov.in asking whether a home-built nano qualifies for registration, and keep the reply.<a class="cite" href="#src-3">[3]</a> If registration reopens, steps 2–4 unlock outdoors in green zones, in the same order. If it is still shut on 1 June 2027, this guide will review the plan; flying abroad under that country’s rules is one option.</p>
+
+      <h2 id="when">When could you get there?</h2>
+      <p>India’s seasons shape your calendar as much as your skill does. Heat waves come mainly from March to June, peaking in May,<a class="cite" href="#src-9">[9]</a> so summer flying means dawn sessions. The monsoon reaches Kerala around 1 June, covers the country by about 8 July and has left it by about 15 October,<a class="cite" href="#src-10">[10]</a> good months for the simulator and the bench. October to February is the main outdoor window across most of the plains.</p>
+
+      <figure class="widget" id="roadmap-when" aria-labelledby="roadmap-when-title">
+        <div class="widget__head"><p class="kicker">Interactive</p>
+          <p class="widget__title" id="roadmap-when-title">When could you reach each milestone?</p></div>
+        <p class="widget__fallback" data-fallback>Turn on JavaScript to try this. In short: on a steady plan started in November 2026, you would pass the simulator gates in December 2026 and finish your first build on the bench between January and March 2027. Your first whoop flight could come in December 2026 or January 2027 (indoors, which is legally unsettled; outdoors only once registration reopens). Your skill could be ready for your own build between February and May 2027 and for a scenic flight between May and November 2027. But every outdoor milestone waits for a UIN, and the season then puts the scenic trip in October 2027 to February 2028 at the earliest.</p>
+        <figcaption>Try: pick a month in “Suppose registration reopens in” and watch the outdoor milestones move; then change the start month to June. Registration of drones without a type certificate has been suspended since November 2025 (still so on 27 November 2026): every outdoor milestone waits for a UIN, however fast you learn. The ranges come from our learning-timeline research (the build date is our estimate from the parts calendar). They are not promises, and they leave out delivery times and however long DGCA takes to issue a UIN. In the north Indian plains, December–January fog can close the winter window; October and February–March are better there.</figcaption>
+      </figure>
+
+      <h2 id="phase-1">Step 1: the simulator, now (about 4–8 weeks)</h2>
+      <p>A <a class="term" data-term="simulator" href="glossary.html#term-simulator">simulator</a> is a computer or phone program in which you fly a virtual drone with the real radio you will use later. It is the cheapest place to crash, it needs no permission, and the radio stays with you for years. Hours do not turn one-to-one into real skill, so you move on when you pass a test, not when a timer runs out.<a class="cite" href="#src-11">[11]</a></p>
+
+      <ol class="timeline">
+        <li><p class="timeline__when">Week 0</p><p><strong>Set up.</strong> Plug the radio in by USB and choose <a class="term" data-term="usb-joystick-mode" href="glossary.html#term-usb-joystick-mode">joystick mode</a>. Put arm and reset on switches,<a class="cite" href="#src-11">[11]</a> and set the camera angle to 10–15°.<a class="cite" href="#src-12">[12]</a></p></li>
+        <li><p class="timeline__when">Weeks 1–2</p><p><strong>Hands and throttle, then first acro.</strong> Hover and land in self-level (<a class="term" data-term="angle-mode" href="glossary.html#term-angle-mode">Angle</a>) mode, then switch to <a class="term" data-term="acro-mode" href="glossary.html#term-acro-mode">acro</a>: straight lines, gentle turns, a 20 m out-and-back.</p></li>
+        <li><p class="timeline__when">Weeks 3–5</p><p><strong>Circuits, orbits, figure-eights, gates.</strong> Oscar Liang’s classic exercises, and all of them work in a simulator.<a class="cite" href="#src-13">[13]</a></p></li>
+        <li><p class="timeline__when">Weeks 6–7</p><p><strong>Your path, and when things go wrong.</strong> Fly a whoop on an indoor map and a 3-inch outdoors; recover from tumbles; fly your circuits again with wind on.</p></li>
+        <li><p class="timeline__when">Week 8</p><p><strong>Readiness test.</strong> Three 3-minute flights in a row without a crash, using the rates, switches and camera angle you will use on the real whoop.</p></li>
+      </ol>
+
+      <p>Five 25–30-minute sessions a week add up to about 17 hours over eight weeks, inside the 5–20 hours experts suggest.<a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-6">[6]</a> Pass the test sooner and move on sooner. The pass marks are our proposals; no official standard exists. The full plan is in <a href="../chapters/learning-to-fly.html#sim-weeks">Learning to fly</a>.</p>
+      <p><strong>Alongside:</strong> 3–6 hours of soldering practice on scrap wire (plan in <a href="../chapters/your-first-build.html#practice">Your first build</a>), and an evening with <a href="../chapters/indian-drone-law.html">Indian drone law</a>.</p>
+
+      <h3 id="p1-buy" data-toc-skip>Buy now</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Step 1 shopping list (₹ incl. GST, 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Our pick</th><th scope="col" class="num">₹</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Radio</th><td>RadioMaster Pocket, ExpressLRS (<a class="term" data-term="elrs" href="glossary.html#term-elrs">ELRS</a>) version: Indian Robo Store (in stock 27 Nov)<a class="cite" href="#src-14">[14]</a> to Robocraze<a class="cite" href="#src-15">[15]</a></td><td class="num">7,504–<br>10,559</td></tr>
+            <tr><th scope="row">Radio cells</th><td>Two 18650 cells (the Pocket takes them)<a class="cite" href="#src-15">[15]</a></td><td class="num">600–650</td></tr>
+            <tr><th scope="row">Simulator, gaming PC or Apple M1+</th><td>Liftoff (needs a separate graphics card on Windows; Intel built-in graphics are not supported)<a class="cite" href="#src-16">[16]</a></td><td class="num">899</td></tr>
+            <tr><th scope="row">Simulator, ordinary laptop</th><td>The Zone, built to run on laptop graphics,<a class="cite" href="#src-17">[17]</a> or WebFPV in a browser<a class="cite" href="#src-18">[18]</a></td><td class="num">650 or free</td></tr>
+            <tr><th scope="row">Simulator, Android phone</th><td>VelociDrone Mobile<a class="cite" href="#src-19">[19]</a> or the free FPV.SkyDive<a class="cite" href="#src-20">[20]</a></td><td class="num">850 or free</td></tr>
+            <tr><th scope="row">Step total</th><td>Radio, cells and Liftoff</td><td class="num"><strong>9,000–<br>12,100</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Steam refunds a game within 14 days of purchase if you have played it for under two hours, so you can test whether your computer copes.<a class="cite" href="#src-21">[21]</a> <strong>Running cost:</strong> none. Simulator crashes are free.</p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Tip <span>Keep the radio on ELRS 3.x</span></p>
+        <p>ExpressLRS 4.x (4.0 in February 2026; 4.1.0 is the latest) will not bind to 3.x.<a class="cite" href="#src-22">[22]</a> Most current whoops and kit radios ship on 3.x (BetaFPV whoops on 3.5.6; the Aquila20 on ELRS 3).<a class="cite" href="#src-23">[23]</a> Keep every device, your Pocket included, on 3.x until all of them can move together.</p>
+      </div>
+
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Don’t buy yet</p>
+        <p>Any drone, goggles or build parts: not before the week-8 test. (Step 1 needs no registration, map check or permission.) Avoid a starter kit whose radio uses a toy or FrSky protocol. A gamepad is fine for a first taste, but not for training: its sticks are less precise and spring back to the centre.<a class="cite" href="#src-11">[11]</a></p>
+      </div>
+
+      <p><strong>Move on when</strong> you pass the week-8 test, you can find arm, disarm, the Angle “bailout” switch and turtle mode without looking, and you <a class="term" data-term="disarm" href="glossary.html#term-disarm">disarm</a> before every reset, every time.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 20 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/fpv-simulator/" target="_blank" rel="noopener noreferrer">The Best FPV Drone Simulators: Complete Round-Up</a></p>
+        <p class="link-card__meta">Oscar Liang · Published Aug 2026, updated Oct 2026</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>The most current overview of every simulator, how to connect your radio, and what to practise.</dd></div>
+          <div><dt>Look for</dt><dd>The sections on what to practise in a simulator, and on why real flying feels harder.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>US dollar prices (Steam charges Indians roughly half), affiliate links, and little on laptops without a graphics card. Use our table above for Indian prices.</dd></div>
+        </dl>
+      </article>
+
+      <div class="checklist" data-component="checklist" id="check-phase-1">
+        <p class="checklist__title">Step 1 checklist: simulator</p>
+        <ul>
+          <li><label><input type="checkbox"> ELRS radio bought from an Indian shop, kept on ELRS 3.x</label></li>
+          <li><label><input type="checkbox"> Simulator running smoothly (never below 30 frames a second)</label></li>
+          <li><label><input type="checkbox"> Radio works as a USB joystick; camera angle set to 10–15°</label></li>
+          <li><label><input type="checkbox"> Practising five days a week, 25–30 minutes a session</label></li>
+          <li><label><input type="checkbox"> I disarm before every reset, every time</label></li>
+          <li><label><input type="checkbox"> Week-8 test passed: three 3-minute flights in a row, no crash</label></li>
+          <li><label><input type="checkbox"> Arm, disarm, Angle and turtle switches found by feel, 20 out of 20</label></li>
+          <li><label><input type="checkbox"> 3–6 hours of soldering practice on scrap wire</label></li>
+          <li><label><input type="checkbox"> Read Indian drone law; checked DGCA’s home page this month</label></li>
+        </ul>
+      </div>
+
+      <h2 id="phase-2">Step 2: the whoop, your first real flights</h2>
+      <p>A <a class="term" data-term="tiny-whoop" href="glossary.html#term-tiny-whoop">whoop</a> is a small ready-made drone with its propellers inside protective rings. Our pick, the BetaFPV Aquila20 FPV Kit, weighs about 120 g with its battery,<a class="cite" href="#src-23">[23]</a> well inside India’s lightest class, <a class="term" data-term="nano-drone" href="glossary.html#term-nano-drone">nano</a> (250 g or less).<a class="cite" href="#src-2">[2]</a> Experts put a learner’s first real packs on a ducted whoop,<a class="cite" href="#src-24">[24]</a> and Oscar Liang recommends that most complete beginners start smaller than a 5-inch, calling tiny whoops “an excellent way to build confidence”.<a class="cite" href="#src-5">[5]</a></p>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>Where you may fly the whoop</span></p>
+        <ul>
+          <li><strong>Outdoors: only with a UIN.</strong> As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.<a class="cite" href="#src-3">[3]</a> More in <a href="#flying-today">Read this first</a>.</li>
+          <li><strong>Indoors is legally unsettled.</strong> The Rules cover any drone operated “in or over India” and have no indoor exemption (the old nano indoor exemption was repealed in 2021); DGCA has said nothing.<a class="cite" href="#src-2">[2]</a> If you choose to fly the whoop indoors before registration reopens, keep to a large clear room on premises you control, with nobody in the flight area. That is your judgement on an unsettled point, not something this guide calls lawful.</li>
+          <li><strong>If you will not fly on an unsettled footing,</strong> do not buy the whoop yet: stay in the simulator, start step 3, and buy it when registration reopens.</li>
+        </ul>
+      </div>
+
+      <p><strong>Before the first power-up:</strong> set the video transmitter to 25 mW on channels B2–B7 (it ships on Band B; B1 and B8 are edge channels);<a class="cite" href="#src-25">[25]</a> bind its ELRS 3 receiver to your Pocket; and, with the propellers off, switch the radio off and write down what the whoop does, because its failsafe is not documented.<a class="cite" href="#src-23">[23]</a> Flying indoors is harder than it looks,<a class="cite" href="#src-26">[26]</a> so give yourself the biggest clear room you can.</p>
+
+      <h3 id="p2-flights" data-toc-skip>Your first 30 flights</h3>
+      <ol class="timeline">
+        <li><p class="timeline__when">Flights 1–5</p><p><strong>By eye, in N mode</strong> (altitude hold). Eyes on the drone (no goggles), a helper beside you. <em>Pass:</em> ten hops-and-landings in a row, a steady hover facing all four ways, and an out-and-back by eye.</p></li>
+        <li><p class="timeline__when">Flights 6–12</p><p><strong>Goggles on, in S mode.</strong> Camera at 10–15°, a helper beside you. <em>Pass:</em> five out-and-backs in a row through the goggles without touching down.</p></li>
+        <li><p class="timeline__when">Flights 13–20</p><p><strong>M mode (no assists) for acro,</strong> with N on a switch as your bailout. <em>Pass:</em> circuits and figure-eights both ways, and spot landings.</p></li>
+        <li><p class="timeline__when">Flights 21–30</p><p><strong>A gate course in your large room, in M mode;</strong> open ground only once the whoop has a UIN. <em>Pass:</em> orbit a pole keeping it centred, the video-loss drill, and landing by eye with the goggles off.</p></li>
+      </ol>
+      <p>Pass marks are our proposals; repeat a block until you pass it. The drills follow Oscar Liang’s exercise ladder<a class="cite" href="#src-13">[13]</a> and a US model-flying club’s rule that novices fly by eye before goggles, with a spotter for every goggle flight.<a class="cite" href="#src-27">[27]</a> Details: <a href="../chapters/learning-to-fly.html#first-30">Learning to fly</a> and <a href="../chapters/first-flights-and-safety.html#first-hover">Day one, safety and keeping it flying</a>.</p>
+
+      <h3 id="p2-buy" data-toc-skip>Buy now</h3>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Step 2 shopping list (₹ incl. GST, 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Found in India</th><th scope="col" class="num">₹</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Whoop kit</th><td>BetaFPV Aquila20 FPV Kit: drone about 120 g, VR04 analog goggles, LiteRadio, 2S packs. Zbotic, in stock<a class="cite" href="#src-28">[28]</a></td><td class="num">38,849</td></tr>
+            <tr><th scope="row">Spare 2S pack pair</th><td>Out of stock; buy when it returns<a class="cite" href="#src-28">[28]</a></td><td class="num">3,415</td></tr>
+            <tr><th scope="row">Step total</th><td>With the spare pair: 42,264</td><td class="num"><strong>38,849</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Why this kit:</strong> it was the only complete whoop-class set in stock in India on 27 November 2026; its VR04 goggles carry over to your first build; its ELRS 3 receiver binds to your Pocket. <strong>Against it:</strong> no Betaflight, proprietary 2S packs (out of stock), it needs a big room, and its LiteRadio duplicates your Pocket.<a class="cite" href="#src-29">[29]</a></p>
+      <p>Like any imported drone, it may never be registrable: DGCA cancels UINs of drones imported without DGFT authorisation.<a class="cite" href="#src-30">[30]</a> Keep the GST invoice and ask the shop for its DGFT import authorisation. You cannot import a whoop yourself: it is a complete drone.<a class="cite" href="#src-1">[1]</a> Makers such as BetaFPV and RadioMaster won’t post LiPos to India,<a class="cite" href="#src-31">[31]</a> so spare packs come from Indian shops.</p>
+
+      <div class="callout callout--tip" role="note">
+        <p class="callout__title">Tip <span>The switch rule</span></p>
+        <p>If, when you buy, an Air65 II or Air75 II, its 1S packs, a 1S charger and analog goggles are all in stock at Indian shops, buy that set instead. At a similar total it is the better indoor trainer: smaller, and it runs Betaflight. Compare them in <a href="../chapters/choosing-your-path.html#ready-made">Choosing your path</a>.</p>
+      </div>
+
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Don’t buy yet</p>
+        <p>DJI goggles or air units, a GPS module, or a second whoop. One whoop, flown a lot, teaches more than three.</p>
+      </div>
+
+      <div class="myth" role="note">
+        <p class="myth__head">Myth vs reality</p>
+        <div class="myth__pair">
+          <div class="myth__side myth__side--myth"><p class="myth__label">Myth</p><p>“Ten hours in the simulator and I’m ready for my own quad.”</p></div>
+          <div class="myth__side myth__side--real"><p class="myth__label">Reality</p><p>A simulator leaves out wind, real video glitches and nerves.<a class="cite" href="#src-11">[11]</a> Expect plenty of crashes on something small and cheap first; an older version of Oscar Liang’s guide put it at 100 or more before a premium quad, a rule of thumb he no longer states.<a class="cite" href="#src-5">[5]</a> That is what the whoop is for.</p></div>
+        </div>
+      </div>
+
+      <p><strong>Move on to your own quad when</strong> you have passed the whole first-30 ladder and the emergency drills: disarming at every crash, the right response when the video drops, and landing by eye with the goggles off. Fly the same drills on a 3-inch model in the simulator before you fly the real one.</p>
+
+      <div class="checklist" data-component="checklist" id="check-phase-2">
+        <p class="checklist__title">Step 2 checklist: the whoop</p>
+        <ul>
+          <li><label><input type="checkbox"> Checked DGCA’s drone notices: outdoors only once my whoop has a UIN; indoors, I have read why it is legally unsettled and decided knowingly</label></li>
+          <li><label><input type="checkbox"> Bought in India with a GST invoice; asked the shop for its DGFT import authorisation</label></li>
+          <li><label><input type="checkbox"> Whoop bound to my Pocket; both on ELRS 3.x</label></li>
+          <li><label><input type="checkbox"> Video at 25 mW on B2–B7 (inside 5,725–5,875 MHz)</label></li>
+          <li><label><input type="checkbox"> Failsafe tested with props off: switched the radio off and wrote down what the whoop does</label></li>
+          <li><label><input type="checkbox"> Flights 1–5 passed by eye in N mode</label></li>
+          <li><label><input type="checkbox"> Flights 6–30 passed in goggles, in S then M mode</label></li>
+          <li><label><input type="checkbox"> Emergency drills passed: disarm, video loss, goggles-off landing</label></li>
+        </ul>
+      </div>
+
+      <h2 id="phase-3">Step 3: build your own quad (now; fly it later)</h2>
+      <p>Building is careful assembly plus one craft skill, soldering. Do it for the learning, not to save money: Oscar Liang found a ready-made 5-inch slightly cheaper than building a similar parts list.<a class="cite" href="#src-32">[32]</a> What you gain is the ability to fix anything you break. It is also the one big step you can finish lawfully while registration is suspended: making a drone needs no certificate, and bench tests with the propellers off are not flights.<a class="cite" href="#src-2">[2]</a></p>
+      <p><strong>How long.</strong> A first 3-inch all-in-one build takes about 3–7 hours at the bench plus debugging; it is fiddlier than a 5-inch (about 8–20 hours), so allow a weekend. On the calendar: about 2–4 weeks if every part is in Indian stock, 2–7.5 weeks with express imports, 3–11 weeks by post. These are our estimates; details in <a href="../chapters/should-you-build.html#time">Should you build?</a> Start any time after step 1; the monsoon months suit bench work.</p>
+
+      <h3 id="p3-which" data-toc-skip>Which build</h3>
+      <p><strong>Our default first build is a sub-250 g 3-inch analog quad</strong> (Build B in our sub-250 research): about ₹31,000–32,000 of parts and about 214 g with its 4S 850 mAh pack. That keeps it a nano drone, if it weighs 250 g or less with the pack you fly. As a nano it needs no type certificate, no pilot certificate and no third-party insurance, and flying it in goggles is not prohibited; it still needs a UIN.<a class="cite" href="#src-2">[2]</a> While registration is suspended, the money sunk into a quad that cannot fly should be small.</p>
+      <p>It is harder to build than a 5-inch: small pads, an <a class="term" data-term="aio" href="glossary.html#term-aio">all-in-one board</a> and a 250 g weight limit. So solder on scrap wire first, and use a fine-tip iron and a <a class="term" data-term="smoke-stopper" href="glossary.html#term-smoke-stopper">smoke stopper</a> set to 1 A.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Build B, sub-250 g 3-inch analog (₹ incl. GST, 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Part</th><th scope="col">Pick</th><th scope="col" class="num">₹</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Frame</th><td>HSKRC 3-inch 140 mm, Robu (confirm 25.5 mm stack and 9×9 mm motor holes)<a class="cite" href="#src-33">[33]</a></td><td class="num">1,261</td></tr>
+            <tr><th scope="row">Motors ×4</th><td>RCINPOWER GTS V3 1404 3850 KV<a class="cite" href="#src-34">[34]</a></td><td class="num">7,145</td></tr>
+            <tr><th scope="row">Flight controller + ESC</th><td>SpeedyBee F405 AIO V2 35A, TujoRC<a class="cite" href="#src-35">[35]</a></td><td class="num">9,499</td></tr>
+            <tr><th scope="row">FPV camera</th><td>1200 TVL, 2.1 mm<a class="cite" href="#src-36">[36]</a></td><td class="num">1,543</td></tr>
+            <tr><th scope="row">Video transmitter</th><td>HGLRC Zeus, <strong>set to 25 mW</strong><a class="cite" href="#src-37">[37]</a></td><td class="num">3,843</td></tr>
+            <tr><th scope="row">Receiver</th><td>SpeedyBee Nano ELRS<a class="cite" href="#src-38">[38]</a></td><td class="num">1,399</td></tr>
+            <tr><th scope="row">Batteries ×2</th><td>Tattu R-Line V5 4S 850 mAh, XT30<a class="cite" href="#src-39">[39]</a></td><td class="num">4,598</td></tr>
+            <tr><th scope="row">Props, antenna, small parts</th><td>3 sets of 3-inch props, a 5.8 GHz antenna, plug, strap, screws (estimate)</td><td class="num">1,500–1,800</td></tr>
+            <tr><th scope="row">Total</th><td>About 214 g flying weight</td><td class="num"><strong>31,000–<br>32,000</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Few light 3-inch frames or props were in Indian stock on 27 November, so import a missing item one part at a time. Ask the shop about fit before you pay. The full list, with weights and the voltage traps, is in <a href="../chapters/should-you-build.html#default-build">Should you build?</a></p>
+
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> The 5-inch alternative</summary>
+        <div class="deeper__body">
+          <p>A 5-inch is easier to build (big pads, best documented), and every part was in Indian stock on 27 November. Analog parts cost about ₹29,800–34,500 and the digital version about ₹57,200. Both weigh about 550–576 g with a battery,<a class="cite" href="#src-40">[40]</a><a class="cite" href="#src-41">[41]</a> which makes them <a class="term" data-term="micro-drone" href="glossary.html#term-micro-drone">micro</a> drones. For fun, a micro needs no pilot certificate, but it needs a type certificate unless it is a “model” flown within visual line of sight. Goggles alone fail the “model” condition (probable); goggles plus a spotter is unsettled. The Rules require third-party insurance for micro drones (Rule 44); we found no enforcement against hobbyists.<a class="cite" href="#src-2">[2]</a></p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>5-inch analog, from Indian shops (₹ incl. GST, 15 Nov 2026)</caption>
+              <thead><tr><th scope="col">Part</th><th scope="col">Pick</th><th scope="col" class="num">₹</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Frame</th><td>TBS Source One V6<a class="cite" href="#src-42">[42]</a></td><td class="num">3,999</td></tr>
+                <tr><th scope="row"><a class="term" data-term="stack" href="glossary.html#term-stack">Stack</a> (FC + ESC)</th><td>GEPRC Taker F405 60A V2<a class="cite" href="#src-43">[43]</a></td><td class="num">7,499</td></tr>
+                <tr><th scope="row">Motors ×4</th><td>iFlight XING-E Pro 2207 1800 KV<a class="cite" href="#src-44">[44]</a></td><td class="num">6,300</td></tr>
+                <tr><th scope="row">Video transmitter</th><td>HGLRC Zeus 800 mW<a class="cite" href="#src-37">[37]</a></td><td class="num">3,799</td></tr>
+                <tr><th scope="row">FPV camera</th><td>1200 TVL, 2.1 mm<a class="cite" href="#src-36">[36]</a></td><td class="num">1,543</td></tr>
+                <tr><th scope="row">Receiver</th><td>SpeedyBee Nano ELRS<a class="cite" href="#src-38">[38]</a></td><td class="num">1,399</td></tr>
+                <tr><th scope="row">Battery</th><td>Tattu R-Line 1200 mAh 6S<a class="cite" href="#src-45">[45]</a></td><td class="num">3,999</td></tr>
+                <tr><th scope="row">Props</th><td>HQProp 5X5V1S ×4<a class="cite" href="#src-46">[46]</a></td><td class="num">349</td></tr>
+                <tr><th scope="row">Small parts</th><td>Antenna, strap, capacitor, plug, wire (estimate)</td><td class="num">950</td></tr>
+                <tr><th scope="row">Total</th><td>One battery; 34,500 with a second battery and two prop sets</td><td class="num"><strong>29,800</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Compare both in <a href="../chapters/should-you-build.html#five-inch">Should you build?</a> and <a href="../chapters/choosing-your-path.html#five-inch">Choosing your path</a>.</p>
+          <article class="link-card">
+            <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 15 min</span></p>
+            <p class="link-card__title"><a href="https://oscarliang.com/cheapest-fpv-drone-build/" target="_blank" rel="noopener noreferrer">The Cheapest 5″ FPV Drone Build in 2026 – The $100 Budget Build Is No More</a></p>
+            <p class="link-card__meta">Oscar Liang · Published Oct 2026</p>
+            <dl class="link-card__notes">
+              <div><dt>Why</dt><dd>Current 5-inch parts lists, what each part does, and an honest comparison of building against buying ready-made.</dd></div>
+              <div><dt>Look for</dt><dd>Why each part was chosen, and the note on when a ready-made quad wins.</dd></div>
+              <div class="caveat"><dt>Caveat</dt><dd>US prices and affiliate links, nothing on Indian stock, and a 5-inch, which is our alternative, not the default.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </details>
+
+      <h3 id="p3-tools" data-toc-skip>Tools, charger and safety kit</h3>
+      <ul>
+        <li><strong>A temperature-controlled soldering iron</strong> with a fine tip for the small pads, such as a Yihua 908D (65 W) at ₹2,150.<a class="cite" href="#src-47">[47]</a> Avoid the ₹89–434 irons without temperature control sold for household repairs.<a class="cite" href="#src-48">[48]</a></li>
+        <li><strong>Leaded solder, flux and a <a class="term" data-term="multimeter" href="glossary.html#term-multimeter">multimeter</a></strong> with a continuity beeper (about ₹840).<a class="cite" href="#src-48">[48]</a></li>
+        <li><strong>A smoke stopper</strong>, the VIFLY ShortSaver 2 at ₹1,399, which cuts the power if you have made a short circuit.<a class="cite" href="#src-49">[49]</a> Set it to 1 A for a 3-inch all-in-one board.</li>
+        <li><strong>A charger with a 4S <a class="term" data-term="lihv" href="glossary.html#term-lihv">LiHV</a> mode</strong>: a HOTA T6 at ₹3,399 (needs a separate power supply) or a SkyRC B6AC Neo at ₹5,499 (plugs into the wall).<a class="cite" href="#src-50">[50]</a> Add a fire-resistant LiPo bag. Charging safely at home is in <a href="../chapters/power-and-batteries.html#charging">Power and batteries</a>.</li>
+      </ul>
+      <p>A sensible tool kit costs about ₹5,900 (bare minimum) to ₹9,650 (recommended), our sum of in-stock items in November 2026.<a class="cite" href="#src-47">[47]</a><a class="cite" href="#src-48">[48]</a><a class="cite" href="#src-49">[49]</a> With parts and a charger, <strong>step 3 costs about ₹40,000–47,000</strong>, plus a LiPo bag.</p>
+
+      <h3 id="p3-power-up" data-toc-skip>The first power-up, and after</h3>
+      <ol class="steps">
+        <li><p class="steps__title">Inspect every joint.</p><p>Look for bridges between pads and for dull, lumpy joints.</p></li>
+        <li><p class="steps__title">Test the battery lead with the multimeter.</p><p>A short beep that stops is the capacitor charging. A continuous beep means a short circuit: do not connect a battery.<a class="cite" href="#src-51">[51]</a></p></li>
+        <li><p class="steps__title">Take the propellers off.</p><p>They stay off for every test on the bench.</p></li>
+        <li><p class="steps__title">Power up through the smoke stopper.</p><p>Never power the video transmitter without its antenna: that can destroy it within seconds.<a class="cite" href="#src-52">[52]</a> Set it to 25 mW on a lawful channel: A2–A7, B2–B7, F1–F7 or R4–R6; never R1, R2, R7, R8, F8 or band E.<a class="cite" href="#src-25">[25]</a></p></li>
+        <li><p class="steps__title">Weigh it with the pack you will fly.</p><p>On a 1 g scale it must stay at or under 250 g (about 214 g expected).</p></li>
+        <li><p class="steps__title">Write to DGCA.</p><p>Ask drone.dgca@gov.in whether a home-built nano qualifies for registration, and keep the reply.<a class="cite" href="#src-3">[3]</a> <strong>No flight before a UIN.</strong></p></li>
+      </ol>
+      <p>The build, step by step, is in <a href="../chapters/your-first-build.html">Your first build</a>; a printable power-up checklist is in the <a href="field-cards.html#first-power-up">Field cards</a>.</p>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal check before you fly your build</p>
+        <ul>
+          <li><strong>No flight before a UIN.</strong> Registration is suspended (see <a href="#flying-today">Read this first</a>).<a class="cite" href="#src-3">[3]</a></li>
+          <li><strong>It is a nano drone if it weighs 250 g or less</strong> with the pack you fly (Build B: about 214 g). A nano needs no type certificate, no pilot certificate and no third-party insurance, but it still needs a UIN, the zone map, local orders and accident reporting.<a class="cite" href="#src-2">[2]</a></li>
+          <li><strong>Goggles.</strong> A nano has no line-of-sight condition, so goggle flying is not prohibited; a spotter is still the default. Line of sight applies to drones over 250 g. See <a href="../chapters/indian-drone-law.html#goggles">Goggles and line of sight</a>.</li>
+          <li><strong>The 5-inch alternative</strong> is a micro drone, with stricter rules: see its box above.</li>
+          <li><strong>After registration.</strong> Swapping the flight controller or the radio (the “remote pilot station”) means updating its serial number within 7 days or before the next flight, whichever is earlier.<a class="cite" href="#src-2">[2]</a></li>
+          <li><strong>Parts and radios.</strong> Parts may be imported (duty applies);<a class="cite" href="#src-1">[1]</a> a friend should carry a few loose parts, never a full set for one drone. Since 23 June 2026, owning radio gear needs an authorisation or an exemption; licence-free gear used within India’s limits (2.4 GHz control, 25 mW video) is exempt. Prefer models with Indian ETA.<a class="cite" href="#src-53">[53]</a> See <a href="../chapters/buying-and-importing.html">Buying and importing</a>.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Don’t buy yet</p>
+        <p>DJI goggles and an O4 air unit (they come in step 5), a GPS module, long-range antennas, a 7-inch frame or an action camera. A portable soldering iron (₹6,499–7,402 in India) is pleasant but not needed.<a class="cite" href="#src-49">[49]</a><a class="cite" href="#src-54">[54]</a></p>
+      </div>
+
+      <div class="checklist" data-component="checklist" id="check-phase-3">
+        <p class="checklist__title">Step 3 checklist: your first build</p>
+        <ul>
+          <li><label><input type="checkbox"> Tool kit ready: temperature-controlled iron with a fine tip, smoke stopper set to 1 A</label></li>
+          <li><label><input type="checkbox"> 3–6 hours of soldering practice done</label></li>
+          <li><label><input type="checkbox"> Frame’s stack and motor holes confirmed; frame and props in stock or imported singly</label></li>
+          <li><label><input type="checkbox"> 4S LiHV charger and LiPo bag ready; charging place chosen</label></li>
+          <li><label><input type="checkbox"> Built; joints inspected; continuity test passed</label></li>
+          <li><label><input type="checkbox"> First power-up through the smoke stopper, props off, antenna fitted, video at 25 mW</label></li>
+          <li><label><input type="checkbox"> Radio bound; motor directions and failsafe checked on the bench</label></li>
+          <li><label><input type="checkbox"> Weighed with the pack I will fly: 250 g or less (about 214 g expected)</label></li>
+          <li><label><input type="checkbox"> Wrote to DGCA about registering a home-built nano; reply kept</label></li>
+        </ul>
+      </div>
+
+      <h2 id="phase-4">Step 4: first outdoor flights (only with a UIN)</h2>
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal <span>This step waits for a UIN</span></p>
+        <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled. Until you hold a UIN, fly a 3-inch model in the simulator and keep your build bench-ready. More in <a href="#flying-today">Read this first</a>.</p>
+      </div>
+      <p>Your own quad is a different animal. A 120 g Aquila20 at 3 m/s carries about 0.5 joules; your 214 g 3-inch at 25 m/s carries about 67 joules, over 100 times more (a 650 g 5-inch at 30 m/s: about 290 joules; our arithmetic, with assumed speeds). So: a green zone, the map checked that day, the landowner’s permission, a spotter, the quad in sight, Angle mode, low and slow, with people well away.</p>
+      <p><strong>Before the first flight</strong>, prove the <a class="term" data-term="failsafe" href="glossary.html#term-failsafe">failsafe</a> on this quad: props off, arm, switch the radio off, and the motors must stop within about two seconds (Betaflight’s default stops them 1.5 s after the last good signal, and the quad falls).<a class="cite" href="#src-55">[55]</a> For distances, a US club rule is a useful guide (not Indian law): for models up to 2 lb (907 g), stay 25 ft from spectators and 50 ft from vehicles and buildings.<a class="cite" href="#src-27">[27]</a></p>
+      <p><strong>Then climb the ladder again, bigger:</strong></p>
+      <ul>
+        <li>Repeat the whoop drills with distances doubled or tripled.</li>
+        <li>Fly circuits in a light wind and note how much more battery the upwind legs use.</li>
+        <li>Hold a chosen height band for a whole pack, well below the legal ceiling.</li>
+        <li>Learn the video-loss rule: as a beginner, near people or in tight spaces, disarm; punch out only over open ground.<a class="cite" href="#src-56">[56]</a></li>
+        <li>Work out what share of the battery an out-and-back uses, and write down your turn-back rule.</li>
+        <li>Rehearse your scenic line three times on a local field that looks similar.</li>
+      </ul>
+      <p>Plan this step for the October–February season. In the hot months fly at dawn; in the monsoon, go back to the simulator and the bench.</p>
+
+      <h3 id="p4-buy" data-toc-skip>Buy now</h3>
+      <ul>
+        <li><strong>Two more Tattu R-Line V5 4S 850 mAh packs</strong>, ₹4,598 for the pair.<a class="cite" href="#src-39">[39]</a></li>
+        <li><strong>A field kit</strong>: prop sets, straps, XT30 plugs, a spare video antenna and receiver antenna, and a box of screws. A 5-inch kit costs about ₹5,730–7,450;<a class="cite" href="#src-57">[57]</a><a class="cite" href="#src-58">[58]</a><a class="cite" href="#src-59">[59]</a> a 3-inch kit costs less (not priced).</li>
+      </ul>
+
+      <div class="callout callout--money" role="note">
+        <p class="callout__title">Don’t buy yet</p>
+        <p>Long-range gear, a 7-inch or a GPS module. GPS Rescue needs many tests before you trust it: it can head the wrong way at first, and strong headwinds can defeat it.<a class="cite" href="#src-60">[60]</a></p>
+      </div>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal check before every field session</p>
+        <ul>
+          <li>Your UIN. Then the <a class="term" data-term="digitalsky" href="glossary.html#term-digitalsky">DigitalSky</a> map for that spot, that day: green zones need no permission up to 400 ft (120 m), or 200 ft (60 m) 8–12 km from an airport.<a class="cite" href="#src-61">[61]</a><a class="cite" href="#src-2">[2]</a></li>
+          <li>Local police orders: Mumbai’s current order bans drones city-wide from 14 November to 13 December 2026.<a class="cite" href="#src-62">[62]</a> Then the landowner’s permission and a spotter. See <a href="../chapters/where-you-can-fly.html#four-checks">Where you can fly</a>.</li>
+          <li>Flying in a red or yellow zone without permission is a cognizable offence,<a class="cite" href="#src-2">[2]</a> and wilfully flying so as to endanger people or property can bring up to 2 years in prison, a fine of up to ₹1 crore, or both.<a class="cite" href="#src-63">[63]</a></li>
+          <li>A crash with serious damage, or a lost drone, is an accident: report it to DGCA within 48 hours, nano included.<a class="cite" href="#src-2">[2]</a> The reporting route since eGCA is unclear; see <a href="../chapters/indian-drone-law.html">Indian drone law</a>.</li>
+        </ul>
+      </div>
+
+      <p><strong>Move on to a scenic site when</strong> you have passed all of the above on this exact quad, flown at least 20 packs on it in similar wind (our proposal), and fitted a beeper or buzzer so you can find it after a crash.</p>
+
+      <article class="link-card">
+        <p class="link-card__kicker kicker">Go read this <span class="badge">Article · 8 min</span></p>
+        <p class="link-card__title"><a href="https://oscarliang.com/lose-video-disarm-punch-out/" target="_blank" rel="noopener noreferrer">Pro Tip: When I Lose Video Signal, Should I Disarm or Punch Out?</a></p>
+        <p class="link-card__meta">Oscar Liang · Published Jul 2025</p>
+        <dl class="link-card__notes">
+          <div><dt>Why</dt><dd>A clear decision rule for the scariest moment in FPV, before it happens to you.</dd></div>
+          <div><dt>Look for</dt><dd>When disarming is the safe choice, and the conditions that make a punch-out acceptable.</dd></div>
+          <div class="caveat"><dt>Caveat</dt><dd>Assumes some experience. Practise the decision with a spotter calling it out, low over grass.</dd></div>
+        </dl>
+      </article>
+
+      <div class="checklist" data-component="checklist" id="check-phase-4">
+        <p class="checklist__title">Step 4 checklist: first outdoor flights</p>
+        <ul>
+          <li><label><input type="checkbox"> UIN received for this quad</label></li>
+          <li><label><input type="checkbox"> Same drills flown on a 3-inch model in the simulator</label></li>
+          <li><label><input type="checkbox"> Failsafe proved on this quad (motors stop within about 2 s)</label></li>
+          <li><label><input type="checkbox"> A large, green, empty field found, with the owner’s permission</label></li>
+          <li><label><input type="checkbox"> Whoop drills at two to three times the distance; wind circuits; a height band held for a pack</label></li>
+          <li><label><input type="checkbox"> Video-loss decision practised with a spotter</label></li>
+          <li><label><input type="checkbox"> Battery use per out-and-back known; turn-back rule written down</label></li>
+          <li><label><input type="checkbox"> 20 or more packs on this quad; beeper or buzzer fitted</label></li>
+          <li><label><input type="checkbox"> Scenic line rehearsed locally, three smooth takes</label></li>
+        </ul>
+      </div>
+
+      <h2 id="phase-5">Step 5: the scenic camera and your first scenic flight</h2>
+
+      <h3 id="p5-footage" data-toc-skip>The scenic camera: a digital quad</h3>
+      <p>Build B’s analog picture is for flying, not for footage you will want to watch again. The upgrade is a second quad, <strong>Build A</strong>: the same 3-inch size with DJI’s O4 Air Unit Pro, which records its own video, on a 4S 680 mAh LiHV pack, about 217 g. It needs DJI goggles (Goggles 3, Goggles N3, Goggles 2 or Goggles Integra).<a class="cite" href="#src-64">[64]</a> Go digital once the analog build holds a UIN and flies the <a href="../chapters/learning-to-fly.html#drills">Learning-to-fly checks</a> cleanly, and before your first scenic trip.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>The scenic camera (₹ incl. GST, 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col">Where</th><th scope="col" class="num">₹</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Build A parts</th><td>Including the O4 Air Unit Pro: ₹24,750 at TujoRC (“only 2 left”), ₹25,799 at FPV Guru, ₹31,578 at Zbotic<a class="cite" href="#src-65">[65]</a><a class="cite" href="#src-66">[66]</a><a class="cite" href="#src-67">[67]</a></td><td class="num">53,000–<br>55,000</td></tr>
+            <tr><th scope="row">DJI goggles</th><td>N3, Integra or Goggles 2<a class="cite" href="#src-67">[67]</a><a class="cite" href="#src-68">[68]</a></td><td class="num">33,000–<br>48,000</td></tr>
+            <tr><th scope="row">Total</th><td>Less the motors, receiver and tools you move across</td><td class="num"><strong>86,000–<br>1.03 lakh</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Optional extras: ND filters (₹1,199–1,399)<a class="cite" href="#src-69">[69]</a> and a fast 128 GB microSD card (about ₹2,000).<a class="cite" href="#src-70">[70]</a> Importing does not help: at US$289 the O4 Air Unit Pro would land at about ₹36,300 or more (at ₹92.91 per US$, with duty and card fees: our arithmetic).<a class="cite" href="#src-71">[71]</a> Filming technique: <a href="../chapters/filming-your-flights.html">Filming your flights</a>.</p>
+
+      <h3 id="p5-trip" data-toc-skip>The trip</h3>
+      <p><strong>Pick a gentle shot.</strong> Cinematic flying is about smoothness, not tricks.<a class="cite" href="#src-72">[72]</a> A slow push-in towards a view, a rising reveal over a tree line, or a wide orbit of a rock will all look beautiful. Dives, ridge surfing and close fly-throughs come later.</p>
+      <p><strong>Pick the light.</strong> The warm low-sun light is short in India: the sun climbs from the horizon to 6° in about 24–34 minutes at Indian latitudes, against 39–55 minutes in London (our calculation).<a class="cite" href="#src-73">[73]</a> Be set up before sunrise.</p>
+      <p><strong>Pick the season and the place.</strong> Roughly: peninsula and coasts from October to March; the north Indian plains in October and February–March, because December–January fog can make your own eyesight the limit; Ladakh from May to September.<a class="cite" href="#src-74">[74]</a><a class="cite" href="#src-75">[75]</a><a class="cite" href="#src-76">[76]</a> </p>
+      <p><strong>For your first trip,</strong> choose somewhere below about 2,000 m that is green on the map, such as Coorg or Munnar, and keep the Himalaya for your second or third season. Thin air costs a quad about a sixth of its flight time at 3,500 m (our calculation; see <a href="../chapters/scenic-flying.html#thin-air">Scenic flying</a>), and much of Ladakh is a red zone: Leh town, Nubra, Pangong, Kargil and Drass among them.<a class="cite" href="#src-77">[77]</a> Avoid monuments, temples and parks, which are often restricted. Places and their map results: <a href="../chapters/scenic-india.html#first-trip">Where to fly in India</a>.</p>
+
+      <h3 id="p5-travel" data-toc-skip>Travelling with batteries</h3>
+      <ul>
+        <li>Spare LiPos go in your cabin bag only, never in checked baggage, with the contacts covered. Up to 100 Wh each needs no approval. Build B’s 4S 850 mAh pack is about 12.6 Wh. IATA allows up to 20 spare batteries in 2026, and 18 plus 2 power banks from 1 January 2027.<a class="cite" href="#src-78">[78]</a></li>
+        <li>India’s airport-security list allows two spare batteries per person, and drones of all sizes go in the hold, without batteries. Soldering irons and screwdrivers go in the hold too.<a class="cite" href="#src-79">[79]</a> Airlines apply this differently, so check with yours. A printable packing list is in the <a href="field-cards.html#travel">Field cards</a>.</li>
+      </ul>
+
+      <div class="callout callout--legal" role="note">
+        <p class="callout__title">Legal check on the day, at the site</p>
+        <ul>
+          <li>Your UIN: as of 27 Nov 2026 no hobby drone can be flown outdoors lawfully in India (see <a href="#flying-today">Read this first</a>).</li>
+          <li>Open the DigitalSky map at the site, on the day, and keep a screenshot. Police can declare a temporary red zone for up to 96 hours;<a class="cite" href="#src-2">[2]</a> on 14 November 2026 one appeared with about 35 minutes’ notice.<a class="cite" href="#src-77">[77]</a></li>
+          <li>A 25 km band inside the land borders is a red zone.<a class="cite" href="#src-77">[77]</a></li>
+          <li>District and police orders for that place and date; protected monuments and wildlife areas; the landowner; your spotter.</li>
+          <li>Your build’s weight class (nano at 250 g or less) and, above 250 g, the line-of-sight question, as in step 3.</li>
+        </ul>
+      </div>
+
+      <div class="callout callout--safety" role="note">
+        <p class="callout__title">Safety <span>Mountains are the next gate, not the first trip</span></p>
+        <p>Mountain flying is where FPV drones are most often lost. An established educator says that if you are new to FPV, you are probably not ready for long-range flying.<a class="cite" href="#src-80">[80]</a> Before your first mountain trip: never fly behind a ridge, remember that your quad measures height from where it took off and not from the ground below it, keep battery in reserve for the climb back, and plan for cold packs. Satellite navigation can be jammed or faked near borders,<a class="cite" href="#src-81">[81]</a> and Leh’s district administration asks visitors to rest 48 hours after arriving.<a class="cite" href="#src-82">[82]</a></p>
+      </div>
+
+      <div class="checklist" data-component="checklist" id="check-phase-5">
+        <p class="checklist__title">Step 5 checklist: first scenic flight</p>
+        <ul>
+          <li><label><input type="checkbox"> UIN held for the quad I am taking</label></li>
+          <li><label><input type="checkbox"> Gentle shot chosen and rehearsed locally</label></li>
+          <li><label><input type="checkbox"> Place chosen: below about 2,000 m, green on the map, not a protected site</label></li>
+          <li><label><input type="checkbox"> Date chosen inside the local flying season; sunrise time noted</label></li>
+          <li><label><input type="checkbox"> District and police orders checked for that place and date</label></li>
+          <li><label><input type="checkbox"> Landowner’s permission and a spotter arranged</label></li>
+          <li><label><input type="checkbox"> Batteries packed for travel: cabin bag, contacts covered, at storage charge</label></li>
+          <li><label><input type="checkbox"> On site: DigitalSky map checked and screenshotted</label></li>
+          <li><label><input type="checkbox"> Flown the line slowly once, then the real take</label></li>
+        </ul>
+      </div>
+
+      <h2 id="other-routes">The other routes</h2>
+      <p>The build path is the main track because you chose it and because India leaves it the most open. Three alternatives exist; the registration gate is the same for all of them.</p>
+
+      <h3 id="ready-made">Ready-made instead of building</h3>
+      <p>Skip step 3 and buy a quad that Indian shops sell ready to bind, such as the BetaFPV Pavo20 Pro II cinewhoop with a DJI O4 Pro: ₹49,063 at Zbotic, one of only two BetaFPV drones in stock there on 27 November 2026 (the other is our whoop kit).<a class="cite" href="#src-28">[28]</a> You still need a radio, DJI goggles (about ₹33,000–48,000), batteries and a charger. Like the whoop, it may never be registrable; keep the GST invoice and ask for the import authorisation.<a class="cite" href="#src-30">[30]</a></p>
+
+      <h3 id="build-b">Straight to the digital build</h3>
+      <p>Skip the whoop and the analog build, and build the digital quad (Build A) first: about ₹1.04–1.32 lakh all-in with a radio, DJI goggles, a charger, tools and a simulator (our sum; the 5-inch digital build is ₹1.16–1.33 lakh). More money sits idle while registration is suspended, and your first crashes happen with a ₹24,750 air unit on board.</p>
+
+      <h3 id="dji-route">The DJI goggle-drone route</h3>
+      <p>DJI’s Neo 2 and Avata 2 hold their own position, so you can film a smooth shot within weeks; DJI itself says its Manual mode is for experienced pilots who have practised in simulators.<a class="cite" href="#src-83">[83]</a> In India this route is closed to you: complete drones may not be imported,<a class="cite" href="#src-1">[1]</a> Indian dealers sell them only to “authorised entities”,<a class="cite" href="#src-84">[84]</a><a class="cite" href="#src-85">[85]</a> DJI lists no service centre in India,<a class="cite" href="#src-86">[86]</a> and its warranty works only in the region of purchase.<a class="cite" href="#src-87">[87]</a> The lawful way to DJI-quality video is a DJI air unit on your own quad: step 5.</p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <caption>The routes compared (as of 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Route</th><th scope="col">Start-up ₹</th><th scope="col">Status in India</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Build path (main track)</th><td>88,000–1.02 lakh; 86,000–1.03 lakh more for the scenic camera</td><td>Lawful to buy and build; every outdoor flight waits for a UIN</td></tr>
+            <tr><th scope="row">Ready-made quad</th><td>49,063 for one digital cinewhoop, plus radio, goggles and charger</td><td>Same UIN gate; may never be registrable; stock is thin</td></tr>
+            <tr><th scope="row">Straight to digital build</th><td>1.04–1.32 lakh</td><td>As the main track</td></tr>
+            <tr><th scope="row">DJI goggle drone</th><td>Listings only: Neo 2 combo 65,624–73,159</td><td>Sold only to authorised entities; never a route for a private buyer</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>On the first three routes the time to a first scenic flight is the same: months 6–12 of practice on a steady plan, plus the wait for a UIN. Full comparison: <a href="../chapters/choosing-your-path.html">Choosing your path</a>.</p>
+
+      <h2 id="running-costs">Running costs: what you keep paying for</h2>
+      <p>No source measures what an FPV pilot spends in a month: your crashes decide it. Budget for propellers first, then batteries, then the odd motor.</p>
+      <div class="table-wrap">
+        <table class="table">
+          <caption>Things you will re-buy (₹, 27 Nov 2026)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="num">₹</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Aquila20 2S pack pair</th><td class="num">3,415</td><td>Out of stock on 27 Nov<a class="cite" href="#src-28">[28]</a></td></tr>
+            <tr><th scope="row">3-inch props, 3 sets</th><td class="num">600–900</td><td>The thing you replace most (our estimate)</td></tr>
+            <tr><th scope="row">4S 850 mAh pack</th><td class="num">2,299 each</td><td>Two or three for a session<a class="cite" href="#src-39">[39]</a></td></tr>
+            <tr><th scope="row">Simulator</th><td class="num">0</td><td>Free practice after you buy it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details class="deeper">
+        <summary><span class="deeper__kind">Go deeper</span> Running costs for the 5-inch alternative</summary>
+        <div class="deeper__body">
+          <div class="table-wrap">
+            <table class="table">
+              <caption>5-inch re-buys (₹, 15 Nov 2026)</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col" class="num">₹</th><th scope="col">Notes</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">5-inch props, set of four</th><td class="num">349</td><td>Several sets per field day<a class="cite" href="#src-46">[46]</a></td></tr>
+                <tr><th scope="row">6S battery</th><td class="num">3,999</td><td>Two or three for a session<a class="cite" href="#src-45">[45]</a></td></tr>
+                <tr><th scope="row">Field kit</th><td class="num">5,730–7,450</td><td>Props, straps, plugs, antennas, screws<a class="cite" href="#src-57">[57]</a><a class="cite" href="#src-58">[58]</a><a class="cite" href="#src-59">[59]</a></td></tr>
+                <tr><th scope="row">Home spares</th><td class="num">8,760–13,250</td><td>Motors, frame parts, a receiver, more props</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+      <p>Prices move quickly. Oscar Liang’s cheapest 5-inch parts list rose from about $100 in 2024 to $170.66 in October 2026,<a class="cite" href="#src-32">[32]</a> so older videos that promise a first build for ₹12,000–15,000 are out of date.</p>
+
+      <section class="takeaways" aria-labelledby="takeaways">
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>The path, in order: the simulator and soldering now → a whoop (indoors is legally unsettled) → your own sub-250 g build, made and bench-tested now → first outdoor flights once you hold a UIN → the digital scenic camera and a first trip below about 2,000 m.</li>
+          <li>Starting costs about ₹88,000–1.02 lakh to the end of your first build (₹9,000–12,100 of it for the simulator step), plus about ₹86,000–1.03 lakh, less parts you move across, for the digital scenic quad.</li>
+          <li>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</li>
+          <li>On a steady plan your skill could be ready for a scenic flight in 6–12 months; registration, and then the October–February season, decide the date.</li>
+          <li>Move up when you pass a gate, not when a date arrives. Buy in India, one step at a time.</li>
+        </ul>
+      </section>
+
+      <section class="for-you" aria-labelledby="for-you">
+        <h2 id="for-you">What this means for you</h2>
+        <p>Start this week. Buy a RadioMaster Pocket (keep it on ELRS 3.x), two 18650 cells and a simulator that suits your computer, for about ₹9,000–12,100, and begin the eight-week plan; practise soldering alongside. When you pass the week-8 test, decide about the whoop knowingly, and start your sub-250 g build on the bench: buying, building and bench-testing are lawful now. Check DGCA’s home page on the first of every month, and fly outdoors only once you hold a UIN. If you start in November 2026 on a steady plan, your skill could be ready for the October 2027 to February 2028 season; registration decides whether you can use it.</p>
+        <p>Next, read <a href="../chapters/learning-to-fly.html">Learning to fly</a> for the full practice plan, <a href="../chapters/should-you-build.html#default-build">Should you build?</a> for the parts and bench skills, and <a href="../chapters/scenic-india.html">Where to fly in India</a> to start choosing your first scenic place. Print the <a href="field-cards.html">Field cards</a> before your first power-up.</p>
+      </section>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <ol class="sources">
+          <li id="src-1">Directorate General of Foreign Trade, “<a href="https://content.dgft.gov.in/Website/dgftprod/7d5fd1eb-ad39-4c99-b760-014223657469/Eng-Notification%2054%20dated%209%20Feb%202022%20ITC(HS)%202022%20_with%20Annexures.pdf" target="_blank" rel="noopener noreferrer">Notification No. 54/2015-20: ITC(HS) 2022, Schedule-I (Chapter 88 Policy Condition 03)</a>”, 9 Feb 2022. Complete drones (CBU, SKD, CKD) prohibited except for authorised bodies; components “Free”. Accessed 15 Nov 2026.</li>
+          <li id="src-2">Ministry of Civil Aviation, “<a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">The Drone Rules, 2021 (G.S.R. 589(E))</a>”, Gazette of India, 25 Aug 2021, as amended in 2022, 2023 and 2024. Rules 2, 3, 5, 13, 14, 15(4), 21–24, 30, 36, 44 and 49. Accessed 15 Nov 2026; the guide re-checked the registration and exemption rules on 27 Nov 2026.</li>
+          <li id="src-3">Directorate General of Civil Aviation, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Registration%20of%20Non-Type%20Certified%20UAS.pdf" target="_blank" rel="noopener noreferrer">Registration of Non-Type Certified (non-TC) UAS</a>”, undated notice (server file dated 19 Nov 2025): registration “temporarily suspended until further notice”; locally manufactured nano and model drones by email to drone.dgca@gov.in. Still live on 27 Nov 2026.</li>
+          <li id="src-4">Directorate General of Civil Aviation, “<a href="https://www.dgca.gov.in/digigov-portal/" target="_blank" rel="noopener noreferrer">home page</a>” (banner on the suspended registration of non-type-certified UAS; page “Last Updated Date - 27 Nov 2026”). Accessed 27 Nov 2026.</li>
+          <li id="src-5">Oscar Liang, “<a href="https://oscarliang.com/fpv-drone-guide/" target="_blank" rel="noopener noreferrer">How To Get Started With FPV Drone – The Ultimate Beginner’s Guide</a>”, oscarliang.com, Apr 2025, updated 17 Nov 2026. Accessed 27 Nov 2026.</li>
+          <li id="src-6">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-simulator-guide-practice-before-you-fly" target="_blank" rel="noopener noreferrer">FPV Simulator Guide: Practice Before You Fly (2026)</a>”, Unmanned Tech knowledge base, Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-7">IntoFPV forum, “<a href="https://intofpv.com/t-recommendations-good-at-sim-but-i-can-t-fly-the-real-thing-in-acro" target="_blank" rel="noopener noreferrer">Recommendations: Good at sim but I can’t fly the real thing in acro</a>”, community thread, Oct 2024. Community reports, not measurements. Accessed 15 Nov 2026.</li>
+          <li id="src-8">Oscar Liang, “<a href="https://oscarliang.com/rate-acro-horizon-flight-mode-level/" target="_blank" rel="noopener noreferrer">Why You Should Fly Acro Mode and NOT Angle or Horizon Mode</a>”, oscarliang.com, Jun 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-9">India Meteorological Department, “<a href="https://mausam.imd.gov.in/responsive/faq.php" target="_blank" rel="noopener noreferrer">Heat Wave FAQ</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-10">India Meteorological Department, Pune, “<a href="https://imdpune.gov.in/faq_monsoon.php" target="_blank" rel="noopener noreferrer">FAQ on Monsoon</a>”, undated. Accessed 15 Nov 2026.</li>
+          <li id="src-11">Oscar Liang, “<a href="https://oscarliang.com/fpv-simulator/" target="_blank" rel="noopener noreferrer">The Best FPV Drone Simulators: Complete Round-Up</a>”, oscarliang.com, 29 Aug 2026, updated 27 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-12">Oscar Liang, “<a href="https://oscarliang.com/camera-angle/" target="_blank" rel="noopener noreferrer">FPV camera angle</a>”, oscarliang.com, Jan 2026, updated Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-13">Oscar Liang, “<a href="https://oscarliang.com/learn-flying-fpv-multirotors/" target="_blank" rel="noopener noreferrer">Learn How to Fly FPV Drones – Tips and Practice</a>”, oscarliang.com, May 2020 (still live in Nov 2026). Accessed 15 Nov 2026.</li>
+          <li id="src-14">Indian Robo Store, “<a href="https://indianrobostore.com/product/radiomaster-pocket-24ghz-elrs-radio-controller-m2-for-fpv-drones-and-rc-charcoal" target="_blank" rel="noopener noreferrer">RadioMaster Pocket 2.4GHz ELRS Radio Controller M2</a>”, product page: ₹7,504 incl. GST, in stock on 27 Nov 2026.</li>
+          <li id="src-15">Robocraze, “<a href="https://robocraze.com/products/radiomaster-2-4ghz-pocket-elrs-radio-controller" target="_blank" rel="noopener noreferrer">RadioMaster 2.4GHz Pocket ELRS Radio Controller</a>”, product page: ₹10,559, and 18650 cells ₹319 each, read 15 Nov 2026 (recorded in the guide’s price research; on 27 Nov a listing showed ₹10,603, sold out).</li>
+          <li id="src-16">Valve (Steam store), “<a href="https://store.steampowered.com/app/410340/" target="_blank" rel="noopener noreferrer">Liftoff: FPV Drone Racing</a>”, store page: ₹899 in India; Intel integrated graphics not supported. Re-read 27 Nov 2026.</li>
+          <li id="src-17">Valve (Steam store), “<a href="https://store.steampowered.com/app/3491280/" target="_blank" rel="noopener noreferrer">The Zone – FPV Drone Simulator</a>”, store page: ₹650; minimum graphics are integrated (laptop) chips. Re-read 27 Nov 2026.</li>
+          <li id="src-18">Mathew Harvey, “<a href="https://webfpv.org/" target="_blank" rel="noopener noreferrer">WebFPV</a>”, free browser-based FPV simulator, live Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-19">Google Play (India), “<a href="https://play.google.com/store/apps/details?id=com.velocidrone.velocidrone" target="_blank" rel="noopener noreferrer">VelociDrone</a>”, app listing: ₹850, updated 9 Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-20">Valve (Steam store), “<a href="https://store.steampowered.com/app/1278060/" target="_blank" rel="noopener noreferrer">FPV SkyDive: FPV Drone Simulator</a>”, store page: free base game (Windows, Mac, Linux, Android). Accessed 15 Nov 2026.</li>
+          <li id="src-21">Valve, “<a href="https://store.steampowered.com/steam_refunds/" target="_blank" rel="noopener noreferrer">Steam Refunds</a>”, undated policy page. Re-read 27 Nov 2026.</li>
+          <li id="src-22">ExpressLRS project, “<a href="https://github.com/ExpressLRS/ExpressLRS/releases" target="_blank" rel="noopener noreferrer">ExpressLRS releases</a>”, GitHub: 4.0.0 on 6 Feb 2026; 4.1.0 (latest) on 17 Jul 2026; 3.6.4 on 8 Jun 2026; major versions do not link to each other. Accessed 27 Nov 2026.</li>
+          <li id="src-23">BetaFPV, “<a href="https://betafpv.com/products/aquila20-fpv-kit" target="_blank" rel="noopener noreferrer">Aquila20 FPV Kit</a>”, product page (take-off weight 122 g, about 10-minute flights, 2S packs, N/S/M flight modes, VR04 goggles, ExpressLRS 2.4G V3 receiver; no failsafe behaviour stated), and “<a href="https://betafpv.com/products/air65-ii-brushless-whoop-quadcopter" target="_blank" rel="noopener noreferrer">Air65 II Brushless Whoop Quadcopter</a>” (ships with ELRS 3.5.6). Read 27 Nov 2026 for this guide’s v2 review.</li>
+          <li id="src-24">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/how-to-fly-fpv-drone-acro-mode-beginner-method" target="_blank" rel="noopener noreferrer">Acro Mode for FPV Drones: A Safer Beginner Practice Plan</a>”, Unmanned Tech knowledge base, 31 May 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-25">Department of Telecommunications, “<a href="https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44bcd5f2d238.pdf" target="_blank" rel="noopener noreferrer">Use of Low Power and Very Low Power Short Range Radio Frequency Devices (Exemption from Licensing Requirement) Rules, 2018 (G.S.R. 1047(E))</a>”, 18 Oct 2018: 5,725–5,875 MHz at 25 mW e.i.r.p. The lawful channel list (A2–A7, B2–B7, F1–F7, R4–R6; never R1, R2, R7, R8, F8 or band E; edge channels R3, A1, A8, B1, B8 avoided) is our reading of the band edges against Betaflight’s <a href="https://betaflight.com/docs/wiki/guides/current/VTX" target="_blank" rel="noopener noreferrer">VTX frequency table</a> (R7 5,880 MHz, R8 5,917 MHz). Accessed 27 Nov 2026.</li>
+          <li id="src-26">Joshua Bardwell, “<a href="https://www.fpvknowitall.com/fpv-shopping-list-micro-whoop/" target="_blank" rel="noopener noreferrer">FPV Shopping List: Micro Whoop FPV Drones and Parts</a>”, FPV Know-It-All, 3 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-27">Academy of Model Aeronautics, “<a href="https://www.modelaircraft.org/system/files/documents/550.pdf" target="_blank" rel="noopener noreferrer">AMA Document 550: Uncrewed Aircraft Operations Utilizing First-Person View</a>”, updated 3 Mar 2021. US club rules, not Indian law. Accessed 15 Nov 2026.</li>
+          <li id="src-28">Zbotic (Indian retailer), “<a href="https://zbotic.in/shop/brand/betafpv/" target="_blank" rel="noopener noreferrer">BetaFPV brand page</a>”, read 27 Nov 2026: Aquila20 FPV Kit ₹38,849 (5% GST included) and Pavo20 Pro II with O4 Pro ₹49,063 in stock; spare Aquila20 2S pair (₹3,415), Air75 II (₹14,809), Meteor65 Pro II and Aquila16 out of stock. Stock changes daily.</li>
+          <li id="src-29">Oscar Liang, “<a href="https://oscarliang.com/betafpv-aquila20/" target="_blank" rel="noopener noreferrer">Review: BetaFPV Aquila20 FPV Drone Kit</a>”, oscarliang.com, 23 Nov 2025 (updated 22 Oct 2026): no Betaflight, proprietary batteries, basic radio. Accessed 15 Nov 2026.</li>
+          <li id="src-30">Directorate General of Civil Aviation, “<a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Public-Notice-Cancellation-of-Registration.pdf" target="_blank" rel="noopener noreferrer">Initiation of Proceedings for Cancellation of Registration of UAS for False Declaration in Form D-2</a>”, public notice, 12 Aug 2025. Accessed 27 Nov 2026.</li>
+          <li id="src-31">BetaFPV, “<a href="https://betafpv.com/pages/shipping-policy" target="_blank" rel="noopener noreferrer">Shipping Policy</a>”, undated: India on the battery-restricted list; KYC for Indian buyers. Accessed 15 Nov 2026.</li>
+          <li id="src-32">Oscar Liang, “<a href="https://oscarliang.com/cheapest-fpv-drone-build/" target="_blank" rel="noopener noreferrer">The Cheapest 5″ FPV Drone Build in 2026 – The $100 Budget Build Is No More</a>”, oscarliang.com, 6 Oct 2026. US$170.66 and US$256.16 parts lists; bind-and-fly comparison; “Nov 2024 – Added $100 build”. Re-read 27 Nov 2026.</li>
+          <li id="src-33">Robu.in, “<a href="https://robu.in/?s=3+inch+frame&amp;post_type=product" target="_blank" rel="noopener noreferrer">search results for “3 inch frame”</a>” (HSKRC 3-inch 140 mm ₹1,261 in stock; other light frames out of stock). Read 27 Nov 2026.</li>
+          <li id="src-34">FPV Guru, “<a href="https://fpvguru.in/product/rcinpower-gts-v3-1404-plus-3850kv-fpv-drone-motor/" target="_blank" rel="noopener noreferrer">RCINPOWER GTS V3 1404 Plus 3850KV FPV Drone Motor</a>”, ₹7,145 per set of four, “2 in stock”. Read 27 Nov 2026.</li>
+          <li id="src-35">TujoRC, “<a href="https://tujorc.com/product/speedybee-f405-aio-v2-35-bluejay-25-5x25-5-3-6s-flight-controller/" target="_blank" rel="noopener noreferrer">SpeedyBee F405 AIO V2 35A Bluejay</a>”, ₹9,499, in stock. Read 27 Nov 2026.</li>
+          <li id="src-36">Robocraze, “<a href="https://robocraze.com/products/1200tvl-cmos-fpv-camera-with-2-1mm-lens-for-rc-drones-and-multicopters" target="_blank" rel="noopener noreferrer">1200TVL CMOS FPV Camera with 2.1mm Lens</a>”, product page: ₹1,543. Accessed 15 Nov 2026.</li>
+          <li id="src-37">Robocraze, “<a href="https://robocraze.com/products/hglrc-zeus-800mw-smart-mounting-20-20-30-30-vtx" target="_blank" rel="noopener noreferrer">HGLRC Zeus 800mW Smart Mounting 20x20/30x30 VTX</a>”, product page: ₹3,799 incl. GST on 15 Nov 2026; ₹3,843, “only 3 left”, on 27 Nov 2026 (recorded in the guide’s sub-250 research).</li>
+          <li id="src-38">TujoRC, “<a href="https://tujorc.com/?s=elrs+receiver&amp;post_type=product" target="_blank" rel="noopener noreferrer">search results for “elrs receiver”</a>”: SpeedyBee Nano 2.4G TCXO ₹1,399, read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-39">TujoRC, “<a href="https://tujorc.com/product/tattu-r-line-version-5-0-850mah-4s-150c-14-8v-lipo-battery-pack-with-xt30u-f-plug/" target="_blank" rel="noopener noreferrer">Tattu R-Line Version 5.0 850mAh 4S 150C</a>”, ₹2,299 each, in stock. Read 27 Nov 2026.</li>
+          <li id="src-40">NextFPV, “<a href="https://www.nextfpv.com/products/tbs-source-one-v6-5inch" target="_blank" rel="noopener noreferrer">TBS Source One V6 5inch</a>”, product page: frame weight 136.5 g. Accessed 15 Nov 2026.</li>
+          <li id="src-41">Rotor Village, “<a href="https://www.rotorvillage.ca/tattu-r-line-v5-0-1200mah-6s-150c-lipo-xt60/" target="_blank" rel="noopener noreferrer">Tattu R-Line V5.0 1200mAh 6S 150C</a>”, product page: 197 g (±20 g). Accessed 15 Nov 2026.</li>
+          <li id="src-42">TujoRC, “<a href="https://tujorc.com/product/tbs-source-one-v6-5inch-fpv-drone-frame-kit/" target="_blank" rel="noopener noreferrer">TBS Source One V6 5inch FPV Drone Frame Kit</a>”, product page: ₹3,999 incl. GST, in stock on 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-43">FPV Guru, “<a href="https://fpvguru.in/product/geprc-taker-f405-bls-60a-v2-stack/" target="_blank" rel="noopener noreferrer">GEPRC Taker F405 BLS 60A V2 Stack</a>”, product page: ₹7,499; flight controller 7.3 g, ESC 14.9 g. Accessed 15 Nov 2026.</li>
+          <li id="src-44">FPV Guru, “<a href="https://fpvguru.in/product/iflight-xing-e-pro-2207-1800kv-2450kv-2-6s-fpv-motor/" target="_blank" rel="noopener noreferrer">iFlight XING-E Pro 2207 1800KV/2450KV 2-6S FPV Motor</a>”, product page: ₹1,575 each; 33.8 g. Accessed 15 Nov 2026.</li>
+          <li id="src-45">TujoRC, “<a href="https://tujorc.com/product/tattu-r-line-version-5-0-1200mah-6s-150c-22-2v-lipo-battery-pack-with-xt60-plug/" target="_blank" rel="noopener noreferrer">Tattu R-Line Version 5.0 1200mAh 6S 150C LiPo</a>”, product page: ₹3,999 incl. GST, in stock on 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-46">TujoRC, “<a href="https://tujorc.com/product/hqprop-5x5v1s-2cw2ccw-poly-carbonate/" target="_blank" rel="noopener noreferrer">HQProp 5X5V1S (2CW + 2CCW)</a>”, product page: ₹349. Accessed 15 Nov 2026.</li>
+          <li id="src-47">ThinkRobotics, “<a href="https://thinkrobotics.com/collections/soldering-tools-online" target="_blank" rel="noopener noreferrer">Soldering tools</a>” catalogue: Yihua 908D 65 W temperature-controlled iron ₹2,150, read 15 Nov 2026. Tool-kit totals are our sums of in-stock items. Accessed 15 Nov 2026.</li>
+          <li id="src-48">Robocraze, “<a href="https://robocraze.com/collections/soldering-irons" target="_blank" rel="noopener noreferrer">Soldering irons</a>” catalogue (unregulated irons ₹89–434) and <a href="https://robocraze.com/products/original-mastech-mas830l-digital-pocket-multimeter-with-probes" target="_blank" rel="noopener noreferrer">Mastech MS830L multimeter</a> (₹840), read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-49">TujoRC, “<a href="https://tujorc.com/product/vifly-shortsaver-2-smart-smoke-stopper-xt60-xt30/" target="_blank" rel="noopener noreferrer">VIFLY ShortSaver 2 Smart Smoke Stopper</a>” (₹1,399) and <a href="https://tujorc.com/product/hglrc-rc2-soldering-iron/" target="_blank" rel="noopener noreferrer">HGLRC RC2 soldering iron</a> (₹6,499), read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-50">TujoRC, “<a href="https://tujorc.com/product/hota-t6-dc-300w-pd-90w-15a-1-6s-lipo-battery-charger/" target="_blank" rel="noopener noreferrer">HOTA T6 1–6S charger</a>” (₹3,399) and <a href="https://tujorc.com/product/skyrc-b6ac-neo-1-6s-smart-charger-pd-ac-60w-dc-200w-eu-plug/" target="_blank" rel="noopener noreferrer">SkyRC B6AC Neo</a> (₹5,499), read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-51">Oscar Liang, “<a href="https://oscarliang.com/how-to-build-fpv-drone/" target="_blank" rel="noopener noreferrer">How to Build an FPV Drone Tutorial (DJI O4 Pro Air Unit)</a>”, oscarliang.com, Mar 2026, updated Oct 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-52">Unmanned Tech, “<a href="https://www.unmannedtechshop.co.uk/blogs/knowledge-base/fpv-drone-build-mistakes-common-errors-after-200-repairs" target="_blank" rel="noopener noreferrer">After 200 Repairs, These Are the FPV Build Mistakes We See Every Week</a>”, Unmanned Tech knowledge base, 9 May 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-53">Government of India, “<a href="https://eservices.dot.gov.in/sites/default/files/circular-notifications/new-telecom-Act-2023.pdf" target="_blank" rel="noopener noreferrer">The Telecommunications Act, 2023</a>” (No. 44 of 2023); and Department of Telecommunications, “<a href="https://www.dot.gov.in/static/uploads/2026/06/35e1d307f3cbb6396b4c48802ed4b044.pdf" target="_blank" rel="noopener noreferrer">S.O. 3368(E): enforcement of section 3(1) and 3(6)</a>”, in force 23 Jun 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-54">Robocraze, “<a href="https://robocraze.com/products/hglrc-rc2-electric-soldering-iron" target="_blank" rel="noopener noreferrer">HGLRC RC2 Electric Soldering Iron</a>”, product page: ₹7,402, “Only 2 left”, read 27 Nov 2026.</li>
+          <li id="src-55">Oscar Liang, “<a href="https://oscarliang.com/setup-failsafe/" target="_blank" rel="noopener noreferrer">FPV drone failsafe: setup and testing</a>”, oscarliang.com, Jun 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-56">Oscar Liang, “<a href="https://oscarliang.com/lose-video-disarm-punch-out/" target="_blank" rel="noopener noreferrer">Pro Tip: When I Lose Video Signal, Should I Disarm or Punch Out?</a>”, oscarliang.com, 13 Jul 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-57">RC Mumbai, “<a href="https://rcmumbai.com/products/gemfan-hurricane-51466-v2-3-blade-propeller-mck-edition-set-of-4-tiger-orange" target="_blank" rel="noopener noreferrer">product pages</a>” for 5-inch props, XT60 connectors, antennas and LiPos, read 15 Nov 2026. Kit totals are our sums. Accessed 15 Nov 2026.</li>
+          <li id="src-58">GEPRC, “<a href="https://geprc.com/product/geprc-speedx2-2207-1960kv-2050kv-motor/" target="_blank" rel="noopener noreferrer">official store product pages</a>” for motors, props, straps and screw boxes, prices read 15 Nov 2026 (converted at ₹94.20 per US$ (13 Nov 2026), before duty). Accessed 15 Nov 2026.</li>
+          <li id="src-59">iFlight, “<a href="https://shop.iflight.com/xing2-2207-4s-6s-fpv-motor-unibell-pro1464" target="_blank" rel="noopener noreferrer">official store product pages</a>” for motors, props, frame parts and antennas, prices read 15 Nov 2026 (converted at ₹94.20 per US$ (13 Nov 2026), before duty). Accessed 15 Nov 2026.</li>
+          <li id="src-60">Betaflight, “<a href="https://betaflight.com/docs/wiki/guides/current/GPS-Rescue" target="_blank" rel="noopener noreferrer">GPS Rescue</a>”, documentation (2025.12 era). Accessed 15 Nov 2026.</li>
+          <li id="src-61">Airports Authority of India, “<a href="https://digitalsky.aai.aero/digital-sky-map" target="_blank" rel="noopener noreferrer">DigitalSky Airspace Map</a>”, live map; no login needed to view. Accessed 15 Nov 2026.</li>
+          <li id="src-62">Commissioner of Police, Greater Mumbai, “<a href="https://mumbaipolice.gov.in/files/PressRelease/4080.pdf" target="_blank" rel="noopener noreferrer">Order under section 163 BNSS, ref. CP/XI(6)/163/(11)/2026</a>”, 5 Nov 2026: no drone flying 14 Nov–13 Dec 2026 without written permission. Accessed 15 Nov 2026.</li>
+          <li id="src-63">Ministry of Law and Justice, “<a href="https://www.civilaviation.gov.in/sites/default/files/2026-05/bharatiya-vayuyan-adhiniyam-2024-2_0.pdf" target="_blank" rel="noopener noreferrer">The Bharatiya Vayuyan Adhiniyam, 2024 (Act No. 16 of 2024)</a>”, Gazette of India, 11 Dec 2024; in force 1 Jan 2025. Section 26. Re-read 27 Nov 2026.</li>
+          <li id="src-64">DJI, “<a href="https://www.dji.com/global/o4-air-unit/specs" target="_blank" rel="noopener noreferrer">O4 Air Unit series: specs</a>”, undated: weights, input voltage and supported goggles. Re-read 27 Nov 2026.</li>
+          <li id="src-65">TujoRC, “<a href="https://tujorc.com/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>”, product page: ₹24,750 incl. GST, “only 2 left” on 27 Nov 2026.</li>
+          <li id="src-66">FPV Guru, “<a href="https://fpvguru.in/product/dji-o4-air-unit-pro/" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>”, product page: ₹25,799 on 27 Nov 2026 (from the guide’s price research).</li>
+          <li id="src-67">Zbotic, “<a href="https://zbotic.in/shop/brand/dji/" target="_blank" rel="noopener noreferrer">DJI brand page</a>” (O4 Air Unit Pro ₹31,578; Goggles N3 ₹38,986 on backorder), and <a href="https://jetayugadgets.com/" target="_blank" rel="noopener noreferrer">Jetayu Gadgets</a> (DJI dealer; Goggles N3 ₹33,039), 27 Nov 2026, from the guide’s price research. Listings change daily.</li>
+          <li id="src-68">TujoRC, “<a href="https://tujorc.com/product/dji-goggles-integra/" target="_blank" rel="noopener noreferrer">DJI Goggles Integra</a>” (₹40,999–42,999) and <a href="https://tujorc.com/product/dji-goggles-2/" target="_blank" rel="noopener noreferrer">DJI Goggles 2</a> (₹47,999), read 15 Nov 2026; same prices in the guide’s 27 Nov 2026 price research.</li>
+          <li id="src-69">TujoRC, “<a href="https://tujorc.com/product/flywoo-o4-nd-filters-%ef%bc%88uv-nd8-nd16%ef%bc%89/" target="_blank" rel="noopener noreferrer">Flywoo O4 ND filters (UV/ND8/ND16)</a>”, product page: ₹1,199–1,399, read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-70">Flipkart, “<a href="https://www.flipkart.com/sandisk-sdsqxaa-128g-gn6mn-extreme-a2-128-gb-microsdxc-class-10-190-mb-s-memory-card-compatible-camera-mobile/p/itmbb1f51504a348?pid=ACCGGHEGDRV6W49Z" target="_blank" rel="noopener noreferrer">SanDisk Extreme A2 128 GB microSDXC</a>”, product page: about ₹2,000, read 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-71">RaceDayQuads, “<a href="https://www.racedayquads.com/products/dji-o4-air-unit-pro" target="_blank" rel="noopener noreferrer">DJI O4 Air Unit Pro</a>”, US retail US$289, read 15 Nov 2026. Landed figure is our arithmetic: 289 × ₹92.91 per US$ (FBIL, 27 Nov 2026) × 1.351 for duty and card fees ≈ ₹36,300. Accessed 15 Nov 2026.</li>
+          <li id="src-72">Oscar Liang, “<a href="https://oscarliang.com/cinematic-fpv-drone-video/" target="_blank" rel="noopener noreferrer">How to Make Your FPV Drone Videos Look Cinematic</a>”, oscarliang.com, Oct 2024. Accessed 15 Nov 2026.</li>
+          <li id="src-73">NOAA JetStream (National Weather Service), “<a href="https://www.noaa.gov/jetstream/clouds/color-of-clouds" target="_blank" rel="noopener noreferrer">The Color of Clouds</a>”, undated. The sunrise-climb times are our calculation for Indian latitudes. Accessed 15 Nov 2026.</li>
+          <li id="src-74">India Meteorological Department, “<a href="https://mausam.imd.gov.in/imd_latest/monsoon_report_2025_2.pdf" target="_blank" rel="noopener noreferrer">Monsoon: A Report 2025</a>”, 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-75">India Meteorological Department, “<a href="https://mausam.imd.gov.in/imd_latest/contents/pdf/forecasting_sop.pdf" target="_blank" rel="noopener noreferrer">Standard Operation Procedure – Weather Forecasting and Warning</a>”, Mar 2021 (fog and thunderstorm seasons). Accessed 15 Nov 2026.</li>
+          <li id="src-76">District Administration Leh, “<a href="https://leh.nic.in/tourism/adventures/" target="_blank" rel="noopener noreferrer">Adventures</a>”, undated (May–September season). Accessed 15 Nov 2026.</li>
+          <li id="src-77">Airports Authority of India, “<a href="https://digitalsky.aai.aero/maps/server_8000/api/fetch_click_data" target="_blank" rel="noopener noreferrer">DigitalSky map zone data</a>” (the public lookup service behind the map), queried by our researchers on 15 and 27 Nov 2026: a temporary red zone on 14 Nov 2026; the 25 km border band; red results at Leh town, Nubra, Pangong, Kargil and Drass.</li>
+          <li id="src-78">IATA, “<a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-67-en-2.3.a.pdf" target="_blank" rel="noopener noreferrer">Table 2.3.A: Provisions for Dangerous Goods Carried by Passengers or Crew (67th edition)</a>”, in effect 1 Jan–31 Dec 2026 (20 spares), and “<a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-68-en-2.3.a.pdf" target="_blank" rel="noopener noreferrer">Table 2.3.A (68th edition)</a>”, from 1 Jan 2027 (18 spares plus 2 power banks). Accessed 15 Nov 2026.</li>
+          <li id="src-79">Bureau of Civil Aviation Security, “<a href="https://www.newdelhiairport.in/images/pdfs/list-of-prohibited-items-as-per-bcas-order-2.pdf" target="_blank" rel="noopener noreferrer">Indicative list of items (Annexures I–IV) as per BCAS order</a>”, published by Delhi International Airport, Dec 2023. Accessed 15 Nov 2026.</li>
+          <li id="src-80">Oscar Liang, “<a href="https://oscarliang.com/long-range-fpv-flying-mini-quad/" target="_blank" rel="noopener noreferrer">A Guide to Long Range FPV Drone Flying: Tips for Safe &amp; Confident Exploration</a>”, oscarliang.com, 1 Jul 2025. Accessed 15 Nov 2026.</li>
+          <li id="src-81">European Union Aviation Safety Agency, “<a href="https://ad.easa.europa.eu/ad/2022-02R4" target="_blank" rel="noopener noreferrer">Safety Information Bulletin 2022-02R4: GNSS Outage and Alterations</a>”, 22 Jul 2026. Re-read 27 Nov 2026.</li>
+          <li id="src-82">District Administration Leh, “<a href="https://leh.nic.in/48-hours-acclimatization-for-tourists-arriving-in-leh/" target="_blank" rel="noopener noreferrer">48 hours acclimatization for tourists arriving in Leh</a>”, undated. Re-read 27 Nov 2026.</li>
+          <li id="src-83">DJI, “<a href="https://dl.djicdn.com/downloads/DJI_FPV_RC_3/20260326/DJI_FPV_Remote_Controller_3_User_Manual_EN.pdf" target="_blank" rel="noopener noreferrer">DJI FPV Remote Controller 3 User Manual v1.2</a>”, Mar 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-84">Everse, “<a href="https://everse.in/product/dji-neo-2-fly-more-combo-drone" target="_blank" rel="noopener noreferrer">DJI Neo 2 Fly More Combo</a>”, product listing: ₹61,999 + 18% GST (₹73,159; the dealer’s rate is out of date, as GST on drones has been 5% since 22 Sep 2025); “Within India, available only to authorised entities”. Accessed 15 Nov 2026.</li>
+          <li id="src-85">Jetayu Gadgets, “<a href="https://jetayugadgets.com/categories/consumer-drones" target="_blank" rel="noopener noreferrer">consumer drone listings</a>”, sold only to defence, R&amp;D, government, educational and other authorised entities, and “<a href="https://jetayugadgets.com/products/dji-neo-2-motion-fly-more-combo" target="_blank" rel="noopener noreferrer">DJI Neo 2 listing</a>” (Fly More Combo ₹65,624 with GST, from the guide’s price research). Accessed 15 Nov 2026; banner re-checked 27 Nov 2026.</li>
+          <li id="src-86">DJI, “<a href="https://www.dji.com/global/service/repair/centers" target="_blank" rel="noopener noreferrer">Authorized Service Center finder</a>”: no centre listed for India, checked 15 Nov 2026. Accessed 15 Nov 2026.</li>
+          <li id="src-87">DJI, “<a href="https://www.dji.com/global/service/policy" target="_blank" rel="noopener noreferrer">After-Sales Service Policies</a>”, undated: warranty only in the service region of purchase. Accessed 15 Nov 2026.</li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script>
+(function () {
+  if (!window.FPV || !FPV.widgets) return;
+  var W = FPV.widgets;
+  var p = W.panel('#roadmap-when');
+  var NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // Months are counted from January 2026 (index 0). Offset 0 is the start month; the start list begins in November 2026.
+  function abs(start, off) { return 10 + start + off; }
+  function at(start, off) { var t = abs(start, off); return { m: t % 12, y: 2026 + Math.floor(t / 12) }; }
+  function label(start, off, long) { var d = at(start, off); return (long ? NAMES : SHORT)[d.m] + ' ' + d.y; }
+  function inSeason(m) { return m >= 9 || m <= 1; }   // October to February
+  function isHeat(m) { return m >= 2 && m <= 5; }     // March to June
+  function isWet(m) { return m >= 5 && m <= 8; }      // June to September
+  // Months after the start (fast / steady / slow); null = open-ended. From the acro-route timeline
+  // (learning-curve-timeline §4.1: A2, A3, A4, A6, A7, A8); the build row is our estimate from the parts calendar.
+  // gate: 'sim' and 'bench' are lawful today; 'whoop' = indoors legally unsettled, outdoors needs a UIN;
+  // 'uin' = flown outdoors, so it waits for a UIN.
+  var MILESTONES = [
+    { name: 'Simulator drill gates passed', gate: 'sim', r: { fast: [0, 0], steady: [1, 1], slow: [4, 5] } },
+    { name: 'First real flight on the whoop', gate: 'whoop', r: { fast: [0, 0], steady: [1, 2], slow: [4, 5] } },
+    { name: 'Your first build finished and bench-tested', gate: 'bench', r: { fast: [1, 2], steady: [2, 4], slow: [5, 8] } },
+    { name: 'Full-pack acro circuits on the whoop', gate: 'whoop', r: { fast: [1, 1], steady: [2, 4], slow: [6, 9] } },
+    { name: 'First flights on your own build', gate: 'uin', r: { fast: [2, 2], steady: [3, 6], slow: [9, null] } },
+    { name: 'First smooth cinematic line', gate: 'uin', r: { fast: [3, 3], steady: [4, 9], slow: [12, null] } },
+    { name: 'First scenic flight', gate: 'uin', r: { fast: [4, 4], steady: [6, 12], slow: [12, 18] } }
+  ];
+  var starts = [];
+  for (var i = 0; i < 12; i++) starts.push([String(i), label(i, 0, true)]);
+  var regs = [['none', 'Not yet: still suspended']];
+  for (var q = 12; q <= 30; q += 3) regs.push([String(q), NAMES[q % 12] + ' ' + (2026 + Math.floor(q / 12))]);
+  var start = W.select(p.controls, { label: 'I start in', options: starts, value: '0' });
+  var pace = W.select(p.controls, { label: 'My practice pace', options: [['fast', 'Keen: 4 h sim + 16 packs a week'], ['steady', 'Steady: 2.5 h sim + 8–16 packs a week'], ['slow', 'Limited: 1 h sim + 4 packs a week']], value: 'steady' });
+  var reg = W.select(p.controls, { label: 'Suppose registration reopens in', options: regs, value: 'none', hint: 'Nobody knows when. Try a few months to see what the wait does.' });
+  var skill = W.output(p.outputs, { label: 'Skill-ready for a scenic flight', primary: true });
+  var trip = W.output(p.outputs, { label: 'Earliest scenic trip: in season, with a UIN' });
+  var list = document.createElement('ol');
+  list.className = 'timeline';
+  p.view.appendChild(list);
+  function when(s, r) {
+    if (r[1] == null) return 'From ' + label(s, r[0]);
+    if (r[0] === r[1]) return label(s, r[0]);
+    return label(s, r[0]) + ' – ' + label(s, r[1]);
+  }
+  // Push a skill range back to the month registration reopens (R, counted from January 2026).
+  function gated(s, r, R) {
+    var o = R - abs(s, 0);
+    return [Math.max(r[0], o), r[1] == null ? null : Math.max(r[1], o)];
+  }
+  function seasonNote(s, r) {
+    var hi = r[1] == null ? r[0] + 3 : r[1], heat = false, wet = false;
+    for (var k = r[0]; k <= hi; k++) { var m = at(s, k).m; if (isHeat(m)) heat = true; if (isWet(m)) wet = true; }
+    if (heat && wet) return 'Runs into the heat and the monsoon: dawn sessions, dry spells and more simulator time.';
+    if (wet) return 'Runs into the monsoon: fly in dry spells; use the simulator and the bench.';
+    if (heat) return 'Runs into the hot months: fly at dawn and keep midday for the simulator.';
+    return 'Inside the main October–February outdoor season.';
+  }
+  function row(s, ms, key, R) {
+    var r = ms.r[key];
+    if (ms.gate === 'sim') return [when(s, r), 'In the simulator: lawful today, in any season.'];
+    if (ms.gate === 'bench') return [when(s, r), 'On the bench, propellers off: lawful today. Our estimate: the simulator gates, then 2–11 weeks for parts and the build.'];
+    if (ms.gate === 'whoop') return [when(s, r), 'Indoors, which is legally unsettled; outdoors only once the whoop has a UIN.'];
+    if (R == null) return ['Skill-ready ' + when(s, r), 'Flown outdoors, so it waits for a UIN; registration is suspended (27 Nov 2026).'];
+    var g = gated(s, r, R);
+    var moved = g[0] > r[0] ? 'Registration, not your skill, sets this date; add however long DGCA takes to issue your UIN. ' : '';
+    return [when(s, g), moved + seasonNote(s, g)];
+  }
+  W.bind([start, pace, reg], function (v) {
+    var s = Number(v[0]), key = v[1], R = v[2] === 'none' ? null : Number(v[2]);
+    list.textContent = '';
+    MILESTONES.forEach(function (ms) {
+      var out = row(s, ms, key, R);
+      var li = document.createElement('li');
+      var w = document.createElement('p');
+      w.className = 'timeline__when';
+      w.textContent = out[0];
+      var t = document.createElement('p');
+      var b = document.createElement('strong');
+      b.textContent = ms.name + '. ';
+      t.appendChild(b);
+      t.appendChild(document.createTextNode(out[1]));
+      li.appendChild(w); li.appendChild(t);
+      list.appendChild(li);
+    });
+    var r = MILESTONES[MILESTONES.length - 1].r[key];
+    skill.set(when(s, r), null, key === 'slow' ? 'A limited pace roughly doubles the calendar.' : 'A planning range, not a promise.');
+    if (R == null) {
+      trip.set('Once you hold a UIN', 'warn', 'Registration has been suspended since Nov 2025 (still so on 27 Nov 2026). While it stays shut, no skill level sets this date.');
+      return;
+    }
+    var g = gated(s, r, R);
+    var k = g[0];
+    while (k < g[0] + 12 && !inSeason(at(s, k).m)) k++;
+    var byReg = g[0] > r[0], bySeason = k > g[0];
+    var note;
+    if (byReg && bySeason) note = 'Registration and then the season set this date, not your skill.';
+    else if (byReg) note = 'Registration, not your skill, sets this date.';
+    else if (r[1] != null && k > r[1]) note = 'Here the season, not your skill, sets the date.';
+    else if (bySeason) note = 'Your skill may be ready a little earlier; the season decides.';
+    else note = 'Your skill range starts inside the season.';
+    trip.set(label(s, k, true), byReg || (r[1] != null && k > r[1]) ? 'warn' : 'good', note + ' Add the time DGCA takes to issue a UIN.');
+  });
+})();
+</script>
+</body>
+</html>

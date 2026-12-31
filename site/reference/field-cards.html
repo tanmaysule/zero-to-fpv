@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field cards · Zero to FPV</title>
+<meta name="description" content="Ten short, printable checklists for the bench, home, the field and the road: first power-up, charging, a LiPo fire, an indoor whoop session, before you leave home, at the field, pre-flight, after a flight, a crash or fly-away, and travelling with batteries.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/data/course.js"></script>
+<script src="../assets/data/glossary.js"></script>
+<script src="../assets/js/site.js"></script>
+<style>
+/* Field cards only: a card is one checklist or one short list of steps. Tokens only, no colour literals. */
+.fc-howto { margin-block-start: var(--sp-5); }
+.fc-tools { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-block: var(--sp-5); }
+.fc-tools[hidden] { display: none; }
+.fc-tools .btn { flex: 1 1 14rem; justify-content: center; }
+.fc-deck { margin-block-start: var(--sp-6); }
+.fc-card { margin-block-start: var(--sp-7); }
+.fc-card > h2 { margin-block-end: var(--sp-2); }
+.fc-for { color: var(--c-text-2); margin-block: 0 var(--sp-3); }
+.fc-card .checklist { margin-block: var(--sp-3); }
+.fc-card .callout { margin-block: var(--sp-3); }
+.fc-card .steps { margin-block: var(--sp-4); }
+.fc-sub { font-family: var(--font-ui); font-weight: 650; font-size: var(--fs--1); color: var(--c-text-2); margin-block: var(--sp-3) var(--sp-1); padding-inline: var(--sp-2); }
+.fc-sub:first-child { margin-block-start: 0; }
+.fc-foot { font-family: var(--font-ui); font-size: var(--fs--1); color: var(--c-text-2); margin-block: var(--sp-2) 0; }
+.fc-foot a.cite { margin-inline-start: 0.15em; }
+.fc-deck .checklist li > label > span { min-inline-size: 0; overflow-wrap: anywhere; }
+
+@media print {
+  /* A cover sheet (title and the legal box), then one card per A4 page, then the sources. No menu, no buttons. */
+  .fc-tools, .fc-howto { display: none !important; }
+  .fc-legal { break-after: page; }
+  .fc-deck { margin-block-start: 0; }
+  .fc-card { margin-block: 0; break-inside: avoid; }
+  .fc-card:not(:last-child) { break-after: page; }
+  .fc-card > h2 { margin-block: 0 var(--sp-1); }
+  .fc-for { margin-block-end: var(--sp-2); }
+  .fc-card .checklist { padding: var(--sp-2) var(--sp-3); border: 1px solid currentColor; border-radius: var(--r-1); margin-block: var(--sp-2); }
+  .fc-card .checklist label { min-block-size: 0; padding-block: var(--sp-1); gap: var(--sp-3); }
+  .fc-card .checklist input { inline-size: 1.1rem; block-size: 1.1rem; margin-block-start: 0.15em; }
+  .fc-card .checklist input:checked + span { text-decoration: none; color: inherit; }
+  .fc-card .callout { padding: var(--sp-2) var(--sp-3); margin-block: var(--sp-2); }
+  .fc-card .steps { gap: var(--sp-2); margin-block: var(--sp-2); }
+  .sources-section { break-before: page; }
+}
+</style>
+</head>
+<body data-page="field-cards">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="../index.html"><span class="icon" data-icon="quad" aria-hidden="true"></span><span class="brand__name">Zero to FPV</span><span class="brand__tag">India edition</span></a>
+  <div class="site-header__tools"></div>
+</header>
+<div class="page">
+  <nav class="site-nav" id="site-nav" aria-label="Guide">
+    <p class="site-nav__fallback"><a href="../index.html">All chapters</a></p>
+  </nav>
+  <main id="main" class="main">
+    <article class="prose">
+
+      <header class="chapter-head">
+        <p class="kicker">Reference</p>
+        <h1>Field cards</h1>
+        <p class="lede">Ten short checklists for the bench, home, the field and the road. While registration is suspended, the bench, home and travel cards are the ones you can use. Tick them on your phone, or print them for your kit bag.</p>
+        <ul class="chapter-meta">
+          <li><span class="icon" data-icon="clock" aria-hidden="true"></span>About 5 minutes</li>
+          <li><span class="badge badge--asof"><time datetime="2026-11-27">As of 27 Nov 2026</time></span></li>
+        </ul>
+      </header>
+
+      <div class="fc-howto">
+      <h2 id="how-to-use">How to use the cards</h2>
+      <p>Bench and home, usable today: <a href="#first-power-up">1</a>, <a href="#charging">2</a>, <a href="#lipo-fire">3</a>. Indoor whoop, legally unsettled: <a href="#indoor-whoop">4</a>. Flying day, needs a UIN: <a href="#leave-home">5</a> to <a href="#crash">9</a>. Road: <a href="#travel">10</a>.</p>
+      <p>Ticks stay on this phone until you untick them, so before every flight press "Start a new flight: untick all" (it clears every card; each card also has its own Reset). Without JavaScript ticks are not saved.</p>
+      <p class="fc-foot">To print only some cards, pick the page numbers in the print dialog: page 1 is the title and the Legal box, then each card is one page. Before you drive out to a flying spot, use "Save the guide for offline use" at the foot of any page. The cards do not replace the law or your maker's manual.</p>
+      </div>
+
+      <div class="fc-tools" hidden>
+        <button type="button" class="btn btn--primary" id="fc-clear">Start a new flight: untick all</button>
+        <button type="button" class="btn" id="fc-print">Print these cards</button>
+      </div>
+      <noscript><p class="fc-foot">To print, use your browser's Print command (or Share, then Print, on a phone). Ticks are not saved without JavaScript.</p></noscript>
+
+      <div class="callout callout--legal fc-legal" role="note">
+        <p class="callout__title">Legal</p>
+        <p><strong>Flying lawfully today (as of 27 November 2026).</strong> India's Drone Rules require every drone, even a 25 g whoop, to have a registration number (UIN) before it flies, and they exempt no hobby drone (Rule 14). Since November 2025 DGCA has "temporarily suspended" registration of drones without a type certificate, which means every whoop, every self-built quad and every hobby FPV drone; its website still said so on 27 November 2026. So today you cannot lawfully fly your own drone outdoors anywhere in India, green zones and private land included. Flying indoors is legally unsettled: the Rules have no indoor exemption and DGCA has said nothing about it. What you can do lawfully now: fly the simulator, buy a radio, goggles and parts from Indian shops, and build and bench-test with the propellers off. Check DGCA's drone page once a month, and fly only once you hold a UIN. Details: <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>.</p>
+      </div>
+
+      <div class="fc-deck">
+
+      <section class="fc-card" aria-labelledby="first-power-up">
+        <h2 id="first-power-up">1. First power-up of a new or rebuilt quad</h2>
+        <p class="fc-for">Bench and home. You can use this today. Propellers stay OFF for every step.</p>
+        <div class="checklist" data-component="checklist" id="check-first-power-up">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>Props off,</strong> all of them, until every bench test passes. VTX antenna on. Never hold an armed quad.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Look:</strong> every joint, under light. No bridges, stray strands, bare wire on carbon, or motor screws touching the windings.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Polarity:</strong> meter on DC volts, red probe on the pin that should be positive (the red wire of the pack plug, then the quad's lead). You should read about 16.8 V on a full 4S pack. A minus sign means probes swapped or the plug wired backwards: swap once and re-check; if it is still minus, the plug is wrong.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Continuity:</strong> battery unplugged, positive to negative. A steady beep or near-zero ohms is a short: do not plug in.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Fit a <a class="term" data-term="smoke-stopper" href="../reference/glossary.html#term-smoke-stopper">smoke stopper</a>:</strong> a current limiter you plug in between the battery and the quad. Electronic, rated for full pack voltage (4S, four cells in series: 16.8 V; 6S: 25.2 V). A 12 V bulb: 3S at most.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Set its current:</strong> 1 A for a 3-inch or smaller with an analog VTX; 2 A for a 5-inch or a power-hungry digital VTX. If it trips with no fault, raise the delay or the current.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Plug in:</strong> listen for the start-up beeps of the motor controllers (<a class="term" data-term="esc" href="../reference/glossary.html#term-esc">ESCs</a>). Smoke, smell or heat: unplug. A stopper only limits current.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Failsafe test, props off:</strong> arm, raise the throttle to a quarter, switch the radio off. On a Betaflight quad the motors stop in about 1.5 s (1.0 s on Betaflight 4.4 builds) and stay off until you disarm and re-arm. Turn the radio back on with the arm switch still on: the motors must stay off. On the Aquila20 and any drone that does not run Betaflight the failsafe is not documented: write down what it does and treat it as unknown (it may keep spinning or fly on).</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/your-first-build.html">Your first build</a> · <a href="../chapters/first-flights-and-safety.html">First flights and safety</a>. As of 27 Nov 2026. <a class="cite" href="#src-1">[1]</a><a class="cite" href="#src-2">[2]</a><a class="cite" href="#src-3">[3]</a><a class="cite" href="#src-4">[4]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="charging">
+        <h2 id="charging">2. Charging at home</h2>
+        <p class="fc-for">Bench and home. You can use this today. Every charge, same routine.</p>
+        <div class="checklist" data-component="checklist" id="check-charging">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>Chemistry:</strong> LiPo 4.20 V per cell. LiHV 4.35 V only if pack and charger are both rated for it (some 1S whoop chargers only do 4.35 V).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Settings:</strong> cell count right; on a pack with a balance lead, plug it in; 1C (1,500 mAh is 1.5 A, 60–70 min) unless the maker says otherwise.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Inspect:</strong> no swelling, dents or damaged leads; pack cool. Charge at 0–45 °C (DJI 5–40 °C).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Place:</strong> tiled or stone, an arm's length from curtains, bedding and paper; away from the LPG cylinder and the door; a bucket of dry sand within reach.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Container:</strong> vented metal box, or a LiPo bag (slows a fire, does not contain it).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Never unattended:</strong> stay in the room, awake. Not overnight, not while out. Smoke alarm in the room; 112 saved.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Stop at once</strong> if a pack warms at 1C, swells, hisses or smells.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Finish:</strong> unplug charger and pack. Store at 3.80–3.85 V per cell, cool and dry.</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/power-and-batteries.html">Power and batteries</a> · <a href="../chapters/first-flights-and-safety.html">First flights and safety</a>. As of 27 Nov 2026. <a class="cite" href="#src-5">[5]</a><a class="cite" href="#src-6">[6]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="lipo-fire">
+        <h2 id="lipo-fire">3. LiPo fire or puffed pack</h2>
+        <p class="fc-for">Bench and home. Read this once now, before you need it.</p>
+        <ol class="steps">
+          <li><p class="steps__title">Smoke or fire indoors: everyone out, call 112.</p><p>Do not fight it unless it is tiny and your exit is behind you (water or sand). The smoke is toxic.</p></li>
+          <li><p class="steps__title">Hot on the charger: switch off at the wall if safe.</p><p>Never touch it bare-handed.</p></li>
+          <li><p class="steps__title">In the field: disarm; people back and upwind.</p><p>Push the pack with a stick onto bare soil, wet the ground, cover it with soil or sand.</p></li>
+          <li><p class="steps__title">Spreading fire: leave.</p><p>If grass burns beyond a patch you can smother, leave, call 112 and tell the forest department.</p></li>
+          <li><p class="steps__title">Afterwards: tape the leads.</p><p>Metal box (not airtight) on bare ground; watch it for hours. Take it to a battery collection point, not the household bin.</p></li>
+          <li><p class="steps__title">When a pack is finished.</p><p>Puffed, dented, punctured, soaked, crash-damaged, hissing, or hot at 1C. Swelling cannot be fixed. Never charge or fly it again.</p></li>
+        </ol>
+        <p class="fc-foot">Read: <a href="../chapters/first-flights-and-safety.html">First flights and safety</a> · <a href="../chapters/power-and-batteries.html">Power and batteries</a>. As of 27 Nov 2026. <a class="cite" href="#src-6">[6]</a><a class="cite" href="#src-7">[7]</a><a class="cite" href="#src-8">[8]</a><a class="cite" href="#src-9">[9]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="indoor-whoop">
+        <h2 id="indoor-whoop">4. Indoor whoop session</h2>
+        <p class="fc-for">Indoors. Legally unsettled: your own judgement, not something this guide calls lawful (see the Legal box). For the Aquila20 kit or any whoop.</p>
+        <div class="callout callout--legal" role="note">
+          <p class="callout__title">Legal</p>
+          <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</p>
+        </div>
+        <div class="checklist" data-component="checklist" id="check-indoor-whoop">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>Room:</strong> premises you control, a large clear room, nobody in the flight area. Pets and children out.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Air and glass:</strong> fans off, windows and doors shut. Nothing breakable or glass in the flight path.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Props:</strong> guarded, or the room soft-floored.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Someone to hear:</strong> a spotter, or another person at home who knows you are flying.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Set up once, props off:</strong> VTX at 25 mW on B2–B7 (it ships on Band B; B1 and B8 are edge channels); receiver bound to your Pocket on ExpressLRS 3.x; failsafe tested (card 1).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Modes:</strong> first hovers in N mode (altitude hold), then S, then M (no assists) for acro practice.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Packs:</strong> one at a time; charge away from the flight area (card 2); fire plan known (card 3).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Cards 7 and 8</strong> (pre-flight, after each flight) still apply.</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/learning-to-fly.html">Learning to fly</a> · <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>. As of 27 Nov 2026. <a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-11">[11]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="leave-home">
+        <h2 id="leave-home">5. Before you leave home</h2>
+        <p class="fc-for">Flying day. Only once you hold a UIN (see the Legal box). The night before, and again that morning.</p>
+        <div class="callout callout--legal" role="note">
+          <p class="callout__title">Legal</p>
+          <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</p>
+        </div>
+        <div class="checklist" data-component="checklist" id="check-leave-home">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>UIN:</strong> no <a class="term" data-term="uin" href="../reference/glossary.html#term-uin">UIN</a>, no outdoor flight. Flying without one breaks Rule 14 and can be penalised (Rule 50 allows up to ₹1 lakh). Registration is suspended as of 27 Nov 2026; see <a href="../chapters/indian-drone-law.html#registration">Indian drone law</a>.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Zone and height:</strong> pin your exact take-off spot on the <a class="term" data-term="digitalsky" href="../reference/glossary.html#term-digitalsky">DigitalSky</a> map. Fly only in green, and look again on the day: temporary red zones (up to 96 hours) can appear. Green is up to 400 ft (120 m); 200 ft (60 m) 8–12 km from an operational airport.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Green is not permission.</strong> Green only covers airspace. Forts and ASI monuments, national parks, sanctuaries and tiger reserves, temples and pilgrimage routes in season have their own bans; assume no, and do not fly there. Ask the landowner, the temple trust or the forest office.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Red and yellow:</strong> no flight without permission. Red: within 5 km of an airport, the 25 km border band, listed sites. Yellow: 5–8 km from an airport from the ground up, and above 400 ft (200 ft at 8–12 km); permission comes from air traffic control. Penalty: up to ₹1 lakh.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Local orders:</strong> police can ban drones of every size in a city or district (a local order under Section 163 of the BNSS, the criminal procedure code), often for a few days around events and festivals. Mumbai renews a city-wide ban about monthly (14 Nov to 13 Dec 2026 at the last check). Ask the local police station; carry any permission in writing.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Wind:</strong> forecast gusts (not the average) under your limit. Our rules of thumb, not a maker's rating: whoop under 75 mm, 3 m/s (11 km/h); 100–150 g drones such as the Aquila20, 4 m/s (14 km/h); sub-250 3-inch, 5 m/s (18 km/h); 5-inch, 8 m/s (29 km/h) on open ground, half of that near ridges, trees or buildings. The Aquila20 and 3-inch figures are our estimates. Once you have tested your quad, write your own limit beside them.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Sky:</strong> no rain or fog. Count from the flash to the thunder: under 30 s, go indoors (not a hilltop or a lone tree) and stay in for 30 minutes after the last thunder.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Heat and air:</strong> on heat-wave days no flying 12:00–15:00. No flying at AQI above 300. Kite string (manja): January–February and 15 August.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Permission:</strong> the landowner's, and a spotter who is coming.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Pack:</strong> charged <a class="term" data-term="lipo" href="../reference/glossary.html#term-lipo">LiPo</a> packs, radio and goggles; spare props; SD card; first-aid kit; 2 L water; metal box. Never leave packs in a parked car.</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/indian-drone-law.html">Indian drone law</a> · <a href="../chapters/where-you-can-fly.html">Where you can fly</a>. As of 27 Nov 2026. <a class="cite" href="#src-10">[10]</a><a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-12">[12]</a><a class="cite" href="#src-13">[13]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="at-field">
+        <h2 id="at-field">6. At the field</h2>
+        <p class="fc-for">Flying day. Only once you hold a UIN (see the Legal box). Walk the site before you unpack.</p>
+        <div class="callout callout--legal" role="note">
+          <p class="callout__title">Legal</p>
+          <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</p>
+        </div>
+        <div class="checklist" data-component="checklist" id="check-at-field">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>People:</strong> keep the take-off and landing area clear of people, animals and roads. Never fly over a crowd. Land if a group turns up.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Protected places:</strong> not inside a monument, park, sanctuary or temple area.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Wires:</strong> find every line, cable and pole. Never fly between, under or along them. In goggles a thin cable can be invisible until you are a few metres away (we calculate about 8 m for a 10 mm cable in DJI HD, less in analog).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Take-off area:</strong> flat, bare ground. In fire season (nationally November–June) stay off dry grass and pine litter.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Animals:</strong> monkeys, stray dogs, circling kites. A raptor circling or stooping: land.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Spotter:</strong> briefed to watch the drone, call out people, and mark where it comes down.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Over 250 g (micro):</strong> keep it in your own sight, goggles or not. The Rules require third-party insurance for micro drones (Rule 44); we found no enforcement against hobbyists.</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/where-you-can-fly.html">Where you can fly</a> · <a href="../chapters/first-flights-and-safety.html">First flights and safety</a>. As of 27 Nov 2026. <a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-12">[12]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="pre-flight">
+        <h2 id="pre-flight">7. Pre-flight</h2>
+        <p class="fc-for">Flying day. Only once you hold a UIN (see the Legal box). At the launch point, battery still unplugged. Also use it before an indoor whoop flight (legally unsettled; see the Legal box).</p>
+        <div class="callout callout--legal" role="note">
+          <p class="callout__title">Legal</p>
+          <p>As of 27 Nov 2026 DGCA has suspended registration of drones without a type certificate, so no hobby drone (whoop or self-build) can be flown outdoors lawfully in India; indoor flying is legally unsettled.</p>
+        </div>
+        <div class="checklist" data-component="checklist" id="check-pre-flight">
+          <p class="fc-sub">Set once, check again after any change:</p>
+          <ul>
+            <li><label><input type="checkbox"> <span><strong><a class="term" data-term="vtx" href="../reference/glossary.html#term-vtx">VTX</a> power:</strong> 25 mW as radiated power (e.i.r.p., antenna gain included): a high-gain antenna uses up some of that, so keep the VTX at 25 mW or lower with the stock antenna. DJI: CE mode.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Channel:</strong> these are the letter-and-number channels you pick in your goggles. Analog: A2–A7, B2–B7, F1–F7, R4–R6. Never pick R1, R2, R7, R8, F8 or band E. Avoid the edge channels R3, A1, A8, B1, B8.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Control link:</strong> 2.4 GHz only, 250 mW or less. Buy 2.4 GHz only: no ExpressLRS 900 MHz and no Crossfire, not even to keep (owning them needs an authorisation since 23 Jun 2026).</span></label></li>
+            <li><label><input type="checkbox"> <span><strong><a class="term" data-term="failsafe" href="../reference/glossary.html#term-failsafe">Failsafe</a>:</strong> tested on the bench (card 1). Betaflight: motors stop about 1.5 s after the last good signal (1.0 s on version 4.4). Other drones, the Aquila20 included: unknown until you have tested. <a class="term" data-term="gps-rescue" href="../reference/glossary.html#term-gps-rescue">GPS Rescue</a> does nothing unless you set it up.</span></label></li>
+          </ul>
+          <p class="fc-sub">Every flight:</p>
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>Airframe:</strong> props tight, no chips or cracks; screws tight; no play in the arms.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Battery:</strong> charged, not swollen, strapped down, lead clear of the props.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Antennas:</strong> VTX antenna on before power. Receiver antenna undamaged.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Order:</strong> radio on, arm switch off, then plug in.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Arming check:</strong> the <a class="term" data-term="osd" href="../reference/glossary.html#term-osd">OSD</a> shows voltage and no warning; throttle low; area clear; recording on.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Landing voltage:</strong> land at 3.5–3.6 V per cell under load (Li-ion packs: 3.0 V).</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/first-flights-and-safety.html">First flights and safety</a> · <a href="../chapters/radio-video-goggles.html">Radio, video and goggles</a>. As of 27 Nov 2026. <a class="cite" href="#src-14">[14]</a><a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-15">[15]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="after-flight">
+        <h2 id="after-flight">8. After each flight</h2>
+        <p class="fc-for">After a flight, indoors or out. Before you pack up.</p>
+        <div class="checklist" data-component="checklist" id="check-after-flight">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>Power down:</strong> disarm, quad off, then radio off.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Airframe and motors:</strong> check props and arms; touch each motor. One much hotter than the rest is a fault.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Pack check:</strong> dents, puffing, damaged leads. Unusually hot, or after a hard crash: retire it.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Pack voltage:</strong> note it (the OSD shows it, or use a voltage checker). A 1S pack should recover to about 3.5 V.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Cool first:</strong> cool to the touch before charging.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Storage:</strong> no flight within about a week? Take it to 3.80–3.85 V per cell (your charger's storage mode does this).</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/power-and-batteries.html">Power and batteries</a>. As of 27 Nov 2026. <a class="cite" href="#src-15">[15]</a><a class="cite" href="#src-5">[5]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="crash">
+        <h2 id="crash">9. Crash or fly-away</h2>
+        <p class="fc-for">Flying day. People first, then the drone.</p>
+        <ol class="steps">
+          <li><p class="steps__title">Disarm.</p><p>Before anyone goes near the drone.</p></li>
+          <li><p class="steps__title">People first. Anyone hurt? Help first.</p><p>Cut: pressure, raise. Burn: cool running water about 20 minutes. Heat stroke: 112. Smoking pack: card 3.</p></li>
+          <li><p class="steps__title">Mark the spot.</p><p>Time, your position, where the spotter saw it fall; recording or GPS coordinates. If a buzzer is fitted, switching the radio off makes a powered Betaflight quad beep. Fit one on your build; do not rely on it for a whoop.</p></li>
+          <li><p class="steps__title">Fly-away: search from where the link was last good.</p><p>A lost link ends in a fall (Betaflight default: 1.5 s; other firmware: unknown).</p></li>
+          <li><p class="steps__title">Wire, pole, transformer, railway: leave it.</p><p>Never touch, poke, throw or climb. Call your electricity distribution company (1912 in several states) or railway staff (139).</p></li>
+          <li><p class="steps__title">Someone else's land: ask first.</p><p>Forest, defence or airport land: leave it, tell forest staff or police.</p></li>
+          <li><p class="steps__title">High, wet or steep: never climb or wade.</p><p>Stay on the trail. Tall grass: daylight, closed shoes, a stick.</p></li>
+          <li><p class="steps__title">Report.</p><p>A serious crash or a missing drone goes to DGCA within 48 hours (Rule 30), nano drones included (the non-TC e-mail route says "immediately").</p></li>
+        </ol>
+        <div class="callout callout--unsure" role="note">
+          <p class="callout__title">Unsure <span>The reporting route</span></p>
+          <p>Rule 30 says to report through "the digital sky platform", but we found no report function there since the move to eGCA, so the route is unclear; see <a href="../chapters/indian-drone-law.html">Indian drone law</a>. The 2025 Accident Rules' 24-hour notice covers only drones with a "design or operational approval given by a State"; whether that reaches hobby drones is UNCERTAIN.</p>
+        </div>
+        <p class="fc-foot">Read: <a href="../chapters/first-flights-and-safety.html">First flights and safety</a> · <a href="../chapters/indian-drone-law.html">Indian drone law</a>. As of 27 Nov 2026. <a class="cite" href="#src-11">[11]</a><a class="cite" href="#src-4">[4]</a><a class="cite" href="#src-16">[16]</a><a class="cite" href="#src-10">[10]</a></p>
+      </section>
+
+      <section class="fc-card" aria-labelledby="travel">
+        <h2 id="travel">10. Travelling with batteries</h2>
+        <p class="fc-for">Road. Flights in India. Abroad, your airline and that country's rules come first. As of 15 Nov 2026 (the Air India line 27 Nov 2026); re-check after 5 Jan 2027.</p>
+        <div class="checklist" data-component="checklist" id="check-travel">
+          <ul>
+            <li><label><input type="checkbox"> <span><strong>Cabin only:</strong> spares in the cabin bag, never checked (gate-checked? take the packs out first), terminals covered with a plug cap, tape or a pouch.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Watt-hours:</strong> Ah × volts. 4S 1,500 mAh is about 22 Wh; 6S 1,300 mAh about 29 Wh. Up to 100 Wh needs no approval.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Two spares:</strong> Indian airport security allows two per person. Plan for two, or ask your airline first.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>The drone:</strong> BCAS lists drones as hold-only, no batteries, hard case; IndiGo and Air India Express say the same. Air India's page allows drones up to 2 kg, switched off and packed, in the cabin or the hold; if you check the drone, take its batteries out and carry them in the cabin. Security may still send it to the hold, so pack for that.</span></label></li>
+            <li><label><input type="checkbox"> <span><strong>Power banks:</strong> no use or charging in flight, not in the overhead bin.</span></label></li>
+          </ul>
+        </div>
+        <p class="fc-foot">Abroad (IATA): 20 spare batteries in 2026; from 1 Jan 2027, 18 plus 2 power banks. Re-check after 5 Jan 2027. Read: <a href="../chapters/scenic-flying.html">Scenic flying</a>. As of 15 Nov 2026 (Air India line 27 Nov 2026). <a class="cite" href="#src-17">[17]</a><a class="cite" href="#src-18">[18]</a><a class="cite" href="#src-19">[19]</a><a class="cite" href="#src-20">[20]</a><a class="cite" href="#src-21">[21]</a></p>
+      </section>
+
+      </div>
+
+      <section class="sources-section" aria-labelledby="sources">
+        <h2 id="sources">Sources</h2>
+        <p>Items 2, 3, 5, 6, 7 and 16 are useful but not official texts. Item 18 is a copy of the BCAS list dated December 2023, hosted by Delhi airport. Check the date on each card; printed cards go stale.</p>
+        <ol class="sources">
+          <li id="src-1"><a href="https://betaflight.com/docs/wiki/guides/current/Safety" target="_blank" rel="noopener noreferrer">Betaflight, Safety (props off).</a></li>
+          <li id="src-2"><a href="https://oscarliang.com/smoke-stopper/" target="_blank" rel="noopener noreferrer">Oscar Liang, smoke stopper and multimeter guides.</a></li>
+          <li id="src-3"><a href="https://oscarliang.com/vifly-short-saver-2/" target="_blank" rel="noopener noreferrer">Oscar Liang, Vifly Short Saver V2 review (1 A, 2 A).</a></li>
+          <li id="src-4"><a href="https://betaflight.com/docs/wiki/guides/current/Failsafe" target="_blank" rel="noopener noreferrer">Betaflight, Failsafe.</a></li>
+          <li id="src-5"><a href="https://oscarliang.com/lipo-battery-guide/" target="_blank" rel="noopener noreferrer">Oscar Liang, LiPo guide (landing and storage voltage).</a></li>
+          <li id="src-6"><a href="https://www.london-fire.gov.uk/safety/e-bikes-and-e-scooters/how-to-charge-e-bikes-and-e-scooters-safely/" target="_blank" rel="noopener noreferrer">London Fire Brigade, charging e-bike batteries safely.</a></li>
+          <li id="src-7"><a href="https://batteryuniversity.com/article/bu-304a-safety-concerns-with-li-ion" target="_blank" rel="noopener noreferrer">Battery University, BU-304a, Safety concerns with Li-ion.</a></li>
+          <li id="src-8"><a href="https://eprbattery.cpcb.gov.in/upload/adminDoc/Guidelines%20for%20Collectio,%20Handling,%20Storage%20and%20Transportation%20of%20Waste%20Batteries.pdf" target="_blank" rel="noopener noreferrer">CPCB, guidelines for waste batteries.</a></li>
+          <li id="src-9"><a href="https://112.gov.in/" target="_blank" rel="noopener noreferrer">Ministry of Home Affairs, emergency number 112.</a></li>
+          <li id="src-10"><a href="https://public-prd-dgca.s3.ap-south-1.amazonaws.com/topHeader/drone/Registration%20of%20Non-Type%20Certified%20UAS.pdf" target="_blank" rel="noopener noreferrer">DGCA, "Registration of Non-Type Certified (non-TC) UAS" (suspension notice).</a></li>
+          <li id="src-11"><a href="https://egazette.gov.in/WriteReadData/2021/229221.pdf" target="_blank" rel="noopener noreferrer">Drone Rules, 2021 (G.S.R. 589(E)): Rules 14, 21–22, 30, 44, 49–50.</a></li>
+          <li id="src-12"><a href="https://ndma.gov.in/sites/default/files/PDF/Guidelines/Guidelines-on-TSL-HSW.pdf" target="_blank" rel="noopener noreferrer">NDMA, thunderstorm and lightning guidelines (30/30 rule).</a></li>
+          <li id="src-13"><a href="https://mumbaipolice.gov.in/files/PressRelease/4080.pdf" target="_blank" rel="noopener noreferrer">Commissioner of Police, Greater Mumbai, order under s.163 BNSS, ref. CP/XI(6)/163/(11)/2026 (14 Nov to 13 Dec 2026).</a></li>
+          <li id="src-14"><a href="https://www.dot.gov.in/static/uploads/2025/07/84f33f09e137fa81930f44bcd5f2d238.pdf" target="_blank" rel="noopener noreferrer">DoT exemption rules G.S.R. 45(E), 1047(E), 1048(E): 2.4 and 5.8 GHz limits.</a></li>
+          <li id="src-15"><a href="https://betaflight.com/docs/wiki/guides/current/Betaflight-2025.12-CLI-commands" target="_blank" rel="noopener noreferrer">Betaflight, 2025.12 CLI reference (battery warning 3.50 V).</a></li>
+          <li id="src-16"><a href="https://www.freepressjournal.in/mumbai/makar-sankranti-2025-msedcl-issues-kite-flying-safety-advisory-to-prevent-electric-mishaps" target="_blank" rel="noopener noreferrer">Free Press Journal, MSEDCL advisory: never retrieve anything caught on a line (2025).</a></li>
+          <li id="src-17"><a href="https://www.dgca.gov.in/digigov-portal/Upload?flag=iframeAttachView&amp;attachId=It%2B0TP06x06YSOsdpSINLg%3D%3D" target="_blank" rel="noopener noreferrer">DGCA, Dangerous Goods Advisory Circular 01/2025.</a></li>
+          <li id="src-18"><a href="https://www.newdelhiairport.in/images/pdfs/list-of-prohibited-items-as-per-bcas-order-2.pdf" target="_blank" rel="noopener noreferrer">BCAS list of items (two spare batteries; drones in the hold), via Delhi airport.</a></li>
+          <li id="src-19"><a href="https://www.airindia.com/in/en/travel-information/baggage-guidelines/restricted-baggage.html" target="_blank" rel="noopener noreferrer">Air India, restricted baggage, carriage of drones (read 27 Nov 2026).</a></li>
+          <li id="src-20"><a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-67-en-2.3.a.pdf" target="_blank" rel="noopener noreferrer">IATA, Dangerous Goods Regulations 67th edition, Table 2.3.A (2026).</a></li>
+          <li id="src-21"><a href="https://www.iata.org/contentassets/6fea26dd84d24b26a7a1fd5788561d6e/dgr-68-en-2.3.b.pdf" target="_blank" rel="noopener noreferrer">IATA, 68th edition, Tables 2.3.A to 2.3.C (from 1 Jan 2027).</a></li>
+        </ol>
+      </section>
+    </article>
+  </main>
+  <div class="toc-rail"></div>
+</div>
+<footer class="site-footer">
+  <p>Zero to FPV — an independent, beginner-first guide. No affiliate links, no sponsors.</p>
+  <p>Nothing here is legal advice. Always check the current rules before you fly.</p>
+</footer>
+<script>
+(function () {
+  var tools = document.querySelector('.fc-tools');
+  var print = document.getElementById('fc-print');
+  var clear = document.getElementById('fc-clear');
+  if (!tools || !print || !clear) return;
+  tools.hidden = false;
+  print.addEventListener('click', function () { window.print(); });
+  clear.addEventListener('click', function () {
+    var resets = document.querySelectorAll('.checklist__foot .btn');
+    for (var i = 0; i < resets.length; i++) resets[i].click();
+  });
+})();
+</script>
+</body>
+</html>
